@@ -268,7 +268,7 @@ window.K6ASK = {
     "slack"
    ],
    "a": [
-    "I've been lead dev on Hack Western's dev team for 2 years, owning CI/CD, PR standards, and the full-stack app. Hack Western is my school's hackathon, and we shipped the live site for 2,000 students.",
+    "I've been lead dev on Hack Western's dev team for 2 years, owning CI/CD, PR standards, and the full-stack app. Hack Western is my school's hackathon, and we shipped the live site for 2,000 students. It got 26k+ visits within 3 days of launch.",
     "I joined as Dev Lead, then pitched becoming PM Lead as AI changed how we could build. I introduced new product processes and empowered our dev team to build internal tools, including a sponsorship dashboard connected to Slack through MCP."
    ],
    "next": [
@@ -295,6 +295,12 @@ window.K6ASK = {
    "a": [
     "Yes. I've been lead dev on Hack Western's dev team for 2 years, and I led my school's Product Fellowship for 2 years, hosting 28 product educationals to help students develop PM skills.",
     "Outside of work I've been Product VP of the Ivey Product Society, a hub leader for Rewriting the Code, and president of a municipal youth council, where membership grew 300%."
+   ],
+   "links": [
+    {
+     "label": "Product Fellowship hub",
+     "href": "https://j-wang.notion.site/Ivey-Product-Society-Fellowship-Hub-2b5eb5d156a4801494facd629e976be8"
+    }
    ],
    "next": [
     "hackwestern",

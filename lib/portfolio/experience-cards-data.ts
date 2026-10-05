@@ -163,7 +163,7 @@ export const EXPERIENCE_CARDS: Record<WorkId, ExperienceCardContent> = {
   'hack-western': {
     company: 'Hack Western',
     role: 'Product and Engineering Lead',
-    subtitle: "Lead dev on Hack Western's dev team, shipping the live site for 2,000 students",
+    subtitle: "Lead dev on Hack Western's dev team, shipping the live site for 2,000 students (26k+ visits within 3 days of launch)",
     period: '2023 to present',
     category: 'Product Leadership',
     track: 'education',

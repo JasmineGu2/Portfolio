@@ -82,7 +82,7 @@
   Q.workTabs = (el) => {
     const TABS = [['All', () => true], ['Engineering', (e) => e.group === 'Engineering'], ['Product/Business', (e) => e.group !== 'Engineering'], ['Side projects', null]]
     const FIRST = ['autodesk', 'tesla'] // All leads with the two written case studies, side by side
-    const soon = (e) => !(D.caseStudies || []).includes(e.id)
+    const soon = (e) => !e.href && !(D.caseStudies || []).includes(e.id) // a tile with its own href (IPS → Notion hub) opens that instead of a "coming soon" page
     const LANG = { tesla: 'React · TypeScript · Node.js', 'autodesk-eng': 'Java · C++ · React · JavaScript', intuit: 'React · TypeScript · Node.js', omers: 'ServiceNow', metaverse: 'Python · Selenium' } // languages used: the hover tag on an engineering tile
     el.innerHTML = `<div class="q6-tabs" role="tablist" aria-label="Kinds of work">${TABS.map(([t], i) => `<button type="button" role="tab" class="q6-tab" aria-selected="${i === 0}" data-i="${i}">${t}</button>`).join('')}</div><div class="q6-panel" role="tabpanel"></div>`
     const panel = $('.q6-panel', el), tabs = $$('.q6-tab', el)
@@ -102,8 +102,9 @@
       K.videos(panel)
       $$('.tile[data-id]', panel).forEach((tile) => {
         tile.addEventListener('click', () => {
-          const id = tile.dataset.id
-          if (id) window.location.href = `/work/${id}`
+          const id = tile.dataset.id, ext = (D.exp.find((x) => x.id === id) || {}).href
+          if (ext) window.open(ext, '_blank', 'noopener')
+          else if (id) window.location.href = `/work/${id}`
         })
       })
     }
