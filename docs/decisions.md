@@ -46,3 +46,8 @@
 ## 2026-09-30 · Safari fixes: HTML note overlay, PNG favicon
 - Why: WebKit misplaces HTML inside SVG <foreignObject> under transforms/viewBox scaling, and ignores SVG favicons. The hero note is now an HTML overlay positioned from SVG coordinates; favicon ships as SVG + PNG + ICO + apple-touch.
 - Alternatives: SVG <text> for the note (loses wrapping and the handwritten styling).
+
+## 2026-10-05 · Reveal card on About: ported the behaviour, didn't install the shadcn component
+- Decision: the two hero polaroids and the free-time note get easyui RevealCard's tilt + cursor glare (+ caption reveal on the polaroids), written as Q.tilt in public/mocks/k6.js.
+- Why: /about is rendered by vanilla JS in public/mocks, so a React component can't sit inside those cards, and RevealCard's dark #0E0E0E styling clashes with the warm paper look. Porting kept the existing cards, drag, and content files; no new dependency.
+- Alternatives: `npx shadcn add Surajmaurya1/easyui/reveal-card` and rebuild those cards in React (bigger rewrite, two systems for the same cards).

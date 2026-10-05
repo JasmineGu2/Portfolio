@@ -89,7 +89,8 @@ export default function AboutPage() {
             K.theme('pencil')
             Q.drag($('#notes'), { mouseOnly: true });
             ['#intro', '#quests'].forEach((s) => Q.drag($(s)))
-            document.querySelectorAll('.q6-hero').forEach((el) => Q.drag(el))
+            document.querySelectorAll('.q6-hero').forEach((el) => { Q.drag(el); Q.tilt(el.querySelector('.q6-hero-pol'), el) })
+            Q.tilt($('#quests .q6-paper'), $('#quests'))
           }
         `}
       </Script>

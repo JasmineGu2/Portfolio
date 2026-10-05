@@ -140,6 +140,21 @@
   }
 
   // ---------- pieces you can pick up: a generic drag (capture only once it is a real drag, so clicks inside still work) ----------
+  // reveal card (after easyui's RevealCard): the card leans toward the cursor in 3D with a soft glare that follows it; any figcaption
+  // inside fades in on hover (CSS, .q6-tilt). The tilt reads the untransformed host's box so the lean doesn't feed back into itself,
+  // and it sits on top of the card's own toss angle (--r). Mouse only, off for reduced motion and while the card is being dragged.
+  Q.tilt = (el, host = el.parentElement, max = 7) => {
+    if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover:hover) and (pointer:fine)').matches) return
+    el.classList.add('q6-tilt'); el.insertAdjacentHTML('beforeend', '<i class="q6-glare" aria-hidden="true"></i>')
+    const set = (k, v) => el.style.setProperty(k, v)
+    host.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse' || host.classList.contains('is-dragging')) { set('--tx', '0deg'); set('--ty', '0deg'); return }
+      const r = host.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height
+      set('--tx', ((0.5 - py) * 2 * max).toFixed(2) + 'deg'); set('--ty', ((px - 0.5) * 2 * max).toFixed(2) + 'deg'); set('--gx', (px * 100).toFixed(1) + '%'); set('--gy', (py * 100).toFixed(1) + '%')
+    })
+    host.addEventListener('pointerleave', () => { set('--tx', '0deg'); set('--ty', '0deg') })
+  }
+
   let zTop = 30
   Q.drag = (el, { mouseOnly = false } = {}) => {
     el.classList.add('q6-pd'); if (mouseOnly) el.classList.add('mouse')

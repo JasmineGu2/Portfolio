@@ -160,6 +160,15 @@ body.q6>main,body.q6>#foot{isolation:isolate}
 .q6-hero:nth-child(2) .q6-hero-pol{--r:5deg}
 .q6-hero-pol img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;background:#ddd;pointer-events:none;user-select:none}
 .q6-hero-pol figcaption{margin-top:14px;text-align:center;font:500 12px/1.4 'JetBrains Mono',monospace;letter-spacing:.1em;color:#6b6b73}
+/* reveal card (Q.tilt): leans toward the cursor on top of its toss angle, glare follows the cursor, the caption fades in on hover */
+.q6-tilt{position:relative;transform:perspective(900px) rotate(var(--r,0deg)) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg));transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.q6-tilt:hover{transition-duration:.15s}
+.q6-glare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.4),transparent 60%);opacity:0;transition:opacity .2s}
+.q6-tilt:hover .q6-glare{opacity:1}
+.q6-tilt figcaption{position:absolute;left:16px;right:16px;bottom:20px;margin:0;opacity:0;translate:0 6px;transition:opacity .2s,translate .2s}
+.q6-tilt:hover figcaption{opacity:1;translate:0 0}
+@media (prefers-reduced-motion:reduce){.q6-tilt,.q6-tilt figcaption,.q6-glare{transition:none}}
+.q6-hero:has(>.q6-tilt):hover{z-index:900!important}/* the hovered polaroid comes to the top of the pile so its caption isn't under the other one (beats Q.drag's inline z, which counts up from 30; stays under #notes.has-open at 999) */
 @media (max-width:999px){.q6-heros{justify-self:center;margin:0 0 30px}}
 @media (max-width:760px){.q6-heros{--pw:min(210px,52vw);--dx:calc(var(--pw) * .64);--dy:22px}.q6-hero-pol{padding:10px 10px 36px}}/* the invitation to the side panel */
 .q6-invite{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;align-items:start;padding:30px 34px;border:1px solid var(--faint);background:#fff}
