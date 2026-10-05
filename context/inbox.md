@@ -224,3 +224,6 @@ Screenshots are in `mocks/_shots`:
 <summary>Background command "Restart dev server in background" was stopped after reaching its background time limit</summary>
 <note>If the work in progress still needs it, start it again with `run_in_background` and a longer `timeout`. If it already had the longest `timeout` allowed, do not restart it. Either way, report that it was stopped.</note>
 </task-notification>
+
+## 2026-10-05 11:20
+can you please to hackWestern say (26k+ visits within 3 days of launch), for ivey product society add this link https://j-wang.notion.site/Ivey-Product-Society-Fellowship-Hub-2b5eb5d156a4801494facd629e976be8 -> Can you add this to everywhere on the site hackwestern adn IPS are referenced?
