@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home v7 · margin notes + blueprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pf-font-body: 'Inter', system-ui, sans-serif;
+  --pf-font-editorial: 'Fraunces', Georgia, serif;
+  --pf-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --pf-canvas: #f7f3ec;
+  --pf-sheet: #fffdf8;
+  --pf-ink: #2b2623;
+  --pf-muted: #6b6b6b;
+  --pf-rule: rgba(43, 38, 35, 0.14);
+  --pf-underline: #b9a08e;
+  --pf-bp: #0e3b8f;              /* blueprint deep */
+  --pf-bp-line: #1f3fd8;         /* blueprint line */
+  --pf-bp-pale: #e8f1ff;
+  --pf-orange: #ed3801;
+  --pf-grid: rgba(31, 63, 216, 0.10);
+  --pf-hl: rgba(31, 63, 216, 0.08);
+  --pf-accent: #0e3b8f;
+  --pf-transition: 160ms;
+  --margin-w: 380px;             /* gutter 80 + strip 300 */
+}
+* { box-sizing: border-box; }
+html { background: var(--pf-canvas); }
+body {
+  margin: 0; color: var(--pf-ink); background: var(--pf-canvas);
+  font-family: var(--pf-font-body); font-size: 15px; line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1004px; margin: 0 auto; padding: 96px 32px 64px; }
+h1 {
+  font-family: var(--pf-font-editorial); font-weight: 400; font-size: 44px;
+  line-height: 1.1; letter-spacing: -0.01em; margin: 0 0 8px; max-width: 560px;
+  color: var(--pf-orange);
+}
+.tagline { margin: 0 0 20px; max-width: 560px; color: var(--pf-muted); font-size: 15px; line-height: 1.5; }
+/* dashed hairline with dimension ticks at both ends */
+.dimrule { position: relative; max-width: 560px; height: 11px; margin: 0 0 32px; color: var(--pf-bp-line); opacity: .55; }
+.dimrule::before { content: ""; position: absolute; left: 0; right: 0; top: 5px; border-top: 1px dashed currentColor; }
+.dimrule::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(currentColor, currentColor) 0 0/1px 11px no-repeat, linear-gradient(currentColor, currentColor) 100% 0/1px 11px no-repeat; }
+
+.layout { position: relative; }
+.prose { width: 560px; }
+.prose p { margin: 0 0 20px; }
+.prose a {
+  color: inherit; text-decoration: underline; text-decoration-color: var(--pf-underline);
+  text-decoration-thickness: 1px; text-underline-offset: 3px;
+  border-radius: 2px; transition: text-decoration-color var(--pf-transition), background-color var(--pf-transition);
+}
+.prose a:hover, .prose a.on { text-decoration-color: var(--pf-bp-line); }
+.prose a.on { background: var(--pf-hl); box-shadow: 0 0 0 2px var(--pf-hl); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--pf-accent); outline-offset: 3px; }
+
+.links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 40px; font: 500 11px/1.4 var(--pf-font-mono); letter-spacing: .14em; text-transform: uppercase; }
+.links a { color: var(--pf-muted); text-decoration: none; }
+.links a:hover { color: var(--pf-bp-line); text-decoration: underline; text-underline-offset: 4px; }
+
+/* leader: dashed construction line from the hovered link to its note */
+.leader {
+  position: absolute; height: 0; border-top: 1px dashed var(--pf-bp-line);
+  opacity: 0; pointer-events: none; z-index: 2; transition: opacity var(--pf-transition) ease;
+}
+.leader.show { opacity: .7; }
+.leader::before { content: ""; position: absolute; left: -3px; top: -4px; width: 7px; height: 7px; border-radius: 50%; background: var(--pf-bp-line); }
+.leader::after { content: ""; position: absolute; right: -1px; top: -5px; width: 1px; height: 9px; background: var(--pf-bp-line); }
+
+/* margin column = annotation strip. The zone includes the gutter so the pointer can cross it. */
+.margin { position: absolute; top: 0; right: 0; width: var(--margin-w); height: 100%; pointer-events: none; }
+.layout.noting .margin { pointer-events: auto; }
+.strip {
+  position: absolute; top: -12px; bottom: -12px; left: 80px; right: 0;
+  background-image: linear-gradient(var(--pf-grid) 1px, transparent 1px), linear-gradient(90deg, var(--pf-grid) 1px, transparent 1px);
+  background-size: 24px 24px; background-position: 0 12px;
+  border-left: 1px dashed rgba(31, 63, 216, .35); border-right: 1px solid rgba(31, 63, 216, .15);
+}
+.index-panel {
+  position: absolute; top: 0; left: 92px; width: 276px;
+  background: var(--pf-sheet); border: 1px solid rgba(31, 63, 216, .25);
+  padding: 4px 14px 6px; transition: opacity var(--pf-transition), visibility var(--pf-transition);
+}
+.layout.noting .index-panel { opacity: 0; visibility: hidden; }
+.index { list-style: none; margin: 0; padding: 0; font-size: 12px; line-height: 1.4; color: var(--pf-muted); }
+.index li { display: grid; grid-template-columns: 28px 1fr; padding: 7px 0; border-top: 1px dashed var(--pf-rule); }
+.index li:first-child { border-top: 0; }
+.index .n { font: 500 10px/1.9 var(--pf-font-mono); letter-spacing: .12em; color: var(--pf-bp-line); }
+.index b { font-weight: 500; color: var(--pf-ink); }
+.index span.w { display: block; }
+
+/* note = small drawing callout */
+.note {
+  position: absolute; left: 92px; width: 276px;
+  opacity: 0; visibility: hidden; transform: translateY(4px); pointer-events: none;
+  transition: opacity var(--pf-transition) ease, transform var(--pf-transition) ease, visibility 0s linear var(--pf-transition);
+  background: var(--pf-sheet); border: 1px solid var(--pf-bp-line); z-index: 3;
+}
+.note::before { /* corner ticks */
+  content: ""; position: absolute; inset: -5px; pointer-events: none; --c: var(--pf-bp-line);
+  background:
+    linear-gradient(var(--c), var(--c)) 0 0/9px 1px, linear-gradient(var(--c), var(--c)) 0 0/1px 9px,
+    linear-gradient(var(--c), var(--c)) 100% 0/9px 1px, linear-gradient(var(--c), var(--c)) 100% 0/1px 9px,
+    linear-gradient(var(--c), var(--c)) 0 100%/9px 1px, linear-gradient(var(--c), var(--c)) 0 100%/1px 9px,
+    linear-gradient(var(--c), var(--c)) 100% 100%/9px 1px, linear-gradient(var(--c), var(--c)) 100% 100%/1px 9px;
+  background-repeat: no-repeat;
+}
+.note.show { opacity: 1; visibility: visible; transform: none; pointer-events: auto; transition-delay: 0s; }
+.note .tb {
+  display: flex; justify-content: space-between; gap: 10px; align-items: center;
+  background: var(--pf-bp-pale); border-bottom: 1px solid var(--pf-bp-line); color: var(--pf-bp);
+  font: 700 10px/1.3 var(--pf-font-mono); letter-spacing: .16em; text-transform: uppercase; padding: 7px 12px;
+}
+.note .lab { font: 500 10px/1.3 var(--pf-font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--pf-muted); margin-bottom: 4px; }
+.note .body { padding: 12px 14px 14px; }
+.note .title { font-family: var(--pf-font-editorial); font-size: 22px; line-height: 1.2; margin: 0 0 2px; }
+.note .role { font-size: 12.5px; color: var(--pf-muted); margin-bottom: 8px; }
+.note .blurb { font-size: 14px; line-height: 1.55; margin: 0; }
+.note .more { display: inline-block; margin-top: 10px; font: 500 11px/1.4 var(--pf-font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--pf-accent); text-decoration: none; }
+.note .more:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* inline accordion note for phones */
+.inline-note { display: none; }
+
+@media (max-width: 900px) {
+  .page { padding: 56px 20px 48px; }
+  h1 { font-size: 36px; }
+  .layout { display: block; }
+  .prose { width: auto; }
+  .margin, .leader { display: none; }
+  .inline-note {
+    display: block; overflow: hidden; max-height: 0; opacity: 0; margin: 0;
+    transition: max-height 200ms ease, opacity var(--pf-transition) ease, margin 200ms ease;
+  }
+  .inline-note.open { max-height: 380px; opacity: 1; margin: -8px 0 20px; }
+  .inline-note .note { position: relative; left: 0; width: auto; margin: 6px; opacity: 1; visibility: visible; transform: none; pointer-events: auto; }
+  .note .title { font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .note, .leader, .index-panel, .inline-note, .prose a { transition: none !important; }
+  .note { transform: none; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <h1 id="name"></h1>
+  <p class="tagline" id="tagline"></p>
+  <div class="dimrule" aria-hidden="true"></div>
+  <div class="layout" id="layout">
+    <div class="prose" id="prose"></div>
+    <div class="leader" id="leader" aria-hidden="true"></div>
+    <aside class="margin" id="margin" aria-label="Notes">
+      <div class="strip" aria-hidden="true"></div>
+      <div class="index-panel"><ol class="index" id="index"></ol></div>
+    </aside>
+  </div>
+  <nav class="links" id="links" aria-label="Social"></nav>
+</main>
+
+<script src="/mocks/home-shared/load.js"></script>
+<script>
+(async () => {
+  const data = await loadHomeProse();
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const pad = (i) => String(i + 1).padStart(2, '0');
+  $('name').textContent = data.name;
+  $('tagline').textContent = data.tagline;
+  document.title = data.name;
+
+  const prose = $('prose'), layout = $('layout'), margin = $('margin'), leader = $('leader');
+  prose.innerHTML = data.intro.map((p) => `<p>${p}</p>`).join('');
+  $('links').innerHTML = data.links.map((l) => {
+    const ext = /^https?:/.test(l.href);
+    return `<a href="${esc(l.href)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${esc(l.label)} ↗</a>`;
+  }).join('');
+
+  // cards in order of first appearance in the prose
+  const anchors = [...prose.querySelectorAll('a[data-id]')];
+  const order = [...new Set(anchors.map((a) => a.dataset.id))].filter((id) => data.cards[id]);
+
+  // index: numbered like drawing references
+  $('index').innerHTML = order.map((id, i) => {
+    const c = data.cards[id];
+    return `<li data-id="${id}"><span class="n">${pad(i)}</span><div><b>${esc(c.title)}</b>${c.when ? `<span class="w">${esc(c.when)}</span>` : ''}</div></li>`;
+  }).join('');
+
+  // note = boxed title block ("FIG. 03 · TESLA") + card data
+  const noteHTML = (c, i) => `
+    <div class="tb"><span>FIG. ${pad(i)} · ${esc(c.title).toUpperCase()}</span></div>
+    <div class="body">
+      ${c.label ? `<div class="lab">${esc(c.label)}</div>` : ''}
+      <div class="title">${esc(c.title)}</div>
+      <div class="role">${[c.role, c.when].filter(Boolean).map(esc).join(' · ')}</div>
+      <p class="blurb">${esc(c.blurb || '')}</p>
+      ${c.link ? `<a class="more" href="${esc(c.link)}"${/^https?:/.test(c.link) ? ' target="_blank" rel="noopener"' : ''}>Read more ↗</a>` : ''}
+    </div>`;
+
+  // desktop margin notes
+  const notes = {};
+  order.forEach((id, i) => {
+    const el = document.createElement('div');
+    el.className = 'note'; el.id = 'note-' + id; el.setAttribute('role', 'note');
+    el.innerHTML = noteHTML(data.cards[id], i);
+    margin.appendChild(el); notes[id] = el;
+  });
+
+  // phone inline notes (after each link's paragraph)
+  const inline = {};
+  anchors.forEach((a) => {
+    const id = a.dataset.id; if (!data.cards[id]) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'inline-note'; wrap.id = 'inote-' + id;
+    wrap.innerHTML = `<div class="note">${noteHTML(data.cards[id], order.indexOf(id))}</div>`;
+    a.closest('p').after(wrap);
+    inline[id] = wrap;
+    a.setAttribute('aria-expanded', 'false');
+    a.setAttribute('aria-controls', wrap.id);
+    a.setAttribute('aria-describedby', 'note-' + id);
+    a.href = '#' + id;
+  });
+
+  const mq = window.matchMedia('(max-width: 900px)');
+  let active = null, hideT = null;
+
+  function place(a, id) {
+    const n = notes[id];
+    const L = layout.getBoundingClientRect();
+    const rects = a.getClientRects();
+    const r = rects[rects.length - 1];
+    const y = r.bottom - L.top + 2;                  // runs in the leading just under the line
+    const max = layout.offsetHeight - n.offsetHeight;
+    n.style.top = Math.max(0, Math.min(y - 17, max)) + 'px';
+    const x0 = r.right - L.left + 3;
+    const x1 = margin.offsetLeft + n.offsetLeft;
+    leader.style.left = x0 + 'px';
+    leader.style.width = Math.max(0, x1 - x0) + 'px';
+    leader.style.top = Math.max(2, Math.min(y, layout.offsetHeight - 2)) + 'px';
+  }
+  function show(a) {
+    if (mq.matches) return;
+    clearTimeout(hideT);
+    const id = a.dataset.id;
+    if (active && active.id !== id) hide(true);
+    place(a, id);
+    notes[id].classList.add('show');
+    leader.classList.add('show');
+    a.classList.add('on');
+    layout.classList.add('noting');
+    active = { id, a };
+  }
+  function hide(now) {
+    const go = () => {
+      if (!active) return;
+      notes[active.id].classList.remove('show');
+      leader.classList.remove('show');
+      active.a.classList.remove('on');
+      layout.classList.remove('noting');
+      active = null;
+    };
+    clearTimeout(hideT);
+    if (now) go(); else hideT = setTimeout(go, 450);
+  }
+  anchors.forEach((a) => {
+    a.addEventListener('mouseenter', () => show(a));
+    a.addEventListener('mouseleave', () => hide());
+    a.addEventListener('focus', () => show(a));
+    a.addEventListener('blur', () => hide());
+    a.addEventListener('click', (e) => {
+      const id = a.dataset.id;
+      if (!mq.matches) {
+        e.preventDefault();
+        if (e.detail === 0 && data.cards[id].link) location.href = data.cards[id].link; // keyboard Enter opens the card
+        return;
+      }
+      e.preventDefault();
+      const open = inline[id].classList.toggle('open');
+      a.classList.toggle('on', open);
+      a.setAttribute('aria-expanded', String(open));
+    });
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(true); });
+
+  // the gutter + margin count as part of the note: pointer in there keeps it open
+  margin.addEventListener('mouseenter', () => clearTimeout(hideT));
+  margin.addEventListener('mouseleave', () => hide());
+  Object.values(notes).forEach((n) => {
+    n.addEventListener('focusin', () => clearTimeout(hideT));
+    n.addEventListener('focusout', () => hide());
+  });
+
+  // keep the annotation strip at least as tall as the index
+  const fit = () => { layout.style.minHeight = mq.matches ? '' : (document.querySelector('.index-panel').offsetHeight - 12) + 'px'; };
+  fit(); mq.addEventListener('change', fit); document.fonts && document.fonts.ready.then(fit);
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

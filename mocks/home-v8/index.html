@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home v8 · linked index, blueprint accents</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+:root{
+  --pf-font-editorial:'Fraunces',Georgia,serif;
+  --pf-font-body:'Inter',system-ui,sans-serif;
+  --pf-font-mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  --bp:#1f3fd8;--bp2:#0e3b8f;--bpl:#e8f1ff;--cy:#9fd3ff;--or:#ed3801;
+  --pf-ink:#2b2622;
+  --pf-muted:#6b6b6b;
+  --pf-canvas:#f7f3ec;
+  --pf-card:#efe8dc;
+  --pf-card-border:color-mix(in srgb,var(--pf-ink) 12%,transparent);
+  --pf-card-radius:1.35rem;
+  --pf-radius-sm:.875rem;
+  --pf-card-transition:180ms;
+  --pf-underline:#b98f7e;
+  --pf-underline-hover:#0e3b8f;
+  --pf-accent:#0e3b8f;
+}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--pf-canvas);color:var(--pf-ink);font-family:var(--pf-font-body);font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0 0 0 55%;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(31,63,216,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(31,63,216,.08) 1px,transparent 1px);background-size:160px 160px;background-position:-1px -1px;-webkit-mask-image:linear-gradient(to right,transparent,#000 35%);mask-image:linear-gradient(to right,transparent,#000 35%)}
+.page{max-width:72rem;margin:0 auto;padding:4rem 2rem 3rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26rem);gap:4rem;align-items:start}
+h1{font-family:var(--pf-font-editorial);font-weight:400;font-size:3.25rem;line-height:1.05;margin:0 0 .5rem;letter-spacing:-.01em;color:var(--or)}
+.tagline{margin:0 0 1.5rem;color:var(--pf-muted)}
+.rule{border:0;border-top:1px dashed rgba(31,63,216,.45);margin:0 0 2rem;max-width:34rem}
+.prose{position:relative}
+.prose p{margin:0 0 1.1rem;max-width:34rem}
+.prose a{color:inherit;text-decoration:underline;text-decoration-color:var(--pf-underline);text-decoration-thickness:1px;text-underline-offset:.2em;transition:text-decoration-color var(--pf-card-transition)}
+.prose a:hover,.prose a.on{text-decoration-color:var(--pf-underline-hover);text-decoration-thickness:2px}
+a:focus-visible,.row-head:focus-visible{outline:2px solid var(--pf-accent);outline-offset:3px;border-radius:4px}
+.links{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-top:2.5rem;padding-top:1rem;border-top:1px dashed rgba(31,63,216,.45);max-width:34rem;font:500 .6875rem var(--pf-font-mono);letter-spacing:.14em;text-transform:uppercase}
+.links a{color:var(--bp2);text-decoration:none}
+.links a:hover{text-decoration:underline;text-underline-offset:.25em}
+.index{background:#fbf8f1;border:1.5px solid var(--bp2);border-radius:0;padding:0;position:sticky;top:2rem;box-shadow:5px 5px 0 rgba(14,59,143,.12)}
+.tb{display:grid;grid-template-columns:auto 1fr auto;background:var(--bp2);color:var(--bpl);border-bottom:3px double var(--cy)}
+.tb span{padding:.55rem .85rem;border-right:1px solid rgba(159,211,255,.4);font:500 .625rem var(--pf-font-mono);letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb span:last-child{border-right:0}
+.tb b{font-weight:700;letter-spacing:.14em}
+.tb .c{color:var(--cy)}
+.sheet{padding:.5rem;background-image:linear-gradient(rgba(31,63,216,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(31,63,216,.07) 1px,transparent 1px);background-size:24px 24px}
+.row{position:relative;background:#fbf8f1;border:1px solid transparent;transition:background var(--pf-card-transition),border-color var(--pf-card-transition)}
+.row+.row{margin-top:2px}
+.row.open{background:#fff;border-color:var(--bp)}
+.row::before,.row::after{content:'';position:absolute;width:7px;height:7px;opacity:0;transition:opacity var(--pf-card-transition);pointer-events:none}
+.row::before{top:-4px;left:-4px;border-top:1.5px solid var(--or);border-left:1.5px solid var(--or)}
+.row::after{bottom:-4px;right:-4px;border-bottom:1.5px solid var(--or);border-right:1.5px solid var(--or)}
+.row.open::before,.row.open::after{opacity:1}
+.row-head{display:grid;grid-template-columns:1.4rem 1fr;gap:.6rem;align-items:baseline;width:100%;text-align:left;background:none;border:0;font:inherit;color:inherit;padding:.5rem .75rem;cursor:pointer}
+.num{font:500 .625rem var(--pf-font-mono);letter-spacing:.08em;color:var(--bp)}
+.line{display:flex;align-items:baseline;gap:.5rem}
+.lead{flex:1;min-width:.75rem;border-bottom:1px dotted rgba(14,59,143,.5);transform:translateY(-.2em)}
+.when{font-family:var(--pf-font-mono);font-size:.625rem;letter-spacing:.04em;color:var(--bp2);white-space:nowrap}
+.when.none{color:var(--pf-muted)}
+.what{display:flex;flex-direction:column;min-width:0}
+.role{display:block}
+.title{font-family:var(--pf-font-editorial);font-size:1rem;line-height:1.25}
+.role{font-size:.75rem;color:var(--pf-muted);line-height:1.35}
+.row.open .title{text-decoration:underline;text-decoration-color:var(--bp);text-underline-offset:.2em}
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows 180ms ease}
+.row.open .more{grid-template-rows:1fr}
+.more>div{overflow:hidden;min-height:0}
+.more-in{display:grid;grid-template-columns:7.5rem 1fr;gap:1rem;padding:.25rem .75rem .9rem 2.45rem;align-items:start}
+.fig{position:relative;padding:12px 0 12px 12px;background-image:linear-gradient(rgba(31,63,216,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(31,63,216,.18) 1px,transparent 1px);background-size:10px 10px;background-color:var(--bpl);border:1px solid var(--bp)}
+.fig::before{content:'';position:absolute;left:3px;top:12px;bottom:12px;border-left:1px solid var(--bp);background:repeating-linear-gradient(to bottom,var(--bp) 0 1px,transparent 1px 100%);}
+.fig::after{content:'';position:absolute;left:12px;right:0;bottom:3px;border-bottom:1px solid var(--bp)}
+.photo{aspect-ratio:4/3;width:calc(100% - 12px);margin-left:0;object-fit:cover;background:#ddd3c3;transform:rotate(-1deg);box-shadow:0 2px 6px rgba(14,59,143,.25);border:2px solid #fff;display:block}
+.blurb{margin:0 0 .4rem;font-size:.8125rem;line-height:1.5}
+.read{font:500 .6875rem var(--pf-font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--bp2);text-decoration:none}
+.read:hover{text-decoration:underline}
+.row:not(.open) .more a{visibility:hidden}
+@media (max-width:860px){
+  .page{grid-template-columns:1fr;gap:2.5rem;padding:2.5rem 1.25rem}
+  h1{font-size:2.5rem}
+  .index{position:static}
+  body::before{display:none}
+  .more-in{grid-template-columns:6rem 1fr;gap:.75rem}
+  .links{margin-top:2rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="page">
+  <section>
+    <h1 id="name"></h1>
+    <p class="tagline" id="tagline"></p>
+    <hr class="rule">
+    <div class="prose" id="prose"></div>
+    <nav class="links" id="links" aria-label="Social"></nav>
+  </section>
+  <aside class="index" id="index" aria-label="Experience index"></aside>
+</main>
+<script src="/mocks/home-shared/load.js"></script>
+<script>
+(async () => {
+  const d = await loadHomeProse();
+  const $ = (id) => document.getElementById(id);
+  document.title = d.name;
+  $('name').textContent = d.name;
+  $('tagline').textContent = d.tagline;
+  $('prose').innerHTML = d.intro.map((p) => `<p>${p}</p>`).join('');
+  $('links').innerHTML = d.links.map((l) => `<a href="${l.href}">${l.label} ↗</a>`).join('');
+  const prose = $('prose'), index = $('index');
+  const ids = [...new Set([...prose.querySelectorAll('a[data-id]')].map((a) => a.dataset.id))].filter((i) => d.cards[i]);
+  const e = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const pad = (n) => String(n).padStart(2, '0');
+  const rowsHtml = ids.map((i, n) => {
+    const c = d.cards[i];
+    const ext = /^https?:/.test(c.link || '') ? ' target="_blank" rel="noopener"' : '';
+    return `<div class="row" data-id="${i}">
+      <button class="row-head" aria-expanded="false" aria-controls="m-${i}">
+        <span class="num">${pad(n + 1)}</span>
+        <span class="what"><span class="line"><span class="title">${e(c.title)}</span><span class="lead" aria-hidden="true"></span><span class="when${c.when ? '' : ' none'}">${c.when ? e(c.when) : '—'}</span></span><span class="role">${e(c.role)}</span></span>
+      </button>
+      <div class="more" id="m-${i}"><div><div class="more-in">
+        <div class="fig"><img class="photo" src="${e(c.image)}" alt="" loading="lazy"></div>
+        <div><p class="blurb">${e(c.blurb)}</p>${c.link ? `<a class="read" href="${e(c.link)}"${ext}>Read more ↗</a>` : ''}</div>
+      </div></div></div>
+    </div>`;
+  }).join('');
+  index.innerHTML = `<div class="tb"><span><b>FIG. 01</b></span><span>${e(d.name)}</span><span class="c">${pad(ids.length)}</span></div><div class="sheet">${rowsHtml}</div>`;
+  const rows = {};
+  index.querySelectorAll('.row').forEach((r) => (rows[r.dataset.id] = r));
+  const words = {};
+  prose.querySelectorAll('a[data-id]').forEach((a) => (words[a.dataset.id] = words[a.dataset.id] || []).push(a));
+  let cur = null;
+  function show(id) {
+    if (cur === id) return;
+    if (cur) {
+      rows[cur].classList.remove('open');
+      rows[cur].querySelector('.row-head').setAttribute('aria-expanded', 'false');
+      (words[cur] || []).forEach((a) => a.classList.remove('on'));
+    }
+    cur = id;
+    if (id && rows[id]) {
+      rows[id].classList.add('open');
+      rows[id].querySelector('.row-head').setAttribute('aria-expanded', 'true');
+      (words[id] || []).forEach((a) => a.classList.add('on'));
+    }
+  }
+  const fine = matchMedia('(hover:hover)').matches;
+  prose.querySelectorAll('a[data-id]').forEach((a) => {
+    const id = a.dataset.id;
+    a.addEventListener('mouseenter', () => show(id));
+    a.addEventListener('focus', () => show(id));
+    a.addEventListener('click', (ev) => { ev.preventDefault(); show(id); rows[id].scrollIntoView({ block: 'nearest' }); });
+  });
+  Object.keys(rows).forEach((id) => {
+    const r = rows[id], h = r.querySelector('.row-head');
+    if (fine) r.addEventListener('mouseenter', () => show(id));
+    h.addEventListener('focus', () => { if (h.matches(':focus-visible')) show(id); });
+    h.addEventListener('click', () => show(cur === id && !fine ? null : id));
+  });
+})();
+</script>
+</body>
+</html>

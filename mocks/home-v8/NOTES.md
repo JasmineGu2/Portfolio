@@ -1,0 +1,6 @@
+# home-v8: linked index, blueprint accents on cream
+- Idea: home-v4 kept as is (cream page, two-way linked index), with Jazz's blueprint motif added as accents, not a blue page.
+- Changed vs v4: name in orange #ed3801 over a dashed hairline; mono uppercase links row between dashed rules; grid only on the right side of the page, fading out before the prose (text never on bare grid); index card is a drawing sheet with a blue title block (FIG. 01 | name | count), faint grid behind rows, rows numbered 01-11, dotted leaders between title and mono date, open row framed in #1f3fd8 with orange corner ticks, photo on a grid backing with dimension ticks (tilt reduced to -1deg); link hover underline is #0e3b8f; "Read more" in mono. Row 11 (no `when`) shows a mono dash.
+- Fix vs v4: tapping a row on a phone opened then closed it (focus opened it, click toggled it shut). Button focus now only opens on keyboard focus (:focus-visible).
+- Copy: title block uses FIG. 01 (a label, not prose), d.name and the row count. No new words. If Jazz wants a heading word (e.g. an index label), it needs a field in content/home-prose.md.
+- Look at: shots/default-1440.png, shots/hover-tesla-1440.png, shots/phone-open-390.png.
