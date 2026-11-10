@@ -19,6 +19,10 @@ const nextConfig = {
   images: {
     domains: ['fonts.gstatic.com'],
   },
+  // The home mocks (mocks/home-vN) prefix public/ paths with /public so they also work from a plain file server.
+  async rewrites() {
+    return [{ source: '/public/:path*', destination: '/:path*' }]
+  },
   async redirects() {
     const devRedirects = [
       'hero-text-options',

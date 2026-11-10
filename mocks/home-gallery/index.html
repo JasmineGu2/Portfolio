@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Home mocks</title>
+<style>
+  :root { --cream: #f6f2ea; --ink: #2a2723; --muted: #6b6b6b; --bp: #0e3b8f; --line: rgba(14,59,143,.18); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font: 14px/1.5 ui-monospace, 'JetBrains Mono', monospace; }
+  header { padding: 24px 32px 8px; }
+  h1 { margin: 0; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--bp); }
+  p { margin: 4px 0 0; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(560px, 1fr)); gap: 24px; padding: 24px 32px 48px; }
+  figure { margin: 0; border: 1px solid var(--line); background: #fff; }
+  figcaption { display: flex; justify-content: space-between; padding: 8px 12px; border-bottom: 1px dashed var(--line); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+  figcaption a { color: var(--bp); }
+  .frame { height: 450px; overflow: hidden; position: relative; }
+  /* each mock renders at 1440x900 and is scaled down to fit */
+  iframe { width: 1440px; height: 900px; border: 0; transform: scale(.5); transform-origin: 0 0; position: absolute; inset: 0; }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; padding: 16px; } .frame { height: 225px; } iframe { transform: scale(.25); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Home mocks · v1 to v8</h1>
+  <p>Hover inside a preview, or open one full size. v5 to v8 are v1 to v4 with blueprint accents.</p>
+</header>
+<main class="grid" id="grid"></main>
+<script>
+  const mocks = [
+    ['v1', 'swap panel'], ['v2', 'popover'], ['v3', 'margin notes'], ['v4', 'linked index'],
+    ['v5', 'swap panel + blueprint'], ['v6', 'popover + blueprint'], ['v7', 'margin notes + blueprint'], ['v8', 'linked index + blueprint'],
+  ]
+  document.getElementById('grid').innerHTML = mocks.map(([v, name]) => `
+    <figure>
+      <figcaption><span>${v} · ${name}</span><a href="/mocks/home-${v}" target="_blank" rel="noreferrer">Open ↗</a></figcaption>
+      <div class="frame"><iframe src="/mocks/home-${v}" loading="lazy" title="Home mock ${v}, ${name}"></iframe></div>
+    </figure>`).join('')
+</script>
+</body>
+</html>
