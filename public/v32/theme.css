@@ -60,9 +60,9 @@ body.v-desk::after, .v-page::after {
 @media (max-width: 900px) { .v-ascii { width: 100vw; opacity: 0.1; } }
 
 /* ---- a window: square, thin ink frame, plain title bar with a dotted rule ---- */
-.v-win { position: relative; display: flex; flex-direction: column; min-width: 0; background: var(--v-win); border: 1px solid var(--v-ink); border-radius: 2px; }
+.v-win { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 0; background: var(--v-win); border: 1px solid var(--v-ink); border-radius: 2px; }
 .v-bar {
-  flex: none; display: flex; align-items: center; gap: 8px; height: 26px; padding: 0 12px; margin: 0;
+  flex: none; display: flex; align-items: center; justify-content: flex-start; gap: 8px; height: 26px; padding: 0 12px; margin: 0;
   color: var(--v-ink); font: 500 11px/1 var(--v-mono); text-transform: uppercase; letter-spacing: 0.06em;
   white-space: nowrap; overflow: hidden; border-bottom: 1px dotted var(--v-ink);
 }

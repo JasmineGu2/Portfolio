@@ -155,4 +155,4 @@ Title: Tools I've created
 Role: Fixes for my own pain points
 Blurb: A job scraping bot that sends new jobs to my Telegram, a Claude notification so I know when it's waiting on me, and a one-tap deep-work setup for my Mac.
 Image: /about/tools-created/job-bot.webp
-Link: /about
+Link: /play

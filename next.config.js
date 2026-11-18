@@ -48,10 +48,11 @@ const nextConfig = {
 
     return [
       { source: '/work', destination: '/', permanent: true },
-      // The Journey and Play are now one page, About me. Exact sources only: the gallery images live under /gallery/<file>.
-      { source: '/gallery', destination: '/about', permanent: false },
-      { source: '/architecture', destination: '/about', permanent: false },
-      { source: '/play', destination: '/about', permanent: false },
+      // The Journey, Play and About me are now one page, /play (the v32 rebuild, 2026-11-18). Exact sources only: the
+      // gallery images live under /gallery/<file>.
+      { source: '/about', destination: '/play', permanent: false },
+      { source: '/gallery', destination: '/play', permanent: false },
+      { source: '/architecture', destination: '/play', permanent: false },
       // Old standalone case-study routes were archived; their write-ups now live at /work/<slug>.
       ...['tesla', 'autodesk', 'intuit', 'omers', 'metaverse'].map((slug) => ({ source: `/${slug}`, destination: `/work/${slug}`, permanent: true })),
       ...devRedirects,

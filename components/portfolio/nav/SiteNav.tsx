@@ -6,7 +6,7 @@ import { HeartToggle } from '@/components/portfolio/nav/HeartToggle'
 
 const NAV_ITEMS = [
   { label: 'Work', href: '/' },
-  { label: 'About me', href: '/about' },
+  { label: 'About me', href: '/play' },
 ] as const
 
 function isActive(pathname: string, href: string) {
