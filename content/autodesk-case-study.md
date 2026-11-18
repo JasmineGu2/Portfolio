@@ -19,6 +19,7 @@ Dek: Building an internal data product at Autodesk: from a SQL editor migration 
 Meta: Summer 2026 · Autodesk · Product Management
 
 ## Overview
+TOC: Context
 
 In April 2026, PopSQL announced it was shutting down following its acquisition. For many of Autodesk's data teams, this was a pretty big deal. They used PopSQL every day to write queries, explore data, and work through analyses. By September 1, it would be gone. Around 360 people needed somewhere else to go.
 
@@ -33,7 +34,7 @@ I was the only PM on the product. There was no designer, and the engineering tea
 For most of the summer, I had to figure out what was actually holding the product back, what we could realistically fix, and where the team should spend its time.
 
 ## 01 — Understanding why people weren't switching
-TOC: Why people weren't switching
+TOC: The problem
 
 > The problem wasn't feature parity.
 
@@ -78,7 +79,7 @@ I understood why. We were building on top of an existing system, and there were 
 I had to find a way to improve the product without assuming we could rebuild it from scratch.
 
 ## 02 — Following the problem further
-TOC: Following the problem further
+TOC: Digging deeper
 
 > The export button that turned into a governance problem.
 
@@ -150,7 +151,7 @@ The conversations helped connect the work around existing classification backfil
 I didn't build the metadata infrastructure myself. What I did was connect two problems that had been discussed separately, find the people who could address them, and make the case for why they needed to be solved together.
 
 ## 03 — Rethinking the roadmap
-TOC: Rethinking the roadmap
+TOC: The plan
 
 > Building the foundation before the AI.
 
@@ -184,7 +185,7 @@ Putting AI third didn't mean ignoring it. It meant being more deliberate about w
 I wanted to make sure we were solving the problems that prevented people from trusting and using the product every day, while still exploring what the next generation of data tools could look like.
 
 ## 04 — Making the product better in the meantime
-TOC: Making it better in the meantime
+TOC: The solution
 
 > From user interviews to working prototypes.
 
@@ -219,7 +220,7 @@ I could hear someone describe a frustrating workflow in an interview and have so
 Building with Claude Code made it much easier to test ideas early, get feedback, and iterate without waiting for a full engineering cycle.
 
 ## 05 — Exploring AI without pretending it was ready
-TOC: Exploring AI
+TOC: Testing AI
 
 Putting AI lower on the roadmap didn't mean I stopped exploring it.
 
@@ -250,7 +251,7 @@ I also started thinking about how AI should fit into the editor itself. I wasn't
 That thinking would eventually lead to a much bigger project.
 
 ## 06 — Thinking beyond the SQL editor
-TOC: Beyond the SQL editor
+TOC: The vision
 
 > What if people didn't need to write SQL at all?
 
@@ -277,7 +278,7 @@ It was exciting to see an idea that started with individual user interviews turn
 But it also introduced a completely different challenge.
 
 ## 07 — Building with AI changes how fast you can build. Not how fast you can align.
-TOC: Building fast vs. aligning
+TOC: Spec Mode
 
 Working with Claude Code had made prototyping dramatically faster. I could turn an idea into something interactive without waiting for a full engineering cycle.
 
@@ -309,7 +310,7 @@ It was a small attempt to solve a problem I was seeing more and more often:
 > AI had made it much easier to build things quickly, but it hadn't made it easier for teams to build the same thing.
 
 ## 08 — What came out of the summer
-TOC: What came out of the summer
+TOC: Results
 
 The work grew considerably beyond the original migration. What started as improving an internal SQL editor evolved into product strategy, usability redesign, AI benchmarking, cross-team coordination, and a vision for a much broader data experience.
 
@@ -332,7 +333,7 @@ A lot of what made the summer successful was collaborative. Engineering built an
 My contribution was often in connecting those pieces: understanding the user problem, identifying what was underneath it, figuring out who needed to be involved, and turning that into something the team could act on.
 
 ## 09 — What I took away
-TOC: What I took away
+TOC: Takeaways
 
 Looking back, the most interesting part of the internship wasn't any individual feature. It was how often the problem I started with turned out to be a symptom of something else.
 
