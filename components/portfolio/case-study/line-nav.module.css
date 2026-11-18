@@ -1,4 +1,4 @@
-/* Scrollspy line navigation, adapted from Cue Foundations cue084. Desktop only; phones keep the "On this page" menu. */
+/* Scrollspy line navigation, adapted from Cue Foundations cue084, in the v32 theme (navy bar, mono labels). Desktop only; phones keep the "On this page" menu. Previous version: _to_delete/line-nav.module.pre-v32.css. */
 .lines {
   list-style: none;
   gap: 6px;
@@ -19,41 +19,39 @@
   content: '';
   position: absolute;
   left: 0;
-  top: calc(3px + 0.625em - 1px); /* centred on the label's first line (18px x 1.25 leading) */
+  top: calc(3px + 0.675em - 1px); /* centred on the label's first line (13px x 1.35 leading) */
   width: 8px;
   height: 2px;
-  border-radius: 2px;
-  background-color: #dcd8ce;
+  border-radius: 0;
+  background-color: #b9b9bf;
   transition: width 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), background-color 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 .line:hover::before {
   width: 14px;
-  background-color: #999;
+  background-color: var(--v-ink-soft);
 }
 .line[aria-current='true']::before {
   width: 22px;
-  background-color: var(--pf-dark, #141210);
+  background-color: var(--v-navy);
 }
 .line:focus-visible {
-  outline: 2px solid var(--pf-brand-orange-ink);
+  outline: 2px solid var(--v-navy);
   outline-offset: 2px;
 }
 /* Section name: always visible; muted until its section is the one being read */
 .tip {
   display: block;
-  font-size: 18px;
-  line-height: 1.25;
-  font-weight: 500;
-  color: var(--pf-muted, #8a857c);
+  font: 400 13px/1.35 var(--v-mono);
+  color: var(--v-muted);
   overflow-wrap: break-word;
   transition: color 0.3s ease;
 }
 .line:hover .tip {
-  color: #555;
+  color: var(--v-ink);
 }
 .line[aria-current='true'] .tip {
-  color: var(--pf-dark, #141210);
-  font-weight: 600;
+  color: var(--v-navy);
+  font-weight: 500;
 }
 @media (prefers-reduced-motion: reduce) {
   .line::before,

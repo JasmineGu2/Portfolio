@@ -1,4 +1,5 @@
-import { ArrowLeft } from 'lucide-react'
+import Script from 'next/script'
+import { V32StatusBar } from '@/components/portfolio/v32/V32StatusBar'
 import type { CaseStudy, CaseStudyBlock, CaseStudyMedia } from '@/lib/portfolio/case-studies'
 import { CASE_STUDY_LABELS } from '@/lib/portfolio/case-studies'
 import { TableOfContents } from './TableOfContents'
@@ -83,19 +84,43 @@ function HeroMedia({ media }: { media: CaseStudyMedia }) {
   )
 }
 
-/** A centred long-form case study: back link, header, hero media, sections, and the section list beside it. */
+function OverviewStrip({ columns }: { columns: NonNullable<CaseStudy['overview']> }) {
+  return (
+    <dl className={styles.overview}>
+      {columns.map((col) => (
+        <div key={col.label} className={styles.overviewCol}>
+          <dt className={styles.overviewLabel}>{col.label}</dt>
+          {col.values.map((v) => (
+            <dd key={v} className={styles.overviewValue}>
+              {v}
+            </dd>
+          ))}
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+/**
+ * A long-form case study in the home's v32 theme (public/v32/theme.css): grey grain desktop, the navy pixel block on the
+ * left, the ASCII field on the right, the article in a square ink-framed window with an inverted navy label bar, the
+ * overview strip at its top, the section list beside it, and the home's status bar pinned at the bottom.
+ */
 export function CaseStudyArticle({ study }: { study: CaseStudy }) {
   const tocItems = study.sections.map((section) => ({ id: section.id, label: section.tocLabel ?? section.heading }))
   const meta = study.meta.join(' · ')
   const hasWriteUp = study.sections.length > 0
 
   return (
-    <div className={styles.page}>
+    <div className={`v-page ${styles.page}`}>
+      <div className="v-pixelwall" aria-hidden="true" />
+      <pre className="v-ascii" data-v-ascii aria-hidden="true" />
+      <Script src="/v32/ascii.js" strategy="afterInteractive" />
       <div className={styles.frame}>
         <div className={styles.topRow}>
-          {/* a plain link on purpose: home's hero and tiles are built by scripts that only run on a full page load */}
+          {/* a plain link on purpose: the home is a static page, so it needs a full page load */}
           <a href={CASE_STUDY_LABELS.backHref} className={styles.back}>
-            <ArrowLeft className="h-3.5 w-3.5" aria-hidden />
+            <span aria-hidden="true">←</span>
             {CASE_STUDY_LABELS.back}
           </a>
         </div>
@@ -106,37 +131,45 @@ export function CaseStudyArticle({ study }: { study: CaseStudy }) {
           </aside>
         )}
 
-        <article className={styles.article}>
-          <header>
-            {study.eyebrow && <p className={styles.eyebrow}>{study.eyebrow}</p>}
-            <h1 className={styles.title}>{study.title}</h1>
-            {study.dek && <p className={styles.dek}>{study.dek}</p>}
-            {meta && <p className={styles.meta}>{meta}</p>}
-          </header>
+        <article className={`v-win v-check v-check-inv ${styles.article}`}>
+          <div className="v-bar v-inv">
+            <p>{study.eyebrow ?? study.title}</p>
+          </div>
+          <div className={styles.inner}>
+            <header>
+              <h1 className={styles.title}>{study.title}</h1>
+              {study.dek && <p className={styles.dek}>{study.dek}</p>}
+              {meta && <p className={styles.meta}>{meta}</p>}
+            </header>
 
-          {study.heroMedia && <HeroMedia media={study.heroMedia} />}
+            {study.overview && study.overview.length > 0 && <OverviewStrip columns={study.overview} />}
 
-          {study.tags && study.tags.length > 0 && (
-            <div className={styles.tagRow} aria-label={CASE_STUDY_LABELS.tagsAria} role="group">
-              <Block block={{ type: 'tags', items: study.tags }} />
+            {study.heroMedia && <HeroMedia media={study.heroMedia} />}
+
+            {study.tags && study.tags.length > 0 && (
+              <div className={styles.tagRow} aria-label={CASE_STUDY_LABELS.tagsAria} role="group">
+                <Block block={{ type: 'tags', items: study.tags }} />
+              </div>
+            )}
+
+            {!hasWriteUp && <p className={styles.comingSoon}>{CASE_STUDY_LABELS.comingSoon}</p>}
+
+            <div className={styles.body}>
+              {study.sections.map((section) => (
+                <section key={section.id} className={styles.section} aria-labelledby={section.id}>
+                  <h2 id={section.id} className={styles.heading} tabIndex={-1}>
+                    {section.heading}
+                  </h2>
+                  {section.blocks.map((block, index) => (
+                    <Block key={index} block={block} />
+                  ))}
+                </section>
+              ))}
             </div>
-          )}
-
-          {!hasWriteUp && <p className={styles.comingSoon}>{CASE_STUDY_LABELS.comingSoon}</p>}
-
-          <div className={styles.body}>
-            {study.sections.map((section) => (
-              <section key={section.id} className={styles.section} aria-labelledby={section.id}>
-                <h2 id={section.id} className={styles.heading} tabIndex={-1}>
-                  {section.heading}
-                </h2>
-                {section.blocks.map((block, index) => (
-                  <Block key={index} block={block} />
-                ))}
-              </section>
-            ))}
           </div>
         </article>
+
+        <V32StatusBar className={styles.status} />
       </div>
       <div data-case-study-end aria-hidden style={{ height: 1 }} />
     </div>

@@ -37,6 +37,8 @@ export default function RootLayout({
         <link rel="stylesheet" href="/mocks/k3.css" />
         <link rel="stylesheet" href="/mocks/k4.css" />
         <link rel="stylesheet" href="/mocks/k6.css" />
+        {/* the v32 theme shared with the static home: tokens, grain, pixel block, windows, status bar, pixel cursor */}
+        <link rel="stylesheet" href="/v32/theme.css" />
       </head>
       <body style={{ margin: 0, padding: 0 }} className="q q6" data-map="blue">
         <SoundProvider>

@@ -44,6 +44,8 @@ export interface CaseStudy {
   heroMedia?: CaseStudyMedia
   /** Skills and themes shown under the hero media. */
   tags?: string[]
+  /** The overview strip at the top (Role / Timeline / Scope / Goal), from content/case-overviews.md. */
+  overview?: { label: string; values: string[] }[]
   /** The written sections. Empty means the full write-up isn't ready yet, so the page shows a "coming soon" note. */
   sections: CaseStudySection[]
 }

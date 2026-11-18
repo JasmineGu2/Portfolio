@@ -8,6 +8,7 @@ import { TESLA_ARTICLE_BYLINE, TESLA_ARTICLE_SECTIONS } from './tesla-article'
 // The Autodesk write-up lives in content/autodesk-case-study.md (2026-11-18). ./autodesk-article.ts is the old version, no longer read.
 import { readCaseStudyMarkdown } from './markdown'
 import { RESUME_ARTICLES } from './resume-articles'
+import { getCaseOverview } from './overviews'
 import type { CaseStudy, CaseStudyMedia, CaseStudySection } from './types'
 
 export type { CaseStudy, CaseStudyBlock, CaseStudyMedia, CaseStudySection } from './types'
@@ -77,6 +78,10 @@ function fromCard(slug: WorkId): CaseStudy {
 }
 
 export function getCaseStudy(slug: WorkId): CaseStudy {
+  return { ...baseCaseStudy(slug), overview: getCaseOverview(slug) }
+}
+
+function baseCaseStudy(slug: WorkId): CaseStudy {
   if (slug === 'tesla') return longForm('tesla', TESLA_HERO_META, TESLA_ARTICLE_BYLINE, TESLA_ARTICLE_SECTIONS)
   if (slug === 'autodesk') {
     const md = readCaseStudyMarkdown('autodesk-case-study.md')
