@@ -24,14 +24,25 @@
 </head>
 <body>
 <header>
-  <h1>Home mocks · v1 to v8</h1>
-  <p>Hover inside a preview, or open one full size. v5 to v8 are v1 to v4 with blueprint accents.</p>
+  <h1>Home mocks · v1 to v31</h1>
+  <p>Hover inside a preview, or open one full size. v5 to v8 are v1 to v4 with blueprint accents. v9 to v12 are v5 with four different messages and the work videos back. v13 to v16 are round 2, written like admired personal sites.</p>
 </header>
 <main class="grid" id="grid"></main>
 <script>
   const mocks = [
     ['v1', 'swap panel'], ['v2', 'popover'], ['v3', 'margin notes'], ['v4', 'linked index'],
     ['v5', 'swap panel + blueprint'], ['v6', 'popover + blueprint'], ['v7', 'margin notes + blueprint'], ['v8', 'linked index + blueprint'],
+    ['v9', 'messaging A · hero first'], ['v10', 'messaging B · about me first'], ['v11', 'messaging C · problems I solve'], ['v12', 'messaging D · not on my resume'],
+    ['v13', 'round 2 · E role with a twist'], ['v14', 'round 2 · F status first'], ['v15', 'round 2 · G verb first'], ['v16', 'round 2 · H hello, handwritten'],
+    ['v17', 'D + currently working on (pick)'],
+    ['v18', 'v17 + Hong Kong recs note'],
+    ['v19', 'v18 + hero highlights'],
+    ['v20', 'v19 in an ASCII desktop theme'],
+    ['v21', 'ASCII + colour + experience · M intro, then the work'], ['v22', 'ASCII + colour + experience · N welcome first'], ['v23', 'ASCII + colour + experience · O zooming out'],
+    ['v24', 'one screen · tiled desktop'], ['v25', 'one screen · colour-coded work'], ['v26', 'one screen · pastel windows'],
+    ['v27', 'v24 · brick terminal'], ['v28', 'v24 · cyber ASCII'], ['v29', 'v24 · baseplate desktop'],
+    ['v30', 'v24 · original inspo + navy'],
+    ['v31', 'v30 · minimal, floating windows'],
   ]
   document.getElementById('grid').innerHTML = mocks.map(([v, name]) => `
     <figure>

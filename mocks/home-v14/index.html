@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home v14 · messaging mix</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* from design.md / portfolio-tokens.css */
+  --pf-font-editorial:'Fraunces',Georgia,serif;
+  --pf-font-body:'Inter',system-ui,sans-serif;
+  --pf-card-radius-sm:.875rem;
+  /* mock-specific: warm paper like the reference */
+  --paper:#f8f4ec;
+  --card:#efe8dc;
+  --ink:#2a2622;
+  --ink-soft:#5d554c;
+  --muted:#6b6b6b;
+  --line:color-mix(in srgb,var(--ink) 12%,transparent);
+  --underline:#c9a99a;
+  --underline-hover:var(--bp);
+  --accent:#0e3b8f;
+  /* blueprint tokens from public/mocks/k2.css */
+  --bp:#1f3fd8; --bp-deep:#0e3b8f; --bp-pale:#e8f1ff; --bp-cyan:#9fd3ff; --orange:#ed3801;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+/* faint blueprint grid, only in the page margins so prose never sits on it */
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(31,63,216,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(31,63,216,.08) 1px,transparent 1px);
+  background-size:96px 96px;background-position:center top;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(50% - 600px),transparent calc(50% - 560px),transparent calc(50% + 560px),#000 calc(50% + 600px),#000 100%);
+  mask-image:linear-gradient(90deg,#000 0,#000 calc(50% - 600px),transparent calc(50% - 560px),transparent calc(50% + 560px),#000 calc(50% + 600px),#000 100%)}
+.page{position:relative;z-index:1}
+html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--pf-font-body);-webkit-font-smoothing:antialiased}
+.page{max-width:1120px;margin:0 auto;padding:72px 48px 40px;min-height:100vh;display:flex;flex-direction:column}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 460px;gap:72px;align-items:start;flex:1}
+h1{font-family:var(--pf-font-editorial);font-weight:400;font-size:56px;line-height:1.05;letter-spacing:-.01em;margin:0 0 24px;color:var(--orange);padding-bottom:22px;max-width:34em;
+  background:
+    linear-gradient(var(--bp),var(--bp)) left bottom/1px 9px no-repeat,
+    linear-gradient(var(--bp),var(--bp)) right bottom/1px 9px no-repeat,
+    repeating-linear-gradient(90deg,rgba(31,63,216,.55) 0 6px,transparent 6px 11px) left 0 bottom 4px/100% 1px no-repeat}
+.tagline{font-size:17px;line-height:1.6;color:var(--ink-soft);margin:0 0 20px}
+.prose p{font-size:17px;line-height:1.65;margin:0 0 20px;max-width:34em}
+.prose a{color:inherit;text-decoration:underline;text-decoration-color:var(--underline);text-decoration-thickness:1.5px;text-underline-offset:3px;transition:text-decoration-color 150ms,color 150ms;border-radius:2px}
+.prose a:hover,.prose a.on{text-decoration-color:var(--underline-hover);color:#000}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.links{display:flex;gap:24px;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;margin-top:48px;padding-top:18px;border-top:1px dashed rgba(31,63,216,.45);position:relative}
+.links::before{content:"";position:absolute;left:0;top:-5px;width:1px;height:9px;background:var(--bp)}
+.links a{color:var(--muted);text-decoration:none}
+.links a:hover{color:var(--bp);text-decoration:underline;text-underline-offset:4px}
+.links span{font-size:10px}
+
+aside{position:sticky;top:72px}
+.mixtag{position:fixed;left:16px;bottom:16px;z-index:2;font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--bp-deep);background:var(--bp-pale);border:1px solid var(--bp-cyan);padding:6px 8px}
+.card{position:relative;background-color:var(--bp-deep);color:var(--bp-pale);border:1px solid #0a2d70;border-radius:var(--pf-card-radius-sm);padding:16px 20px 20px;height:470px;overflow:hidden;
+  background-image:linear-gradient(rgba(159,211,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(159,211,255,.16) 1px,transparent 1px),linear-gradient(rgba(159,211,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(159,211,255,.07) 1px,transparent 1px);
+  background-size:80px 80px,80px 80px,16px 16px,16px 16px;background-position:-1px -1px}
+.inner{height:100%;display:flex;flex-direction:column;transition:opacity 150ms ease}
+.inner.out{opacity:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex:none}
+.label{font:400 10px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--bp-cyan);margin:0}
+.tb{font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--bp-pale);border:1px solid var(--bp-cyan);background:var(--bp-deep);padding:6px 8px;white-space:nowrap;margin-left:auto}
+/* image frame: dimension line above, corner ticks */
+.frame{position:relative;padding:12px 0 0;flex:none}
+.frame::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;opacity:.8;
+  background:linear-gradient(var(--bp-cyan),var(--bp-cyan)) left top/1px 7px no-repeat,linear-gradient(var(--bp-cyan),var(--bp-cyan)) right top/1px 7px no-repeat,linear-gradient(var(--bp-cyan),var(--bp-cyan)) left 3px/100% 1px no-repeat}
+.fi{position:relative}
+.fi::after{content:"";position:absolute;inset:-5px;pointer-events:none;
+  background:
+   linear-gradient(var(--bp-cyan),var(--bp-cyan)) left top/10px 1px no-repeat,linear-gradient(var(--bp-cyan),var(--bp-cyan)) left top/1px 10px no-repeat,
+   linear-gradient(var(--bp-cyan),var(--bp-cyan)) right top/10px 1px no-repeat,linear-gradient(var(--bp-cyan),var(--bp-cyan)) right top/1px 10px no-repeat,
+   linear-gradient(var(--bp-cyan),var(--bp-cyan)) left bottom/10px 1px no-repeat,linear-gradient(var(--bp-cyan),var(--bp-cyan)) left bottom/1px 10px no-repeat,
+   linear-gradient(var(--bp-cyan),var(--bp-cyan)) right bottom/10px 1px no-repeat,linear-gradient(var(--bp-cyan),var(--bp-cyan)) right bottom/1px 10px no-repeat}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ph{width:100%;overflow:hidden;background:#0a2d70}
+.ph img,.ph video{width:100%;height:100%;object-fit:cover;display:block}
+.mini .ph{aspect-ratio:4/5}
+.mini h3{font-family:var(--pf-font-editorial);font-weight:500;font-size:16px;margin:14px 0 4px;color:#fff}
+.mini p{font:400 11px/1.5 var(--mono);letter-spacing:.04em;color:var(--bp-cyan);margin:0}
+.one .ph{height:200px}
+.one h3{font-family:var(--pf-font-editorial);font-weight:500;font-size:24px;margin:16px 0 4px;line-height:1.15;color:#fff}
+.meta{font:400 11px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--bp-cyan);margin:0 0 10px}
+.blurb{font-size:14px;line-height:1.55;color:var(--bp-pale);margin:0}
+.more{margin-top:auto;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#fff;text-decoration:none;align-self:flex-start;padding-top:10px}
+.more:hover{text-decoration:underline;text-underline-offset:4px}
+.card a:focus-visible{outline-color:var(--bp-cyan)}
+.one{display:contents}
+
+@media (max-width:960px){.cols{grid-template-columns:minmax(0,1fr) 400px;gap:40px}.page{padding:56px 32px 32px}}
+@media (max-width:720px){
+  .page{padding:40px 20px 28px}
+  h1{font-size:44px}
+  .cols{grid-template-columns:1fr;gap:12px}
+  aside{position:static}
+  .card{height:455px;padding:14px 16px 16px}
+  .one .ph{height:150px}
+  body::before{display:none}
+  .links{padding-top:36px}
+}
+@media (max-width:720px){.mixtag{position:static;display:inline-block;margin:0 20px 24px}}
+@media (prefers-reduced-motion:reduce){.inner,.prose a{transition:none}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="cols">
+    <main>
+      <h1 id="name"></h1>
+      <p class="tagline" id="tagline"></p>
+      <div class="prose" id="prose"></div>
+    </main>
+    <aside><div class="card" id="card" aria-live="polite"><div class="inner" id="inner"></div></div></aside>
+  </div>
+  <nav class="links" id="links" aria-label="Elsewhere"></nav>
+</div>
+<p class="mixtag" id="mixtag"></p>
+<script src="/mocks/home-shared/load.js"></script>
+<script>
+// Which messaging file this mock reads (content/<MIX>.md layered over content/home-prose.md). v9 to v12 differ only here.
+const MIX = 'home-mix-f';
+const RETURN_DELAY = 350;
+
+(async () => {
+  const d = await loadHomeProse(MIX);
+  const UI = { defaultLabel: d.panel.label || '', readMore: d.panel.more || '', defaultIds: d.panel.show || [] };
+  document.getElementById('mixtag').textContent = d.mixName;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s='') => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+  const ext = (h) => /^https?:/.test(h) ? ' target="_blank" rel="noopener"' : '';
+  document.title = d.name;
+  $('name').textContent = d.name;
+  $('tagline').textContent = d.tagline;
+  $('prose').innerHTML = d.intro.map(p => '<p>' + p + '</p>').join('');
+  $('links').innerHTML = d.links.map(l => '<a href="' + esc(l.href) + '"' + ext(l.href) + '>' + esc(l.label) + ' <span aria-hidden="true">↗</span></a>').join('');
+
+  const inner = $('inner');
+  const meta = (c) => esc([c.role, c.when].filter(Boolean).join(' · '));
+  const ids = Object.keys(d.cards);
+  const pad = (n) => String(n).padStart(2, '0');
+  const tb = (txt, n) => '<div class="top"><span class="tb">FIG. ' + pad(n) + ' · ' + esc(txt).toUpperCase() + '</span></div>';
+  // the work clips are back: a card with a Video line plays it (muted, looping) with its image as the poster.
+  // Clips load only when shown (the Tesla one is 14 MB); reduced motion gets the still image.
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fr = (c) => {
+    if (!c.image && !c.video) return '';
+    const media = c.video && !reduceMotion
+      ? '<video src="' + esc(c.video) + '"' + (c.image ? ' poster="' + esc(c.image) + '"' : '') + ' autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>'
+      : '<img src="' + esc(c.image || '') + '" alt="">';
+    return '<div class="frame"><div class="fi"><div class="ph">' + media + '</div></div></div>';
+  };
+  const html = {
+    def: () => tb(UI.defaultLabel, 0) + '<div class="pair">' +
+      UI.defaultIds.map(i => d.cards[i]).filter(Boolean).map(c =>
+        '<div class="mini">' + fr(c) + '<h3>' + esc(c.title) + '</h3><p>' + meta(c) + '</p></div>').join('') + '</div>',
+    one: (c) => '<div class="one">' + tb(c.title, ids.indexOf(c.id) + 1) + (c.label ? '<p class="label" style="margin:0 0 10px">' + esc(c.label) + '</p>' : '') +
+      fr(c) +
+      '<h3>' + esc(c.title) + '</h3><p class="meta">' + meta(c) + '</p><p class="blurb">' + esc(c.blurb || '') + '</p>' +
+      (c.link ? '<a class="more" href="' + esc(c.link) + '"' + ext(c.link) + '>' + esc(UI.readMore) + '</a>' : '') + '</div>'
+  };
+  Object.values(d.cards).forEach(c => { if (c.image) new Image().src = c.image; });
+
+  let cur = null, tOut = null, tBack = null;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isPhone = () => matchMedia('(max-width:720px)').matches;
+  function show(id) {
+    if (id === cur) return;
+    cur = id;
+    const render = () => { inner.innerHTML = id ? html.one(d.cards[id]) : html.def(); inner.classList.remove('out'); };
+    clearTimeout(tOut);
+    if (reduce) return render();
+    inner.classList.add('out');
+    tOut = setTimeout(render, 75);
+  }
+  const links = [...document.querySelectorAll('#prose a[data-id]')];
+  const setOn = (a) => links.forEach(x => x.classList.toggle('on', x === a));
+  function activate(a) { clearTimeout(tBack); setOn(a); show(a.dataset.id); }
+  function release() { clearTimeout(tBack); tBack = setTimeout(() => { setOn(null); show(null); }, RETURN_DELAY); }
+  const card = $('card');
+  links.forEach(a => {
+    a.addEventListener('mouseenter', () => activate(a));
+    a.addEventListener('focus', () => activate(a));
+    a.addEventListener('blur', release);
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      activate(a);
+      if (isPhone()) {
+        const r = card.getBoundingClientRect();
+        if (r.top < 0 || r.bottom > innerHeight) card.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+      }
+    });
+  });
+  // leaving prose returns to default, unless the pointer moves onto the card (keeps "Read more" clickable)
+  $('prose').addEventListener('mouseleave', () => { if (!isPhone()) release(); });
+  card.addEventListener('mouseenter', () => clearTimeout(tBack));
+  card.addEventListener('mouseleave', () => { if (!isPhone()) release(); });
+  card.addEventListener('focusin', () => clearTimeout(tBack));
+
+  inner.innerHTML = html.def();
+  document.body.dataset.ready = '1';
+})();
+</script>
+</body>
+</html>

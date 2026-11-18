@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home v25 · colour-coded sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* v25: colour-coded work on one compact sheet. Same semi-ASCII desktop as v21, but three columns that fit one screen,
+   and every card Label (Engineering, Product, Community, School, Side projects) owns a colour used everywhere it shows up. */
+:root{
+  --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  --pixel:'Silkscreen','JetBrains Mono',monospace;
+  --desk:#f2e2cb;            /* warm sand desktop */
+  --desk2:#ecd3b0;
+  --win:#fffcf6;
+  --ink:#2a2420; --ink-soft:#4d433b; --muted:#6a5f56;
+  --rule:#3b322b;
+  --blue:#0e3b8f; --orange:#ed3801;
+  --shadow:0 1px 2px rgba(60,35,10,.08),0 10px 26px -12px rgba(90,50,10,.32);
+  /* category colours: --c fill/border/bar, --cd dark enough for white text and for text on --cb, --cb tint */
+  --eng:#0e3b8f;  --eng-d:#0e3b8f;  --eng-b:#e6edfb;
+  --prod:#ed3801; --prod-d:#c22f00; --prod-b:#fde8df;
+  --com:#2f9e63;  --com-d:#17693f;  --com-b:#e1f3e8;
+  --sch:#f0a313;  --sch-d:#865000;  --sch-b:#fdf0cf;
+  --side:#c42a7a; --side-d:#a01f63; --side-b:#fbe4ef;
+}
+[data-k="eng"]{--c:var(--eng);--cd:var(--eng-d);--cb:var(--eng-b)}
+[data-k="prod"]{--c:var(--prod);--cd:var(--prod-d);--cb:var(--prod-b)}
+[data-k="com"]{--c:var(--com);--cd:var(--com-d);--cb:var(--com-b)}
+[data-k="sch"]{--c:var(--sch);--cd:var(--sch-d);--cb:var(--sch-b)}
+[data-k="side"]{--c:var(--side);--cd:var(--side-d);--cb:var(--side-b)}
+[data-k="def"]{--c:var(--blue);--cd:var(--blue);--cb:var(--eng-b)}
+*{box-sizing:border-box}
+html{background:var(--desk2)}
+body{margin:0;color:var(--ink);font:400 13px/1.55 var(--mono);-webkit-font-smoothing:antialiased;
+  background:radial-gradient(1200px 700px at 20% 0%,#f7e9d4 0,transparent 70%),radial-gradient(900px 600px at 100% 100%,#efcfa6 0,transparent 70%),var(--desk)}
+a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+.page{height:100vh;padding:14px 16px 62px;overflow:hidden}
+.cols{height:100%;display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr) minmax(0,1fr);gap:14px}
+.col2,aside{display:flex;flex-direction:column;gap:14px;min-height:0;min-width:0}
+
+/* every block is a floating window with a colour stripe on top */
+.win{position:relative;background:var(--win);border-radius:6px;box-shadow:var(--shadow);overflow:hidden;min-height:0}
+.win::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--stripe,var(--blue));z-index:2}
+.five{--stripe:linear-gradient(90deg,var(--eng) 0 20%,var(--prod) 20% 40%,var(--com) 40% 60%,var(--sch) 60% 80%,var(--side) 80%)}
+
+/* ---- intro window ---- */
+main{padding:19px 22px 16px;overflow:auto;display:flex;flex-direction:column}
+.prompt{font:500 12px/1.4 var(--mono);margin:0 0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prompt b{font-weight:500;background:var(--blue);color:#fff;padding:0 4px}
+h1{font:400 clamp(34px,3.5vw,50px)/1 var(--pixel);text-transform:lowercase;margin:0 0 10px}
+h1 .a{color:var(--blue)} h1 .b{color:var(--prod);text-shadow:3px 3px 0 #f6c453}
+.tagline{font:500 13px/1.55 var(--mono);color:var(--ink);margin:0 0 12px;padding:6px 10px;background:var(--sch-b);border-left:4px solid var(--sch)}
+.tagline::after{content:"_";margin-left:2px;color:var(--prod);animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.prose p{font:400 clamp(13px,1vw,14.5px)/1.58 var(--mono);margin:0 0 10px}
+.prose p:last-child{margin-bottom:0}
+.prose a{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--c,var(--blue));padding:0 1px;transition:background 120ms,color 120ms}
+.prose a:hover,.prose a.on{background:var(--cd,var(--blue));color:#fff}
+
+/* ---- experience window ---- */
+.xp{padding:19px 12px 12px}
+.box{position:relative;border:1px solid var(--rule);padding:15px 8px 8px}
+.box-t{position:absolute;top:-8px;left:10px;font:500 11px/1 var(--mono);color:var(--ink);background:var(--win);padding:0 6px;margin:0}
+.box-h{position:absolute;top:-7px;right:10px;font:400 11px/1 var(--mono);color:var(--muted);background:var(--win);padding:0 6px;margin:0}
+.xp ul{list-style:none;margin:0;padding:0}
+.xp li{margin:0 0 3px}
+.xp a{display:grid;grid-template-columns:44px minmax(0,1fr);gap:9px;align-items:start;padding:4px 6px 4px 4px;border-left:4px solid var(--c);background:var(--cb);color:var(--ink);text-decoration:none;font:400 13px/1.35 var(--mono);transition:background 120ms,color 120ms}
+.xp a .y{font-weight:500;font-size:12px;text-align:center;background:var(--cd);color:#fff;padding:1px 0;margin-top:1px}
+.xp a .c{font-weight:700}
+.xp a .r{color:var(--ink-soft)}
+.xp a:hover,.xp a.on{background:var(--cd);color:#fff}
+.xp a:hover .r,.xp a.on .r{color:#fff}
+.xp a:hover .y,.xp a.on .y{background:#fff;color:var(--cd)}
+.legend{display:flex;flex-wrap:wrap;gap:3px 12px;margin:9px 2px 0;font:400 11px/1.3 var(--mono);color:var(--ink-soft)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:9px;height:9px;background:var(--c);display:inline-block}
+
+/* ---- currently + highlights ---- */
+.now{padding:19px 12px 12px;flex:1 1 auto}
+.now>.box{padding:15px 10px 6px}
+.now ul{list-style:none;margin:0;padding:0}
+.now li{position:relative;padding:3px 0 3px 18px;margin:0 0 4px}
+.now li::before{content:">";position:absolute;left:2px;color:var(--com-d);font-weight:700}
+.now a{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--blue);transition:background 120ms,color 120ms}
+.now a:hover{background:var(--blue);color:#fff}
+.now-t{position:absolute;top:13px;left:22px;z-index:1;font:500 11px/1 var(--mono);color:var(--ink);background:var(--win);padding:0 6px;margin:0}
+.bunny{font:400 11px/1.2 var(--mono);color:var(--muted);white-space:pre;margin:6px 0 0 6px}
+.hl{--stripe:var(--side);padding:19px 12px 12px;flex:none}
+.hl .now-t{background:var(--win)}
+.hl li{padding:5px 8px 5px 26px;margin:0 0 5px;color:var(--ink);background:var(--hb)}
+.hl li::before{content:"";width:9px;height:9px;left:9px;top:11px;background:var(--hc)}
+.hl li:nth-child(1){--hc:var(--prod);--hb:var(--prod-b)}   /* 0→1 startup: product */
+.hl li:nth-child(2){--hc:var(--eng);--hb:var(--eng-b)}     /* 7 internships: engineering */
+.hl li:nth-child(3){--hc:var(--side);--hb:var(--side-b)}   /* the job agent: side project */
+.hl li:nth-child(4){--hc:var(--com);--hb:var(--com-b)}     /* the shelter: community */
+.hl li:nth-child(n+5){--hc:var(--sch);--hb:var(--sch-b)}
+.now{--stripe:var(--com)}
+
+/* ---- preview window: border and title tab follow the card's category ---- */
+.card{padding:16px 12px 12px;border:2px solid var(--c);flex:1 1 0;display:flex;flex-direction:column;transition:border-color 150ms}
+.card::before{height:6px;background:var(--c)}
+.inner{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;border:1px solid var(--c);padding:16px 12px 12px;transition:opacity 150ms ease}
+.inner.out{opacity:0}
+.top{position:absolute;top:-9px;left:10px;margin:0}
+.tb{font:700 11px/1 var(--mono);color:#fff;background:var(--cd);padding:4px 7px;white-space:nowrap}
+.one{display:contents}
+.label{font:500 11px/1.3 var(--mono);color:var(--cd);margin:0 0 8px}
+.label::before{content:"";display:inline-block;width:9px;height:9px;background:var(--c);margin-right:6px}
+.frame{flex:none}
+.ph{width:100%;overflow:hidden;background:#e8dccb;border:2px solid var(--c)}
+.ph img,.ph video{width:100%;height:100%;object-fit:cover;display:block}
+.one .ph{height:clamp(120px,30vh,280px)}
+.mini .ph{aspect-ratio:4/5}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mini h3{font:400 14px/1.2 var(--pixel);margin:9px 0 3px;color:var(--ink)}
+.mini p{font:400 11px/1.4 var(--mono);color:var(--ink-soft);margin:0}
+.mini{border-top:0}
+.one h3{font:400 19px/1.15 var(--pixel);margin:10px 0 3px;color:var(--cd)}
+.meta{font:400 11px/1.4 var(--mono);color:var(--muted);margin:0 0 6px}
+.blurb{font:400 13px/1.5 var(--mono);color:var(--ink);margin:0}
+.more{margin-top:auto;align-self:flex-start;font:500 12px/1 var(--mono);background:var(--cd);color:#fff;padding:6px 8px;text-decoration:none}
+.more:hover{background:#000}
+.blurb+.more{margin-top:8px}
+.inner:has(.more) .blurb{margin-bottom:auto}
+
+/* ---- rec note: a floating window over the layout ---- */
+.recbtn{font:500 11px/1 var(--mono);color:var(--prod-d);background:var(--prod-b);border:1px solid var(--prod);padding:3px 6px;margin-left:4px;cursor:pointer;vertical-align:1px;transition:background 120ms,color 120ms}
+.recbtn:hover{background:var(--prod-d);color:#fff}
+.recwrap{position:fixed;left:50%;top:50%;width:min(430px,calc(100vw - 28px));z-index:30;transform:translate(-50%,-46%);opacity:0;visibility:hidden;transition:opacity 160ms,transform 160ms,visibility 0s 160ms}
+.recwrap.open{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition-delay:0s}
+.recnote{position:relative;background:var(--win);border:2px solid var(--prod);padding:20px 16px 14px;box-shadow:0 0 0 100vmax rgba(60,35,10,.22),0 24px 60px -16px rgba(60,35,10,.55);border-radius:6px}
+.rect{position:absolute;top:-10px;left:12px;margin:0;font:700 11px/1 var(--mono);color:#fff;background:var(--prod-d);padding:4px 7px}
+.recx{position:absolute;top:-10px;right:12px;font:500 11px/1 var(--mono);background:var(--win);color:var(--ink);border:1px solid var(--rule);padding:3px 7px;cursor:pointer}
+.recx:hover{background:var(--ink);color:#fff}
+.recnote p.q{font:500 13px/1.5 var(--mono);margin:0 0 10px}
+.recnote p.q::before{content:"$ ";color:var(--prod-d)}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px;padding:0;border:0;min-width:0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.chip{font:400 12px/1 var(--mono);color:var(--ink-soft);background:var(--sch-b);border:1px solid var(--sch);padding:5px 6px;cursor:pointer;transition:background 120ms,color 120ms}
+.chips[data-group="kind"] .chip{background:var(--eng-b);border-color:var(--eng)}
+.chip:hover{background:#fff}
+.chip[aria-pressed="true"]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.recnote textarea,.recnote input{width:100%;font:400 13px/1.5 var(--mono);color:var(--ink);background:#fff;border:1px solid var(--rule);padding:7px 9px;margin:2px 0 8px;resize:vertical;border-radius:0}
+.recnote textarea{min-height:58px}
+.recrow{display:flex;gap:8px;align-items:center}
+.recrow input{margin:0;flex:1;min-width:0}
+.pin{font:700 12px/1 var(--mono);color:#fff;background:var(--prod-d);border:0;padding:10px 12px;cursor:pointer;white-space:nowrap}
+.pin:disabled{opacity:.45;cursor:default}
+.recstatus{font:400 11px/1.4 var(--mono);color:var(--muted);margin:8px 0 4px}
+.recs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;max-height:110px;overflow:auto}
+.now .recs li{margin:0;padding:6px 8px;font:400 12px/1.45 var(--mono);background:var(--sch-b);border-left:4px solid var(--sch)}
+.now .recs li::before{content:none}
+.recs .tag{font:500 10px/1 var(--mono);color:var(--ink);background:#fff;padding:2px 4px;margin-right:5px}
+.recs .by{color:var(--muted)}
+.recs li.new{animation:pinIn 260ms cubic-bezier(.2,.8,.2,1)}
+@keyframes pinIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+/* ---- status bar, pinned ---- */
+.status{position:fixed;left:16px;right:16px;bottom:12px;z-index:3;background:var(--win);border-radius:6px;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:10px 16px;font:400 12px/1 var(--mono);color:var(--ink-soft);border-bottom:4px solid var(--blue)}
+.status .l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.status .l::before{content:"";display:inline-block;width:8px;height:8px;background:var(--prod);margin-right:8px}
+.status .r{text-align:right;white-space:nowrap}
+.status .links{display:flex;gap:10px;margin:0}
+.status .links a{color:var(--ink);text-decoration:none;padding:2px 5px;border-bottom:2px solid var(--c)}
+.status .links a:nth-child(1){--c:var(--eng)} .status .links a:nth-child(2){--c:var(--prod)} .status .links a:nth-child(3){--c:var(--com)}
+.status .links a:hover{background:var(--c);color:#fff}
+.status .links span{display:none}
+
+@media (max-width:1100px){.cols{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:10px}.page{padding:10px 10px 62px}.col2,aside{gap:10px}}
+@media (max-width:860px),(max-height:620px){
+  .page{height:auto;overflow:visible;padding:12px 12px 70px}
+  .cols{height:auto;display:flex;flex-direction:column;gap:12px}
+  .col2,aside{display:contents}
+  main{order:1;overflow:visible}.xp{order:2}.card{order:3;flex:none;height:410px}.now{order:4}.hl{order:5}
+  h1{font-size:40px}
+  .status{grid-template-columns:1fr;text-align:center;left:10px;right:10px;bottom:8px}
+  .status .l,.status .r{display:none}
+  .status .links{justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){.tagline::after{animation:none}.recwrap,.recs li.new,.inner,.card{transition:none;animation:none}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="cols">
+    <main class="win five">
+      <p class="prompt" id="prompt" aria-hidden="true"></p>
+      <h1 id="name"></h1>
+      <p class="tagline" id="tagline"></p>
+      <div class="prose" id="prose"></div>
+    </main>
+    <div class="col2">
+      <section class="win xp five" id="xp" hidden><div class="box"><h2 class="box-t" id="xp-t"></h2><p class="box-h" id="xp-h"></p><ul id="xp-l"></ul><div class="legend" id="legend"></div></div></section>
+      <section class="win now" id="now" hidden><h2 class="now-t" id="now-t"></h2><div class="box"><ul id="now-l"></ul></div><p class="bunny" id="bunny" aria-hidden="true"></p></section>
+    </div>
+    <aside>
+      <div class="win card" id="card" data-k="def" aria-live="polite"><div class="inner" id="inner"></div></div>
+      <section class="win now hl" id="hl" hidden><h2 class="now-t" id="hl-t"></h2><div class="box"><ul id="hl-l"></ul></div></section>
+    </aside>
+  </div>
+  <footer class="status"><span class="l" id="st-l"></span><nav class="links" id="links" aria-label="Elsewhere"></nav><span class="r" id="st-r"></span></footer>
+</div>
+<script src="/mocks/home-shared/load.js"></script>
+<script>
+const MIX = ['home-mix-ascii', 'home-mix-m'];
+const RETURN_DELAY = 350;
+
+// ---- "Leave me a rec". Notes live in this browser only (localStorage) until a real store exists. ----
+const REC_KEY = 'jg-recs-v1';
+const readRecs = () => { try { return JSON.parse(localStorage.getItem(REC_KEY) || '[]') } catch { return [] } };
+const saveRecs = (a) => { try { localStorage.setItem(REC_KEY, JSON.stringify(a)) } catch {} };
+const escH = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+function recsHTML(r) {
+  const chips = (group, label, list) => '<fieldset class="chips" data-group="' + group + '"><legend class="vh">' + escH(label) + '</legend>' +
+    (list || []).map((x) => '<button type="button" class="chip" aria-pressed="false">' + escH(x) + '</button>').join('') + '</fieldset>';
+  return '<button type="button" class="recbtn" id="recbtn" aria-expanded="false" aria-controls="recwrap"><span id="recbtnt">' + escH(r.button || '') + '</span> <span aria-hidden="true">✎</span></button>' +
+    '<div class="recwrap" id="recwrap"><div><form class="recnote" id="recform" inert>' +
+      '<p class="rect">' + escH(r.button || '') + '</p><button type="button" class="recx" id="recx">' + escH(r.close || '') + '</button>' +
+      '<p class="q" id="recq">' + escH(r.prompt || '') + '</p>' +
+      chips('country', r.countrieslabel || 'Country', r.countries) + chips('kind', r.kindslabel || 'Kind', r.kinds) +
+      '<textarea id="rectext" maxlength="240" aria-labelledby="recq" placeholder="' + escH(r.placeholder || '') + '"></textarea>' +
+      '<div class="recrow"><input id="recname" maxlength="40" placeholder="' + escH(r.name || '') + '" aria-label="' + escH(r.name || '') + '"><button class="pin" id="recpin" disabled>' + escH(r.submit || '') + '</button></div>' +
+      '<p class="recstatus" id="recstatus" aria-live="polite"></p><ul class="recs" id="reclist"></ul>' +
+    '</form></div></div>';
+}
+function wireRecs(r) {
+  const $r = (id) => document.getElementById(id);
+  const btn = $r('recbtn'); if (!btn) return;
+  const wrap = $r('recwrap'), form = $r('recform'), text = $r('rectext'), name = $r('recname'), pin = $r('recpin'), status = $r('recstatus'), list = $r('reclist');
+  const pick = {};
+  const countLabel = (n) => n + ' ' + (n === 1 ? (r.countone || r.count || '') : (r.count || ''));
+  const render = (fresh) => {
+    const all = readRecs();
+    status.textContent = all.length ? countLabel(all.length) : (r.empty || '');
+    list.innerHTML = all.slice().reverse().map((x, i) => '<li' + (fresh && i === 0 ? ' class="new"' : '') + '>' +
+      [x.country, x.kind].filter(Boolean).map((t) => '<span class="tag">' + escH(t) + '</span>').join('') + escH(x.text) +
+      (x.name ? ' <span class="by">· ' + escH(x.name) + '</span>' : '') + '</li>').join('');
+  };
+  const sync = () => { pin.disabled = !text.value.trim(); };
+  form.querySelectorAll('.chips').forEach((g) => g.addEventListener('click', (e) => {
+    const c = e.target.closest('.chip'); if (!c) return;
+    const on = c.getAttribute('aria-pressed') !== 'true';
+    g.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', 'false'));
+    c.setAttribute('aria-pressed', String(on));
+    pick[g.dataset.group] = on ? c.textContent : '';
+  }));
+  text.addEventListener('input', sync);
+  const isOpen = () => btn.getAttribute('aria-expanded') === 'true';
+  const setOpen = (open) => {
+    wrap.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    form.inert = !open;
+    $r('recbtnt').textContent = open ? (r.close || '') : (r.button || '');
+    if (open) { render(); setTimeout(() => text.focus({ preventScroll: true }), 60); }
+  };
+  btn.addEventListener('click', () => setOpen(!isOpen()));
+  $r('recx').addEventListener('click', () => { setOpen(false); btn.focus(); });
+  document.addEventListener('mousedown', (e) => { if (isOpen() && !form.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+  form.addEventListener('keydown', (e) => { if (e.key === 'Escape') { setOpen(false); btn.focus(); } });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const t = text.value.trim(); if (!t) return;
+    const all = readRecs();
+    all.push({ text: t, name: name.value.trim(), country: pick.country || '', kind: pick.kind || '', at: Date.now() });
+    saveRecs(all);
+    text.value = ''; sync(); render(true);
+    text.focus({ preventScroll: true });
+    status.textContent = (r.thanks || '') + ' ' + countLabel(all.length);
+  });
+}
+
+(async () => {
+  const d = await loadHomeProse(MIX);
+  const UI = { defaultLabel: d.panel.label || '', readMore: d.panel.more || '', defaultIds: d.panel.show || [] };
+  const $ = (id) => document.getElementById(id);
+  const esc = (s='') => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+  const ext = (h) => /^https?:/.test(h) ? ' target="_blank" rel="noopener"' : '';
+  // category key from a card's Label text (Work · Engineering, Work · Product, Community, School, Side projects)
+  const kOf = (id) => {
+    const l = ((d.cards[id] || {}).label || '').toLowerCase();
+    return l.includes('engineering') ? 'eng' : l.includes('product') ? 'prod' : l.includes('community') ? 'com' : l.includes('school') ? 'sch' : l.includes('side') ? 'side' : 'def';
+  };
+  document.title = d.name;
+  const nameParts = d.name.split(' ');
+  $('name').innerHTML = nameParts.map((p, i) => '<span class="' + (i ? 'b' : 'a') + '">' + esc(p) + '</span>').join(' ');
+  $('tagline').textContent = d.tagline;
+  const ch = d.chrome || {};
+  if (ch.prompt) { const [pre, sel] = ch.prompt.split('|'); $('prompt').innerHTML = esc(pre) + (sel ? '<b>' + esc(sel) + '</b>' : ''); }
+  $('st-l').textContent = ch.status || '';
+  $('st-r').textContent = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  if (ch.bunny) $('bunny').textContent = ch.bunny.split('\\n').join('\n');
+  $('prose').innerHTML = d.intro.map(p => '<p>' + p + '</p>').join('');
+  $('prose').querySelectorAll('a[data-id]').forEach(a => { a.dataset.k = kOf(a.dataset.id); });
+  if (d.experience.rows.length) {
+    $('xp-t').textContent = d.experience.title;
+    $('xp-h').textContent = d.experience.hint;
+    $('xp-l').innerHTML = d.experience.rows.map(r => '<li><a href="#' + esc(r.id) + '" data-id="' + esc(r.id) + '" data-k="' + kOf(r.id) + '"><span class="y">' + esc(r.year) + '</span><span><span class="c">' + esc(r.title) + '</span> <span class="r">' + esc(r.role) + '</span></span></a></li>').join('');
+    // legend: the category names are the card Labels already in the content (the part after "·")
+    const seen = [];
+    Object.keys(d.cards).forEach(id => { const k = kOf(id); if (k !== 'def' && !seen.some(s => s.k === k)) seen.push({ k, t: d.cards[id].label.split('·').pop().trim() }); });
+    $('legend').innerHTML = seen.map(s => '<span data-k="' + s.k + '"><i></i>' + esc(s.t) + '</span>').join('');
+    $('xp').hidden = false;
+  }
+  if (d.currently.items.length) {
+    $('now-t').textContent = d.currently.title;
+    $('now-l').innerHTML = d.currently.items.map(i => '<li>' + (i.includes('{recs}') ? i.replace('{recs}', recsHTML(d.recs)) : i) + '</li>').join('');
+    wireRecs(d.recs);
+    $('now').hidden = false;
+  }
+  if (d.highlights.items.length) {
+    $('hl-t').textContent = d.highlights.title;
+    $('hl-l').innerHTML = d.highlights.items.map(i => '<li>' + i + '</li>').join('');
+    $('hl').hidden = false;
+  }
+  $('links').innerHTML = d.links.map(l => '<a href="' + esc(l.href) + '"' + ext(l.href) + '>' + esc(l.label) + ' <span aria-hidden="true">↗</span></a>').join('');
+
+  const inner = $('inner'), card = $('card');
+  const meta = (c) => esc([c.role, c.when].filter(Boolean).join(' · '));
+  const ids = Object.keys(d.cards);
+  const tb = (txt) => '<div class="top"><span class="tb">' + esc(txt).toLowerCase() + '</span></div>';
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fr = (c) => {
+    if (!c.image && !c.video) return '';
+    const media = c.video && !reduceMotion
+      ? '<video src="' + esc(c.video) + '"' + (c.image ? ' poster="' + esc(c.image) + '"' : '') + ' autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>'
+      : '<img src="' + esc(c.image || '') + '" alt="">';
+    return '<div class="frame"><div class="ph">' + media + '</div></div>';
+  };
+  const html = {
+    def: () => tb(UI.defaultLabel) + '<div class="pair">' +
+      UI.defaultIds.map(i => d.cards[i]).filter(Boolean).map(c =>
+        '<div class="mini" data-k="' + kOf(c.id) + '">' + fr(c) + '<h3>' + esc(c.title) + '</h3><p>' + meta(c) + '</p></div>').join('') + '</div>',
+    one: (c) => '<div class="one">' + tb(c.title) + (c.label ? '<p class="label">' + esc(c.label) + '</p>' : '') +
+      fr(c) +
+      '<h3>' + esc(c.title) + '</h3><p class="meta">' + meta(c) + '</p><p class="blurb">' + esc(c.blurb || '') + '</p>' +
+      (c.link ? '<a class="more" href="' + esc(c.link) + '"' + ext(c.link) + '>' + esc(UI.readMore) + '</a>' : '') + '</div>'
+  };
+  Object.values(d.cards).forEach(c => { if (c.image) new Image().src = c.image; });
+
+  let cur = null, tOut = null, tBack = null;
+  const reduce = reduceMotion;
+  const isPhone = () => matchMedia('(max-width:860px)').matches;
+  function show(id) {
+    if (id === cur) return;
+    cur = id;
+    const render = () => { card.dataset.k = id ? kOf(id) : 'def'; inner.innerHTML = id ? html.one(d.cards[id]) : html.def(); inner.classList.remove('out'); };
+    clearTimeout(tOut);
+    if (reduce) return render();
+    inner.classList.add('out');
+    tOut = setTimeout(render, 75);
+  }
+  const links = [...document.querySelectorAll('#prose a[data-id], #xp a[data-id]')];
+  const setOn = (a) => links.forEach(x => x.classList.toggle('on', x === a));
+  function activate(a) { clearTimeout(tBack); setOn(a); show(a.dataset.id); }
+  function release() { clearTimeout(tBack); tBack = setTimeout(() => { setOn(null); show(null); }, RETURN_DELAY); }
+  links.forEach(a => {
+    a.addEventListener('mouseenter', () => activate(a));
+    a.addEventListener('focus', () => activate(a));
+    a.addEventListener('blur', release);
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      activate(a);
+      if (isPhone()) {
+        const r = card.getBoundingClientRect();
+        if (r.top < 0 || r.bottom > innerHeight) card.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+      }
+    });
+  });
+  $('prose').addEventListener('mouseleave', () => { if (!isPhone()) release(); });
+  $('xp').addEventListener('mouseleave', () => { if (!isPhone()) release(); });
+  card.addEventListener('mouseenter', () => clearTimeout(tBack));
+  card.addEventListener('mouseleave', () => { if (!isPhone()) release(); });
+  card.addEventListener('focusin', () => clearTimeout(tBack));
+
+  inner.innerHTML = html.def();
+  document.body.dataset.ready = '1';
+})();
+</script>
+</body>
+</html>

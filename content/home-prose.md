@@ -14,6 +14,7 @@ When: dates
 Blurb: one or two sentences
 Image: a file in public/
 Link: where clicking goes
+Video: a clip in public/ that plays in the preview instead of the image (v9+; the image becomes its poster)
 -->
 
 # Name
@@ -36,12 +37,18 @@ I also build [tools for my own pain points](#tools).
 
 Looking to join a high-ownership, dynamic role in NYC or the Bay Area. Optimizing for learning.
 
+# Panel
+
+<!-- What the preview card shows before you hover a link (v9+). Show: two card ids. -->
+Label: Highlights
+Show: autodesk, tesla
+More: Read more ↗
+
 # Links
 
-<!-- X and Instagram handles still needed from Jazz; "#" until then. -->
+<!-- X handle still needed from Jazz; "#" until then. Instagram removed 2026-11-18 (her call). -->
 - [GitHub](https://github.com/JasmineGu2)
 - [X](#)
-- [Instagram](#)
 - [LinkedIn](https://www.linkedin.com/in/jasmine-gu-b2aa65201)
 
 # Cards
@@ -53,6 +60,7 @@ Role: Technical Platform Product Manager Intern
 When: May 2026 to present
 Blurb: Building governed, AI-assisted query experiences for Autodesk's data platform.
 Image: /work/autodesk-pm-still.jpg
+Video: /work/autodesk-pm.mp4
 Link: /work/autodesk
 
 ## tesla
@@ -62,6 +70,7 @@ Role: Frontend Engineering Intern
 When: Summer 2025
 Blurb: Turning factory-camera inference into workflows operators can act on.
 Image: /work/teslagif-poster.jpg
+Video: /work/teslagif.mp4
 Link: /work/tesla
 
 ## intuit
@@ -71,6 +80,7 @@ Role: Frontend Engineer Intern
 When: Summer 2024
 Blurb: Building onboarding experiences for TurboTax.com.
 Image: /work/Intuit-poster.jpg
+Video: /work/Intuit.mp4
 Link: /work/intuit
 
 ## autodesk-eng
@@ -80,6 +90,7 @@ Role: Full-Stack Engineering Intern
 When: Jan to May 2026
 Blurb: Building distributed asset-library services for Autodesk Fusion.
 Image: /work/autodesk-eng-poster.jpg
+Video: /work/autodesk-eng.mp4
 Link: /work/autodesk-eng
 
 ## stealth-startup
@@ -98,6 +109,7 @@ Role: Developer and Data Analyst Intern
 When: 2022 to 2023
 Blurb: Automating B2B prospecting and improving outreach performance. The company was later acquired by Tokens.com.
 Image: /work/metaversegroup-poster.jpg
+Video: /work/metaversegroup.mp4
 Link: /work/metaverse
 
 ## omers
@@ -107,6 +119,7 @@ Role: Solutions Engineer, ServiceNow
 When: Summer 2023
 Blurb: Digitizing enterprise workflows and internal services with ServiceNow.
 Image: /work/ServiceNowGif-poster.jpg
+Video: /work/ServiceNowGif.mp4
 Link: /work/omers
 
 ## hack-western

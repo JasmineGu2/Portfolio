@@ -2,10 +2,10 @@ import { readFileSync } from 'fs'
 import path from 'path'
 
 // Serves the static home mocks from mocks/ (not public/) so they deploy without copying them.
-// /mocks/home is the gallery; /mocks/home-v1..v8 are the mocks. Read at build time, so the output is static.
+// /mocks/home is the gallery; /mocks/home-v1..v16 are the mocks. Read at build time, so the output is static.
 const PAGES: Record<string, string> = {
   home: 'mocks/home-gallery/index.html',
-  ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8].map((n) => [`home-v${n}`, `mocks/home-v${n}/index.html`])),
+  ...Object.fromEntries(Array.from({ length: 31 }, (_, i) => i + 1).map((n) => [`home-v${n}`, `mocks/home-v${n}/index.html`])),
 }
 
 export const dynamic = 'force-static'
