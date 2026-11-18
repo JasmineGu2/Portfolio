@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home v32 · tiled desktop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== v24: "tiled desktop". Same ASCII-desktop motif as v21, but the windows are tiled edge to edge like i3/bspwm,
+   everything fits one screen, and each window gets its own colour. ===== */
+:root{
+  --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  --pixel:'Silkscreen','JetBrains Mono',monospace;
+  --win:#fbfaf8;
+  --ink:#24232a; --ink-soft:#46444d; --muted:#65636d;
+  --rule:#3a3a3e;
+  /* palette: her blue + orange, plus green, amber, pink. "-d" = text-safe on white (AA), "-t" = pale tint */
+  --blue:#0e3b8f;   --blue-t:#e6edfb;
+  --orange:#ed3801; --orange-d:#c32f00; --orange-t:#fdebe3;
+  --green:#1f7a4d;  --green-t:#e2f3ea;
+  --amber:#f2b83b;  --amber-t:#fdf0cf;
+  --pink:#f3a8b9;   --pink-d:#a3345f; --pink-t:#fde6ec;
+  --gap:10px;
+  --win-shadow:0 1px 2px rgba(20,20,40,.08),0 10px 26px -12px rgba(20,20,60,.28);
+}
+*{box-sizing:border-box}
+html{background:#dfe5f3}
+body{margin:0;color:var(--ink);font:400 13px/1.55 var(--mono);-webkit-font-smoothing:antialiased;min-height:100vh;
+  /* tinted desktop: blue-lilac to peach wash with a faint dot grid */
+  background:
+    radial-gradient(rgba(14,59,143,.16) 1px,transparent 1.2px) 0 0/18px 18px,
+    linear-gradient(135deg,#cdd9f4 0%,#e3dcf0 48%,#f8dcc9 100%);
+  background-attachment:fixed}
+a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+.page{padding:var(--gap);display:grid;gap:var(--gap)}
+.tiles{display:grid;gap:var(--gap)}
+.left,.right{display:grid;gap:var(--gap);min-width:0;min-height:0}
+
+/* ---- a window: coloured title bar + white body ---- */
+.win{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--win);border-radius:8px;box-shadow:var(--win-shadow);overflow:hidden;--bar:var(--blue);--bart:#fff;--c:var(--blue)}
+.bar{flex:none;display:flex;align-items:center;gap:8px;height:26px;padding:0 12px;background:var(--bar);color:var(--bart);font:500 12px/1 var(--mono);white-space:nowrap;overflow:hidden}
+.bar::before{content:"░▒▓";letter-spacing:-.05em;opacity:.65;font-size:11px}
+.bar h2,.bar p{margin:0;font:inherit}
+.bar .hint{margin-left:auto;font-weight:400;opacity:.85;overflow:hidden;text-overflow:ellipsis}
+.body{padding:14px 18px 16px;min-height:0;overflow:auto;flex:1}
+
+/* intro window (blue) */
+.intro{--bar:var(--blue)}
+.prompt{overflow:hidden;text-overflow:ellipsis}
+.prompt b{font-weight:500;background:#fff;color:var(--blue);padding:1px 5px;margin-left:1px}
+h1{font:400 clamp(34px,5.6vh,50px)/1 var(--pixel);text-transform:lowercase;color:var(--blue);margin:0 0 10px;text-shadow:3px 3px 0 var(--amber)}
+.tagline{margin:0 0 12px;font:500 13px/1.55 var(--mono);color:var(--ink)}
+.tagline::after{content:"_";margin-left:2px;color:var(--orange);animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.prose p{margin:0 0 10px;font:400 13px/1.58 var(--mono);color:var(--ink-soft)}
+.prose p:last-child{margin-bottom:0}
+.prose a{--c:var(--blue);color:var(--c);font-weight:500;text-decoration:none;border-bottom:1px dashed var(--c);padding:0 1px;transition:background 120ms,color 120ms}
+.prose a:nth-of-type(4n+2){--c:var(--orange-d)}
+.prose a:nth-of-type(4n+3){--c:var(--green)}
+.prose a:nth-of-type(4n+4){--c:var(--pink-d)}
+.prose a:hover,.prose a.on{background:var(--c);color:#fff}
+
+/* experience window (orange): an `ls`-style listing, year column in colour */
+.xp{--bar:var(--orange-d)}
+.xp .body{padding:8px 10px 10px}
+.xp ul{list-style:none;margin:0;padding:0}
+.xp a{--c:var(--blue);--ct:var(--blue-t);display:grid;grid-template-columns:44px 128px minmax(0,1fr);gap:10px;align-items:baseline;padding:3px 6px;color:var(--ink);text-decoration:none;font:400 13px/1.45 var(--mono);transition:background 120ms,color 120ms}
+.xp li:nth-child(4n+2) a{--c:var(--orange-d);--ct:var(--orange-t)}
+.xp li:nth-child(4n+3) a{--c:var(--green);--ct:var(--green-t)}
+.xp li:nth-child(4n+4) a{--c:var(--pink-d);--ct:var(--pink-t)}
+.xp .y{background:var(--ct);color:var(--c);font-weight:700;text-align:center;padding:0 3px}
+.xp .c{font-weight:500}
+.xp .r{color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xp a:hover,.xp a.on{background:var(--c);color:#fff}
+.xp a:hover .y,.xp a.on .y{background:#fff}
+.xp a:hover .r,.xp a.on .r{color:#fff}
+
+/* preview window (green, bar colour rotates per card) */
+.card{--bar:var(--green)}
+.inner{flex:1;min-height:0;display:flex;flex-direction:column;transition:opacity 150ms ease}
+.inner.out{opacity:0}
+.top{flex:none}
+.tb{display:flex;align-items:center;gap:8px;height:26px;padding:0 12px;background:var(--bar);color:var(--bart);font:500 12px/1 var(--mono);white-space:nowrap;overflow:hidden}
+.tb::before{content:"░▒▓";letter-spacing:-.05em;opacity:.65;font-size:11px}
+.top.p1 .tb{background:var(--blue);color:#fff}
+.top.p2 .tb{background:var(--orange-d);color:#fff}
+.top.p3 .tb{background:var(--amber);color:var(--ink)}
+.top.p4 .tb{background:var(--pink);color:var(--ink)}
+.pv{flex:1;min-height:0;padding:12px 14px 14px;display:flex;flex-direction:column}
+.pair{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mini{display:flex;flex-direction:column;min-height:0}
+.frame{flex:1;min-height:0;display:flex}
+.fi{flex:1;min-height:0;display:flex}
+.ph{flex:1;min-height:90px;overflow:hidden;background:#d8dbe6;border:1px solid var(--rule);position:relative}
+.ph img,.ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.mini h3,.one h3{font:400 15px/1.2 var(--pixel);color:var(--blue);margin:10px 0 3px}
+.mini:nth-child(2) h3{color:var(--orange-d)}
+.mini p{min-height:2.9em}
+.mini p,.meta{margin:0;font:400 12px/1.45 var(--mono);color:var(--muted)}
+.pv.one{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.one .frame{min-height:0}
+.one .txt{display:flex;flex-direction:column;min-height:0;overflow:auto}
+.one h3{font-size:19px;margin:0 0 4px}
+.label{margin:0 0 8px;font:500 11px/1.3 var(--mono);color:var(--green);background:var(--green-t);align-self:flex-start;padding:2px 6px}
+.blurb{margin:10px 0 0;font:400 13px/1.55 var(--mono);color:var(--ink)}
+.more{margin-top:auto;align-self:flex-start;font:500 12px/1 var(--mono);color:#fff;background:var(--blue);padding:7px 9px;text-decoration:none}
+.one .blurb+.more{margin-top:14px}
+.more:hover{background:var(--orange-d)}
+.card a:focus-visible{outline-color:var(--orange)}
+
+/* currently (amber) + highlights (pink) */
+.now{--bar:var(--amber);--bart:var(--ink)}
+.hl{--bar:var(--pink);--bart:var(--ink)}
+.now ul{list-style:none;margin:0;padding:0}
+.now .body{padding:10px 14px 12px}
+.now li{position:relative;padding:4px 8px 4px 26px;margin:0 0 5px;font:400 13px/1.45 var(--mono);color:var(--ink);background:var(--amber-t)}
+.now li::before{content:"";position:absolute;left:9px;top:10px;width:9px;height:9px;background:var(--amber)}
+.now li:nth-child(3n+2){background:var(--orange-t)}.now li:nth-child(3n+2)::before{background:var(--orange)}
+.now li:nth-child(3n+3){background:var(--green-t)}.now li:nth-child(3n+3)::before{background:var(--green)}
+.now a{color:var(--blue);font-weight:500;text-decoration:none;border-bottom:1px dashed var(--blue);transition:background 120ms,color 120ms}
+.now a:hover{background:var(--blue);color:#fff}
+.hl li:nth-child(4n+1){background:var(--blue-t)}.hl li:nth-child(4n+1)::before{background:var(--blue)}
+.hl li:nth-child(4n+2){background:var(--orange-t)}.hl li:nth-child(4n+2)::before{background:var(--orange)}
+.hl li:nth-child(4n+3){background:var(--green-t)}.hl li:nth-child(4n+3)::before{background:var(--green)}
+.hl li:nth-child(4n+4){background:var(--pink-t)}.hl li:nth-child(4n+4)::before{background:var(--pink-d)}
+.bunny{position:absolute;right:12px;bottom:6px;margin:0;font:400 11px/1.15 var(--mono);color:var(--ink-soft);white-space:pre;opacity:.8}
+
+/* ---- "Leave me a rec": the button sits in the list, the note floats over the layout ---- */
+.recbtn{font:500 11px/1 var(--mono);color:var(--ink);background:#fff;border:1px solid var(--rule);padding:4px 7px;margin-left:4px;cursor:pointer;vertical-align:1px;transition:background 120ms,color 120ms}
+.recbtn:hover,.recbtn[aria-expanded="true"]{background:var(--orange-d);border-color:var(--orange-d);color:#fff}
+.recwrap{position:fixed;right:var(--gap);bottom:calc(var(--gap) + 34px + var(--gap));width:min(400px,calc(100vw - 2*var(--gap)));max-height:calc(100vh - 80px);z-index:30;
+  opacity:0;visibility:hidden;transform:translateY(10px) scale(.98);transform-origin:bottom right;
+  transition:opacity 160ms ease,transform 200ms cubic-bezier(.2,.8,.2,1),visibility 0s linear 200ms}
+.recwrap.open{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.recwrap>div{max-height:inherit}
+.recnote{background:var(--win);border-radius:8px;border-top:26px solid var(--orange-d);padding:12px 14px 12px;box-shadow:0 2px 4px rgba(20,20,40,.1),0 24px 50px -12px rgba(20,20,60,.45);max-height:calc(100vh - 80px);overflow:auto;position:relative;margin:0}
+.recnote::before{content:"░▒▓";position:absolute;top:-20px;left:12px;font:500 11px/1 var(--mono);color:#fff;white-space:nowrap}
+.recnote p.q{margin:0 0 10px;font:500 13px/1.5 var(--mono);color:var(--ink)}
+.recnote p.q::before{content:"$ ";color:var(--orange-d)}
+.chips{display:flex;flex-wrap:wrap;gap:4px 2px;margin:0 0 8px;padding:0;border:0;min-width:0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.chip{font:400 12px/1 var(--mono);color:var(--ink-soft);background:transparent;border:0;padding:5px 3px;cursor:pointer}
+.chip::before{content:"[ "}.chip::after{content:" ]"}
+.chip:hover{background:var(--amber-t)}
+.chip[aria-pressed="true"]{background:var(--blue);color:#fff}
+.recnote textarea,.recnote input{width:100%;font:400 13px/1.5 var(--mono);color:var(--ink);background:#fff;border:1px solid var(--rule);padding:7px 9px;margin:2px 0 8px;resize:vertical}
+.recnote textarea{min-height:58px}
+.recrow{display:flex;gap:8px;align-items:center}
+.recrow input{margin:0;flex:1;min-width:0}
+.pin{font:500 12px/1 var(--mono);color:#fff;background:var(--orange-d);border:0;padding:10px 12px;cursor:pointer;white-space:nowrap}
+.pin:hover:not(:disabled){background:var(--blue)}
+.pin:disabled{opacity:.45;cursor:default}
+.recstatus{font:400 12px/1.4 var(--mono);color:var(--muted);margin:10px 0 6px}
+.recs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;max-height:150px;overflow:auto}
+.now .recs li{margin:0;padding:6px 8px;font-size:12px;line-height:1.45;background:var(--amber-t)}
+.now .recs li::before{content:none}
+.recs .tag{font:500 10px/1 var(--mono);color:var(--ink);background:var(--pink);padding:2px 4px;margin-right:5px}
+.recs .by{color:var(--muted)}
+.recs li.new{animation:pinIn 260ms cubic-bezier(.2,.8,.2,1)}
+@keyframes pinIn{from{opacity:0;transform:translateY(-4px) scale(.98)}to{opacity:1;transform:none}}
+
+/* ---- polybar-style status bar, coloured segments ---- */
+.status{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;gap:10px;height:34px;padding:4px;background:var(--win);border-radius:8px;box-shadow:var(--win-shadow);font:400 12px/1 var(--mono);color:var(--ink-soft)}
+.status>*{display:flex;align-items:center;min-width:0}
+.st-l{justify-self:start;background:var(--blue);color:#fff;padding:0 12px;border-radius:5px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.st-l::before{content:"● ";color:var(--amber);margin-right:6px}
+.st-r{justify-self:end;background:var(--amber);color:var(--ink);padding:0 12px;border-radius:5px;white-space:nowrap;font-weight:500}
+.links{display:flex;gap:6px;justify-content:center}
+.links a{--c:var(--blue);display:flex;align-items:center;padding:0 10px;border-radius:5px;color:var(--c);background:var(--blue-t);text-decoration:none;font-weight:500;text-transform:lowercase;transition:background 120ms,color 120ms}
+.links a:nth-child(3n+2){--c:var(--orange-d);background:var(--orange-t)}
+.links a:nth-child(3n+3){--c:var(--green);background:var(--green-t)}
+.links a:hover{background:var(--c);color:#fff}
+.links span{display:none}
+
+/* ---- desktop: one screen, no page scroll ---- */
+@media (min-width:901px){
+  html,body{height:100%;overflow:hidden}
+  .page{height:100vh;grid-template-rows:minmax(0,1fr) 34px}
+  .tiles{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);min-height:0}
+  .left{grid-template-rows:minmax(0,1fr) auto}
+  .right{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) auto}
+  .right .card{grid-column:1/-1}
+}
+@media (min-width:901px) and (min-height:821px){
+  .prose p{font-size:14px;line-height:1.65;margin-bottom:14px}
+  .tagline{font-size:14px;margin-bottom:16px}
+  .body{padding:18px 22px 18px}
+  h1{margin-bottom:14px}
+  .xp a{padding:4px 6px}
+}
+@media (min-width:901px) and (max-height:820px){
+  h1{font-size:34px;margin-bottom:12px}
+  .prose p{font-size:13px;line-height:1.5;margin-bottom:10px}
+  .tagline{margin-bottom:8px;line-height:1.45}
+  .body{padding:10px 16px 12px}
+  .xp a{padding:2px 6px}
+}
+/* ---- phone / narrow: stack and scroll normally ---- */
+@media (max-width:900px){
+  .tiles,.left,.right{grid-template-columns:1fr}
+  .pair{grid-template-columns:1fr 1fr}
+  .ph{min-height:130px}
+  .pv.one{grid-template-columns:1fr}
+  .one .frame{height:190px;flex:none}
+  .status{grid-template-columns:1fr;height:auto;padding:6px}
+  .st-l,.st-r{display:none}
+  .links{flex-wrap:wrap}
+  .links a{padding:8px 12px}
+  .recwrap{bottom:var(--gap);max-height:calc(100vh - 20px)}
+  .recnote{max-height:calc(100vh - 30px)}
+}
+@media (max-width:520px){
+  h1{font-size:38px}
+  .pair{gap:10px}
+  .pv{padding:10px}
+  .xp a{grid-template-columns:44px minmax(0,1fr);row-gap:0}
+  .xp .r{grid-column:2;white-space:normal}
+  .bar .hint{display:none}
+}
+@media (prefers-reduced-motion:reduce){.tagline::after{animation:none}.inner,.recwrap,.prose a,.xp a{transition:none}.recs li.new{animation:none}}
+/* ===== v30: back to the original inspo (context/images/ascii-desktop-ref-2026-11-18.png): grey desktop, white windows,
+   black-and-white type, with navy #0e3b8f as the ONLY accent. Layout is v24's (one screen, tiled). ===== */
+:root{
+  --win:#f7f7f8;
+  --ink:#2b2b2d; --ink-soft:#4a4a4e; --muted:#6c6c72; --rule:#3a3a3e;
+  --navy:#0e3b8f; --navy-t:#e8edf7;
+  --grey-t:#eeeef0;
+  /* every former accent becomes navy (solid) or a neutral grey (tint) */
+  --blue:var(--navy); --blue-t:var(--navy-t);
+  --orange:var(--navy); --orange-d:var(--navy); --orange-t:var(--grey-t);
+  --green:var(--navy); --green-t:var(--grey-t);
+  --amber:var(--navy); --amber-t:var(--grey-t);
+  --pink:var(--navy); --pink-d:var(--navy); --pink-t:var(--grey-t);
+  --win-shadow:0 1px 2px rgba(0,0,0,.06),0 10px 30px -12px rgba(0,0,0,.18);
+}
+html{background:#e4e5e7}
+body{background:#e4e5e7}
+
+/* title bars: plain, like the reference windows (title line in ink, thin rule under it) */
+.win{--bar:transparent;--bart:var(--ink);border-radius:6px}
+.bar,.tb{background:transparent!important;color:var(--ink)!important;border-bottom:1px solid #dcdde0;font-weight:500}
+.bar::before,.tb::before{content:"";display:none}
+.bar .hint{color:var(--muted);opacity:1}
+.prompt b{background:var(--navy);color:#fff}
+
+/* name: ink pixel letters, a small navy offset as the only flourish */
+h1{color:var(--ink);text-shadow:2px 2px 0 var(--navy-t)}
+.tagline::after{color:var(--navy)}
+
+/* links: ink with a dashed underline, navy fill on hover */
+.prose a,.prose a:nth-of-type(n){--c:var(--navy);color:var(--ink);border-bottom-color:var(--ink-soft)}
+.prose a:hover,.prose a.on{background:var(--navy);color:#fff;border-bottom-color:var(--navy)}
+.now a{color:var(--ink);border-bottom-color:var(--ink-soft)}
+
+/* experience: years in navy, rows invert to navy */
+.xp li a,.xp li:nth-child(n) a{--c:var(--navy);--ct:transparent}
+.xp .y{background:transparent;color:var(--navy)}
+.xp a:hover .y,.xp a.on .y{background:transparent;color:#fff}
+
+/* preview */
+.label{color:var(--navy);background:var(--navy-t)}
+.mini h3,.one h3,.mini:nth-child(2) h3{color:var(--ink)}
+.ph{background:#d9dadd}
+.more{background:var(--navy)}
+.more:hover{background:#0a2c6b}
+.card a:focus-visible{outline-color:var(--navy)}
+
+/* currently + highlights: grey rows, navy square markers */
+.now li,.now li:nth-child(n),.hl li:nth-child(n){background:var(--grey-t)}
+.now li::before,.now li:nth-child(n)::before,.hl li:nth-child(n)::before{background:var(--navy)}
+
+/* rec note */
+.recbtn:hover,.recbtn[aria-expanded="true"]{background:var(--navy);border-color:var(--navy)}
+.recnote{border-top-color:var(--ink)}
+.chip:hover{background:var(--grey-t)}
+.pin{background:var(--navy)}
+
+/* status bar: one navy segment, the rest plain */
+.st-l{background:var(--navy)}
+.st-l::before{color:#fff}
+.st-r{background:transparent;color:var(--ink-soft);font-weight:400}
+.links a,.links a:nth-child(n){--c:var(--navy);background:transparent;color:var(--ink-soft)}
+.links a:hover{background:var(--navy);color:#fff}
+/* ===== v31: v30's palette, but laid out like the first ASCII iteration (v20): floating windows with room around them,
+   not tiled edge to edge. Fewer words (content/home-mix-p.md). Still one screen at 1440x900. ===== */
+@media (min-width:901px){
+  html,body{height:auto;overflow:auto}
+  .page{height:auto;min-height:100vh;max-width:1160px;margin:0 auto;padding:56px 48px 20px;gap:28px;grid-template-rows:auto auto;align-content:start}
+  .tiles{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+  .left,.right{gap:24px;grid-template-rows:none;align-content:start}
+  .right{grid-template-columns:1fr}
+  .right .card{grid-column:auto;height:360px}
+  .win{box-shadow:0 1px 2px rgba(0,0,0,.05),0 12px 32px -14px rgba(0,0,0,.2)}
+  .body{padding:20px 24px 22px;overflow:visible}
+  h1{font-size:46px;margin-bottom:16px}
+  .tagline{font-size:14px;margin-bottom:18px}
+  .prose p{font-size:14px;line-height:1.7;margin-bottom:12px}
+  .xp a{padding:4px 6px}
+  .now .body{padding:14px 18px 16px}
+  .now li,.now li:nth-child(n),.hl li:nth-child(n){background:transparent;padding-left:22px;margin-bottom:6px}
+  .now li::before,.now li:nth-child(n)::before,.hl li:nth-child(n)::before{left:4px}
+  .bunny{display:none}
+  .status{position:sticky;bottom:16px;margin-top:8px}
+}
+@media (min-width:901px) and (max-height:820px){
+  .page{padding-top:32px;gap:20px}
+  .tiles,.left,.right{gap:18px}
+  .right .card{height:310px}
+  h1{font-size:38px}
+  .prose p{font-size:13px;line-height:1.6}
+  .body{padding:16px 20px 18px}
+}
+/* ===== v32: v31 + the "dither x ascii" motif Jazz sent (navy pixel block with a dithered edge, checker blocks,
+   inverted navy label bars, dotted rules, paper grain). Still navy-only. ===== */
+:root{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+html,body{background:#e6e6e8}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;background-image:var(--grain);opacity:.55;mix-blend-mode:multiply}
+/* the navy pixel block down the left edge: stepped silhouette + a dithered fringe (decorative only) */
+.pixelwall{position:fixed;left:0;top:0;bottom:0;width:150px;pointer-events:none;z-index:0}
+.pixelwall::before{content:"";position:absolute;inset:0;background:var(--navy);
+  clip-path:polygon(0 0,28% 0,28% 9%,46% 9%,46% 22%,62% 22%,62% 40%,40% 40%,40% 52%,58% 52%,58% 70%,78% 70%,78% 86%,94% 86%,94% 100%,0 100%)}
+.pixelwall::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:16%;
+  background:conic-gradient(var(--navy) 25%,transparent 0 50%,var(--navy) 0 75%,transparent 0) 0 0/8px 8px;
+  -webkit-mask-image:linear-gradient(90deg,transparent 60%,#000 75%,transparent 100%);mask-image:linear-gradient(90deg,transparent 60%,#000 75%,transparent 100%)}
+@media (min-width:901px){.page{position:relative;z-index:1;padding-left:150px;max-width:1260px}}
+@media (max-width:900px){.pixelwall{display:none}}
+/* windows: square, thin ink frame like the reference card */
+.win{border-radius:2px;border:1px solid var(--ink);box-shadow:none}
+.status{border-radius:2px;border:1px solid var(--ink);box-shadow:none}
+/* title lines become inverted navy label bars */
+.intro .bar{background:var(--navy)!important;color:#fff!important;border-bottom:0;letter-spacing:.04em;text-transform:uppercase}
+.intro .prompt b{background:#fff;color:var(--navy)}
+.bar,.tb{text-transform:uppercase;letter-spacing:.06em;font-size:11px;border-bottom:1px dotted var(--ink)!important}
+.bar .hint{text-transform:none;letter-spacing:0}
+/* checker blocks in the window corners */
+.win::after{content:"";position:absolute;right:10px;top:7px;width:40px;height:12px;pointer-events:none;
+  background:conic-gradient(var(--navy) 25%,transparent 0 50%,var(--navy) 0 75%,transparent 0) 0 0/6px 6px}
+.intro::after{background:conic-gradient(#fff 25%,transparent 0 50%,#fff 0 75%,transparent 0) 0 0/6px 6px}
+.xp::after{display:none}
+/* dotted rules between paragraphs and list rows */
+.prose p+p{border-top:1px dotted rgba(0,0,0,.25);padding-top:10px}
+.xp li+li a{border-top:1px dotted rgba(0,0,0,.18)}
+/* status bar: navy segment as a label bar */
+.st-l{border-radius:0;text-transform:uppercase;letter-spacing:.06em;font-size:11px}
+@media (prefers-reduced-motion:reduce){body::after{opacity:.4}}
+</style>
+</head>
+<body>
+<div class="pixelwall" aria-hidden="true"></div>
+<div class="page">
+  <div class="tiles">
+    <div class="left">
+      <main class="win intro">
+        <header class="bar"><p class="prompt" id="prompt" aria-hidden="true"></p></header>
+        <div class="body">
+          <h1 id="name"></h1>
+          <p class="tagline" id="tagline"></p>
+          <div class="prose" id="prose"></div>
+        </div>
+      </main>
+      <section class="win xp" id="xp" hidden><header class="bar"><h2 id="xp-t"></h2><p class="hint" id="xp-h"></p></header><div class="body"><ul id="xp-l"></ul></div></section>
+    </div>
+    <div class="right">
+      <aside class="win card" id="card" aria-live="polite"><div class="inner" id="inner"></div></aside>
+      <section class="win now" id="now" hidden><header class="bar"><h2 id="now-t"></h2></header><div class="body"><ul id="now-l"></ul></div><p class="bunny" id="bunny" aria-hidden="true"></p></section>
+      <section class="win now hl" id="hl" hidden><header class="bar"><h2 id="hl-t"></h2></header><div class="body"><ul id="hl-l"></ul></div></section>
+    </div>
+  </div>
+  <footer class="status"><span class="st-l" id="st-l"></span><nav class="links" id="links" aria-label="Elsewhere"></nav><span class="st-r" id="st-r"></span></footer>
+</div>
+<script src="/mocks/home-shared/load.js"></script>
+<script>
+// Which content files this mock reads (content/<MIX>.md layered over content/home-prose.md).
+const MIX = ['home-mix-ascii', 'home-mix-p'];
+const RETURN_DELAY = 350;
+
+// ---- "Leave me a rec". Notes live in this browser only (localStorage) until a real store exists. ----
+const REC_KEY = 'jg-recs-v1';
+const readRecs = () => { try { return JSON.parse(localStorage.getItem(REC_KEY) || '[]') } catch { return [] } };
+const saveRecs = (a) => { try { localStorage.setItem(REC_KEY, JSON.stringify(a)) } catch {} };
+const escH = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+function recsHTML(r) {
+  const chips = (group, label, list) => '<fieldset class="chips" data-group="' + group + '"><legend class="vh">' + escH(label) + '</legend>' +
+    (list || []).map((x) => '<button type="button" class="chip" aria-pressed="false">' + escH(x) + '</button>').join('') + '</fieldset>';
+  return '<button type="button" class="recbtn" id="recbtn" aria-expanded="false" aria-controls="recwrap"><span id="recbtnt">' + escH(r.button || '') + '</span> <span aria-hidden="true">✎</span></button>' +
+    '<div class="recwrap" id="recwrap"><div><form class="recnote" id="recform" inert>' +
+      '<p class="q" id="recq">' + escH(r.prompt || '') + '</p>' +
+      chips('country', r.countrieslabel || 'Country', r.countries) + chips('kind', r.kindslabel || 'Kind', r.kinds) +
+      '<textarea id="rectext" maxlength="240" aria-labelledby="recq" placeholder="' + escH(r.placeholder || '') + '"></textarea>' +
+      '<div class="recrow"><input id="recname" maxlength="40" placeholder="' + escH(r.name || '') + '" aria-label="' + escH(r.name || '') + '"><button class="pin" id="recpin" disabled>' + escH(r.submit || '') + '</button></div>' +
+      '<p class="recstatus" id="recstatus" aria-live="polite"></p><ul class="recs" id="reclist"></ul>' +
+    '</form></div></div>';
+}
+function wireRecs(r) {
+  const $r = (id) => document.getElementById(id);
+  const btn = $r('recbtn'); if (!btn) return;
+  const wrap = $r('recwrap'), form = $r('recform'), text = $r('rectext'), name = $r('recname'), pin = $r('recpin'), status = $r('recstatus'), list = $r('reclist');
+  const pick = {};
+  const countLabel = (n) => n + ' ' + (n === 1 ? (r.countone || r.count || '') : (r.count || ''));
+  const render = (fresh) => {
+    const all = readRecs();
+    status.textContent = all.length ? countLabel(all.length) : (r.empty || '');
+    list.innerHTML = all.slice().reverse().map((x, i) => '<li' + (fresh && i === 0 ? ' class="new"' : '') + '>' +
+      [x.country, x.kind].filter(Boolean).map((t) => '<span class="tag">' + escH(t) + '</span>').join('') + escH(x.text) +
+      (x.name ? ' <span class="by">· ' + escH(x.name) + '</span>' : '') + '</li>').join('');
+  };
+  const sync = () => { pin.disabled = !text.value.trim(); };
+  form.querySelectorAll('.chips').forEach((g) => g.addEventListener('click', (e) => {
+    const c = e.target.closest('.chip'); if (!c) return;
+    const on = c.getAttribute('aria-pressed') !== 'true';
+    g.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', 'false'));
+    c.setAttribute('aria-pressed', String(on));
+    pick[g.dataset.group] = on ? c.textContent : '';
+  }));
+  text.addEventListener('input', sync);
+  const setOpen = (open) => {
+    wrap.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    form.inert = !open;
+    $r('recbtnt').textContent = open ? (r.close || '') : (r.button || '');
+    if (open) { render(); setTimeout(() => text.focus({ preventScroll: true }), 230); }
+  };
+  btn.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
+  form.addEventListener('keydown', (e) => { if (e.key === 'Escape') { setOpen(false); btn.focus(); } });
+  // the note floats over the layout, so a click anywhere outside it closes it
+  document.addEventListener('mousedown', (e) => {
+    if (btn.getAttribute('aria-expanded') === 'true' && !wrap.contains(e.target) && !btn.contains(e.target)) setOpen(false);
+  });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const t = text.value.trim(); if (!t) return;
+    const all = readRecs();
+    all.push({ text: t, name: name.value.trim(), country: pick.country || '', kind: pick.kind || '', at: Date.now() });
+    saveRecs(all);
+    text.value = ''; sync(); render(true);
+    text.focus({ preventScroll: true }); // the Pin button just got disabled, so keep focus inside the note (Escape still closes it)
+    status.textContent = (r.thanks || '') + ' ' + countLabel(all.length);
+  });
+}
+
+(async () => {
+  const d = await loadHomeProse(MIX);
+  const UI = { defaultLabel: d.panel.label || '', readMore: d.panel.more || '', defaultIds: d.panel.show || [] };
+  const $ = (id) => document.getElementById(id);
+  const esc = (s='') => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+  const ext = (h) => /^https?:/.test(h) ? ' target="_blank" rel="noopener"' : '';
+  document.title = d.name;
+  $('name').textContent = d.name;
+  $('tagline').textContent = d.tagline;
+  const ch = d.chrome || {};
+  if (ch.prompt) { const [pre, sel] = ch.prompt.split('|'); $('prompt').innerHTML = esc(pre) + (sel ? '<b>' + esc(sel) + '</b>' : ''); }
+  $('st-l').textContent = ch.status || '';
+  $('st-r').textContent = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  if (ch.bunny) $('bunny').textContent = ch.bunny.split('\\n').join('\n');
+  $('prose').innerHTML = d.intro.map(p => '<p>' + p + '</p>').join('');
+  if (d.experience.rows.length) {
+    $('xp-t').textContent = d.experience.title;
+    $('xp-h').textContent = d.experience.hint;
+    $('xp-l').innerHTML = d.experience.rows.map(r => '<li><a href="#' + esc(r.id) + '" data-id="' + esc(r.id) + '"><span class="y">' + esc(r.year) + '</span><span class="c">' + esc(r.title) + '</span><span class="r">' + esc(r.role) + '</span></a></li>').join('');
+    $('xp').hidden = false;
+  }
+  if (d.currently.items.length) {
+    $('now-t').textContent = d.currently.title;
+    $('now-l').innerHTML = d.currently.items.map(i => '<li>' + (i.includes('{recs}') ? i.replace('{recs}', recsHTML(d.recs)) : i) + '</li>').join('');
+    wireRecs(d.recs);
+    $('now').hidden = false;
+  }
+  if (d.highlights.items.length) {
+    $('hl-t').textContent = d.highlights.title;
+    $('hl-l').innerHTML = d.highlights.items.map(i => '<li>' + i + '</li>').join('');
+    $('hl').hidden = false;
+  }
+  $('links').innerHTML = d.links.map(l => '<a href="' + esc(l.href) + '"' + ext(l.href) + '>' + esc(l.label) + ' <span aria-hidden="true">↗</span></a>').join('');
+
+  const inner = $('inner');
+  const meta = (c) => esc([c.role, c.when].filter(Boolean).join(' · '));
+  const ids = Object.keys(d.cards);
+  const pad = (n) => String(n).padStart(2, '0');
+  // the title bar of the preview window; its colour rotates with the card
+  const tb = (txt, n) => '<div class="top p' + (n % 5) + '"><span class="tb">fig. ' + pad(n) + ' · ' + esc(txt).toLowerCase() + '</span></div>';
+  // a card with a Video line plays it (muted, looping) with its image as the poster. Clips load only when shown; reduced motion gets the still image.
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fr = (c) => {
+    if (!c.image && !c.video) return '';
+    const media = c.video && !reduceMotion
+      ? '<video src="' + esc(c.video) + '"' + (c.image ? ' poster="' + esc(c.image) + '"' : '') + ' autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>'
+      : '<img src="' + esc(c.image || '') + '" alt="">';
+    return '<div class="frame"><div class="fi"><div class="ph">' + media + '</div></div></div>';
+  };
+  const html = {
+    def: () => tb(UI.defaultLabel, 0) + '<div class="pv"><div class="pair">' +
+      UI.defaultIds.map(i => d.cards[i]).filter(Boolean).map(c =>
+        '<div class="mini">' + fr(c) + '<h3>' + esc(c.title) + '</h3><p>' + meta(c) + '</p></div>').join('') + '</div></div>',
+    one: (c) => tb(c.title, ids.indexOf(c.id) + 1) + '<div class="pv one">' + fr(c) + '<div class="txt">' +
+      (c.label ? '<p class="label">' + esc(c.label) + '</p>' : '') +
+      '<h3>' + esc(c.title) + '</h3><p class="meta">' + meta(c) + '</p><p class="blurb">' + esc(c.blurb || '') + '</p>' +
+      (c.link ? '<a class="more" href="' + esc(c.link) + '"' + ext(c.link) + '>' + esc(UI.readMore) + '</a>' : '') + '</div></div>'
+  };
+  Object.values(d.cards).forEach(c => { if (c.image) new Image().src = c.image; });
+
+  let cur = null, tOut = null, tBack = null;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isPhone = () => matchMedia('(max-width:900px)').matches;
+  function show(id) {
+    if (id === cur) return;
+    cur = id;
+    const render = () => { inner.innerHTML = id ? html.one(d.cards[id]) : html.def(); inner.classList.remove('out'); };
+    clearTimeout(tOut);
+    if (reduce) return render();
+    inner.classList.add('out');
+    tOut = setTimeout(render, 75);
+  }
+  const links = [...document.querySelectorAll('#prose a[data-id], #xp a[data-id]')];
+  const setOn = (a) => links.forEach(x => x.classList.toggle('on', x === a));
+  function activate(a) { clearTimeout(tBack); setOn(a); show(a.dataset.id); }
+  function release() { clearTimeout(tBack); tBack = setTimeout(() => { setOn(null); show(null); }, RETURN_DELAY); }
+  const card = $('card');
+  links.forEach(a => {
+    a.addEventListener('mouseenter', () => activate(a));
+    a.addEventListener('focus', () => activate(a));
+    a.addEventListener('blur', release);
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      activate(a);
+      if (isPhone()) {
+        const r = card.getBoundingClientRect();
+        if (r.top < 0 || r.bottom > innerHeight) card.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+      }
+    });
+  });
+  // leaving prose or the list returns to default, unless the pointer moves onto the card (keeps "Read more" clickable)
+  $('prose').addEventListener('mouseleave', () => { if (!isPhone()) release(); });
+  $('xp').addEventListener('mouseleave', () => { if (!isPhone()) release(); });
+  card.addEventListener('mouseenter', () => clearTimeout(tBack));
+  card.addEventListener('mouseleave', () => { if (!isPhone()) release(); });
+  card.addEventListener('focusin', () => clearTimeout(tBack));
+
+  inner.innerHTML = html.def();
+  document.body.dataset.ready = '1';
+})();
+</script>
+</body>
+</html>

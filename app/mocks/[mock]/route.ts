@@ -5,7 +5,7 @@ import path from 'path'
 // /mocks/home is the gallery; /mocks/home-v1..v16 are the mocks. Read at build time, so the output is static.
 const PAGES: Record<string, string> = {
   home: 'mocks/home-gallery/index.html',
-  ...Object.fromEntries(Array.from({ length: 31 }, (_, i) => i + 1).map((n) => [`home-v${n}`, `mocks/home-v${n}/index.html`])),
+  ...Object.fromEntries(Array.from({ length: 32 }, (_, i) => i + 1).map((n) => [`home-v${n}`, `mocks/home-v${n}/index.html`])),
 }
 
 export const dynamic = 'force-static'

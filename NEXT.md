@@ -1,3 +1,13 @@
+**Now (2026-11-18, Jazz's latest ask, supersedes the list below as the goal):** remake the real home page and the whole website in mock v32's design (mocks/home-v32: grey grain desktop, ink-framed windows, navy-only accent, pixel name, dither/checker motif, one-screen home, messaging from content/home-mix-ascii.md + home-mix-p.md). The current live home is saved as git tag `home-before-v32` (commit 564960a). Plan it first (planner agent), build on a branch, check build + screenshots, and don't push to main until Jazz approves (main auto-deploys).
+
+Details she asked for along the way: take mock v32 (mocks/home-v32, the pick) further and bring the work pages into it.
+1. v33 = v32 + a cool asymmetric ASCII art layer in the background (decorative, navy/ink, behind the windows).
+2. Case-study pages ("all the work tabs") get v32's layout and theme, and their "Back to home" goes to the v32-style home. Build as mocks first (mocks/work-v1, reading content/autodesk-case-study.md), not on the live /work route.
+3. At the top of each case study: a brief overview strip like context/images/case-overview-strip-ref-2026-11-18.png: three columns "Collaborators / Timeline / Scope", small grey label over dark values, clean grotesk sans (Inter-like) on a light grain background. Use that typography.
+4. Replace the orange dot cursor (components/portfolio/cursor/SiteCursor.tsx) with a blue mouse pointer in the same navy (#0e3b8f) and ASCII/pixel theme.
+Ask Jazz before building: Autodesk collaborators (names), exact timeline (cards say "May 2026 to present"), scope labels. Don't invent them.
+Done today: home mocks v9 to v32 (messaging D picked; v31/v32 direction), Autodesk case study from content/autodesk-case-study.md with lists/tables and plain side-list labels, Instagram link removed. Local commits b946a99, f13e66d, 290eaa5; nothing pushed. v32 files uncommitted.
+
 **Now:** Jazz wants the hero to look like a reference screenshot she took on her Mac ("something like this, in a very clean manner"). It didn't come through (Mac temp path). Get the image (paste into chat or save to context/images/), then build clean hero mocks in mocks/hero-vN combining it with her pick of the stack mocks (mocks/stack-v1..v5, mocks/stack-compare/compare.png).
 
 ## Where things stand
