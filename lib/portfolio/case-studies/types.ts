@@ -6,6 +6,10 @@ export type CaseStudyBlock =
   /** A small heading inside a section. It is not listed in the side list. */
   | { type: 'subhead'; text: string }
   | { type: 'tags'; items: string[] }
+  /** A bullet list. */
+  | { type: 'list'; items: string[] }
+  /** A small table: header cells, then rows of cells. */
+  | { type: 'table'; head: string[]; rows: string[][] }
 
 export interface CaseStudySection {
   /** Anchor id: the URL hash and the side-list link target. */

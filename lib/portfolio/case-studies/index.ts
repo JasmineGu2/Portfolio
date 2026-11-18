@@ -4,9 +4,9 @@ import { getExperienceMediaAspect } from '@/lib/portfolio/experience-videos-data
 import { WORK_SHOWCASE } from '@/lib/portfolio/showcase-data'
 import { WORK_EXPERIENCE_PAGES } from '@/lib/portfolio/work-experience-content'
 import { TESLA_HERO_META } from '@/lib/portfolio/tesla-case-study'
-import { AUTODESK_HERO_META } from '@/lib/portfolio/autodesk-case-study'
 import { TESLA_ARTICLE_BYLINE, TESLA_ARTICLE_SECTIONS } from './tesla-article'
-import { AUTODESK_ARTICLE_BYLINE, AUTODESK_ARTICLE_SECTIONS } from './autodesk-article'
+// The Autodesk write-up lives in content/autodesk-case-study.md (2026-11-18). ./autodesk-article.ts is the old version, no longer read.
+import { readCaseStudyMarkdown } from './markdown'
 import { RESUME_ARTICLES } from './resume-articles'
 import type { CaseStudy, CaseStudyMedia, CaseStudySection } from './types'
 
@@ -79,7 +79,16 @@ function fromCard(slug: WorkId): CaseStudy {
 export function getCaseStudy(slug: WorkId): CaseStudy {
   if (slug === 'tesla') return longForm('tesla', TESLA_HERO_META, TESLA_ARTICLE_BYLINE, TESLA_ARTICLE_SECTIONS)
   if (slug === 'autodesk') {
-    return longForm('autodesk', AUTODESK_HERO_META, AUTODESK_ARTICLE_BYLINE, AUTODESK_ARTICLE_SECTIONS)
+    const md = readCaseStudyMarkdown('autodesk-case-study.md')
+    return {
+      slug: 'autodesk',
+      eyebrow: md.eyebrow,
+      title: md.title,
+      dek: md.dek,
+      meta: md.meta,
+      heroMedia: heroMediaFor('autodesk'),
+      sections: md.sections,
+    }
   }
   return fromCard(slug)
 }
