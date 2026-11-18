@@ -346,6 +346,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;bac
 /* status bar: navy segment as a label bar */
 .st-l{border-radius:0;text-transform:uppercase;letter-spacing:.06em;font-size:11px}
 @media (prefers-reduced-motion:reduce){body::after{opacity:.4}}
+.minilink{display:flex;flex:1;min-height:0;cursor:pointer}.minilink:hover .ph{outline:2px solid var(--navy);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -493,7 +494,7 @@ function wireRecs(r) {
   const html = {
     def: () => tb(UI.defaultLabel, 0) + '<div class="pv"><div class="pair">' +
       UI.defaultIds.map(i => d.cards[i]).filter(Boolean).map(c =>
-        '<div class="mini">' + fr(c) + '<h3>' + esc(c.title) + '</h3><p>' + meta(c) + '</p></div>').join('') + '</div></div>',
+        '<div class="mini">' + (c.link ? '<a class="minilink" href="' + esc(c.link) + '"' + ext(c.link) + ' aria-label="' + esc(c.title) + '">' + fr(c) + '</a>' : fr(c)) + '<h3>' + esc(c.title) + '</h3><p>' + meta(c) + '</p></div>').join('') + '</div></div>',
     one: (c) => tb(c.title, ids.indexOf(c.id) + 1) + '<div class="pv one">' + fr(c) + '<div class="txt">' +
       (c.label ? '<p class="label">' + esc(c.label) + '</p>' : '') +
       '<h3>' + esc(c.title) + '</h3><p class="meta">' + meta(c) + '</p><p class="blurb">' + esc(c.blurb || '') + '</p>' +

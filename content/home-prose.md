@@ -50,6 +50,7 @@ More: Read more ↗
 - [GitHub](https://github.com/JasmineGu2)
 - [X](#)
 - [LinkedIn](https://www.linkedin.com/in/jasmine-gu-b2aa65201)
+- [Resume](/resume.pdf)
 
 # Cards
 
