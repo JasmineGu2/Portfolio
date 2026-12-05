@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title></title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="pixelwall" aria-hidden="true"></div>
+<div class="page">
+  <header class="win intro">
+    <div class="bar" aria-hidden="true"></div>
+    <div class="body">
+      <h1 id="thesis"></h1>
+      <p class="sub" id="sub"></p>
+    </div>
+  </header>
+
+  <main class="win bench" aria-labelledby="apps-t">
+    <div class="bar"><h2 id="apps-t"></h2></div>
+    <div class="board" id="board">
+      <ul class="row hang" id="hang"></ul>
+      <ul class="row sit" id="sit"></ul>
+      <div class="shelf" aria-hidden="true"></div>
+      <div class="tag" id="tag" aria-hidden="true"></div>
+    </div>
+  </main>
+
+  <aside class="win badges" aria-labelledby="badges-t">
+    <div class="bar"><h2 id="badges-t"></h2></div>
+    <div class="body">
+      <ul class="ids" id="ids"></ul>
+      <ul class="patches" id="patches"></ul>
+    </div>
+  </aside>
+</div>
+<script src="gadgets.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

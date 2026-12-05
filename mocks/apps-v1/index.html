@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title></title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="apps.css">
+</head>
+<body>
+<div class="pixelwall" aria-hidden="true"></div>
+<div class="page">
+  <div class="tiles">
+    <div class="left">
+      <header class="win intro">
+        <div class="bar"><p class="prompt" id="prompt" aria-hidden="true"></p></div>
+        <div class="body">
+          <h1 id="name"></h1>
+          <p class="thesis" id="thesis"></p>
+          <p class="sub" id="sub"></p>
+        </div>
+      </header>
+      <section class="win badges" aria-labelledby="badges-t">
+        <div class="bar"><h2 id="badges-t"></h2></div>
+        <div class="body" id="badges"></div>
+      </section>
+    </div>
+    <div class="right">
+      <nav class="desk" aria-labelledby="apps-t">
+        <h2 class="desk-t" id="apps-t"></h2>
+        <ul class="icons" id="icons"></ul>
+      </nav>
+      <main class="win app" id="app" aria-live="polite"></main>
+    </div>
+  </div>
+  <footer class="status"><span class="st-l" id="st-l"></span><nav class="links" id="links" aria-label="Elsewhere"></nav><span class="st-r" id="st-r"></span></footer>
+</div>
+<script src="/mocks/home-shared/load.js"></script>
+<script src="apps.js"></script>
+</body>
+</html>
