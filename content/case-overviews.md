@@ -7,8 +7,8 @@ updated: 2026-11-18
 The strip of columns at the top of each /work/<slug> page (read by lib/portfolio/case-studies/overviews.ts).
 One `## slug` block per case study. Each `Label: value` line is one column, in this order; the label shows as written.
 Split a value into several lines with " · ". Leave a line out to drop that column. No Collaborators column (Jazz, 2026-11-18).
-Sources: Autodesk PM = content/autodesk-case-study.md + the home card (the role isn't on the resume yet); Hack Western and
-the IPS Fellowship = their home cards in content/home-prose.md; every other role = public/resume.pdf.
+Sources: Autodesk PM = content/autodesk-case-study.md + the home card (the role isn't on the resume yet); Hack Western =
+content/hack-western-case-study.md (2026-12-05); the IPS Fellowship = its home card in content/home-prose.md; every other role = public/resume.pdf.
 -->
 
 ## autodesk
@@ -54,10 +54,10 @@ Scope: Python and Selenium scraper bot · B2B email outreach
 Goal: Automate B2B prospecting and improve outreach performance
 
 ## hack-western
-Role: Product and Engineering Lead
-Timeline: 2023 to present
-Scope: Lead dev for 2 years · The live site for 2,000 students
-Goal: Ship the hackathon's live site
+Role: Product and Engineering Lead · Sole designer and engineer on the sponsor dashboard
+Timeline: Built November 14 to 20, 2026 · Ran live November 20 to 22
+Scope: Sponsor portal, coffee chats, judging and organizer views · Google Sheets, Postgres, Slack and Vercel cron · 15 sponsors
+Goal: Give sponsors, organizers and hackers one tool for the sponsor weekend that works the first time
 
 ## ivey-product
 Role: Product Fellowship Lead

@@ -51,3 +51,8 @@
 - Decision: the two hero polaroids and the free-time note get easyui RevealCard's tilt + cursor glare (+ caption reveal on the polaroids), written as Q.tilt in public/mocks/k6.js.
 - Why: /about is rendered by vanilla JS in public/mocks, so a React component can't sit inside those cards, and RevealCard's dark #0E0E0E styling clashes with the warm paper look. Porting kept the existing cards, drag, and content files; no new dependency.
 - Alternatives: `npx shadcn add Surajmaurya1/easyui/reveal-card` and rebuild those cards in React (bigger rewrite, two systems for the same cards).
+
+## 2026-12-05 · Hack Western case study: markdown write-up in the Rachel Chen format
+- Decision: /work/hack-western renders content/hack-western-case-study.md through the same parser as Autodesk. index.ts now maps slug to markdown file (MARKDOWN_CASE_STUDIES) instead of a special case for Autodesk. Structure follows rachelchen.tech: question headings, rejected options with one line on why, a "what broke" table, and two reflection takeaways.
+- Why: copy stays in content/ where Jazz edits it in Obsidian; the next 6 write-ups are one line each. Numbers come only from the hackwestern repo and the Spon Team sheet; gaps are TODO(Jazz) comments.
+- Alternatives: a separate HTML page styled like Rachel's site (would leave the v32 theme), or a hack-western-article.ts like Tesla's (hardcoded copy).

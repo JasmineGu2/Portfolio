@@ -83,17 +83,24 @@ export function getCaseStudy(slug: WorkId): CaseStudy {
 
 function baseCaseStudy(slug: WorkId): CaseStudy {
   if (slug === 'tesla') return longForm('tesla', TESLA_HERO_META, TESLA_ARTICLE_BYLINE, TESLA_ARTICLE_SECTIONS)
-  if (slug === 'autodesk') {
-    const md = readCaseStudyMarkdown('autodesk-case-study.md')
+  const file = MARKDOWN_CASE_STUDIES[slug]
+  if (file) {
+    const md = readCaseStudyMarkdown(file)
     return {
-      slug: 'autodesk',
+      slug,
       eyebrow: md.eyebrow,
       title: md.title,
       dek: md.dek,
       meta: md.meta,
-      heroMedia: heroMediaFor('autodesk'),
+      heroMedia: heroMediaFor(slug),
       sections: md.sections,
     }
   }
   return fromCard(slug)
+}
+
+/** Roles whose write-up is a markdown file in content/ (format: the comment at the top of autodesk-case-study.md). */
+const MARKDOWN_CASE_STUDIES: Partial<Record<WorkId, string>> = {
+  autodesk: 'autodesk-case-study.md',
+  'hack-western': 'hack-western-case-study.md',
 }
