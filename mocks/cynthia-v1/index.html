@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jasmine Gu · cynthia-v1 mock</title>
+<!-- Layout modelled on cynthwang.com/projects. Copy: content/home-cynthia.md + home-prose.md + case-overviews.md + *-case-study.md.
+     Serve the repo root and open /mocks/cynthia-v1/. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>
+  // Theme before first paint, so dark mode doesn't flash light
+  try { if (localStorage.getItem('cv1-theme') === 'dark' || new URLSearchParams(location.search).get('theme') === 'dark') document.documentElement.classList.add('dark') } catch (e) {}
+</script>
+</head>
+<body>
+  <div class="corner">
+    <span class="clock" id="clock"></span>
+    <button class="theme" id="theme" aria-label="Toggle dark mode">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+  </div>
+
+  <header class="motif" aria-hidden="true"><span id="motif-label"></span></header>
+
+  <main>
+    <section class="wrap top">
+      <div class="body">
+        <h1 class="sig" id="sig"><span class="name"></span></h1>
+        <div id="intro"></div>
+        <ul class="social" id="social"></ul>
+      </div>
+      <aside class="recent">
+        <h2 id="recent-title"></h2>
+        <ol id="recent"></ol>
+      </aside>
+    </section>
+
+    <nav class="tabs" aria-label="Sections"><div class="wrap" id="tabs"></div></nav>
+
+    <section class="wrap grid-wrap"><div class="grid" id="grid"></div></section>
+  </main>
+
+  <div class="pv" id="pv" hidden>
+    <div class="pv-scrim" data-close></div>
+    <div class="pv-book" role="dialog" aria-modal="true" aria-labelledby="pv-title">
+      <button class="pv-x" data-close aria-label="Close">×</button>
+      <button class="pv-turn pv-prev" id="pv-prev" aria-label="Previous project">←</button>
+      <button class="pv-turn pv-next" id="pv-next" aria-label="Next project">→</button>
+      <div class="pv-page" id="pv-page"></div>
+      <p class="pv-more" id="pv-more"></p>
+    </div>
+  </div>
+
+  <script src="../home-shared/load.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

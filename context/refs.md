@@ -44,3 +44,10 @@ One line each: what it is, why it matters. Open only when the task needs it.
 - mocks/home-v1..v8 - prose home with hover-to-learn-more (2026-11-09): v1 swap panel, v2 popover, v3 margin notes, v4 linked index; v5-v8 are the same four with blueprint accents on cream. All read copy from content/home-prose.md via mocks/home-shared/load.js (serve the repo root, open /mocks/home-vN/). Side-by-side: mocks/home-compare/compare.png and compare-blueprint.png.
 
 - Hack Western sponsor dashboard case study (content/hack-western-case-study.md): sources are the hackwestern repo origin/main docs/decisions.md + PRs #1208 #1215 #1223 #1227 #1228 #1230, and the "Spon Team RUN OF SHOW" Google Sheet (tabs Sponsor Day-Of, Coffee Chat Invites, Sponsor Judging). Format modeled on rachelchen.tech case studies (2026-12-05).
+
+## Cynthia Wang style (2026-12-07)
+- context/refs-cynthia/projects-1440.png, veros-1440.png, projects-390.png - cynthwang.com/projects and a case-study popup (Veros). Jazz's target structure: full-bleed art motif on top, script name, intro + "Most recently" list, dot tabs, 3-col project grid, case studies open as a popup with prev/next. Her HTML/CSS sit beside them (gitignored, study only).
+- mocks/cynthia-v1 - Jazz's site in that structure, motif left blank for her own art. Copy: content/home-cynthia.md (+ home-prose Cards, case-overviews, *-case-study.md). Serve the repo root, open /mocks/cynthia-v1/ (#autodesk opens a popup, ?theme=dark, ?tab=1).
+
+## Sticker motif (2026-12-08)
+- context/refs-stickers/ - sticker board that peels onto a to-do list (keyframes, poster, video, brief.md). Jazz's motif direction: minimalist die-cut stickers on a MacBook lid, peel/drag/slap interaction, above the Cynthia-style page.
