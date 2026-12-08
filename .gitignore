@@ -44,3 +44,13 @@ next-env.d.ts
 
 # verification screenshots (large, regenerated each session)
 mocks/_shots/
+
+# Cynthia Wang site refs: her HTML/CSS kept locally for study only, never committed
+context/refs-cynthia/*.html
+context/refs-cynthia/*.css
+
+# Other people's media saved as references: local only (repo is public)
+context/refs-cynthia/*.png
+context/refs-stickers/*.mp4
+context/refs-stickers/*.jpg
+context/library/

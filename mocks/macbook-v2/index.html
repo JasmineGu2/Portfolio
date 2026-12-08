@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jasmine Gu · macbook-v2 mock (unboxing)</title>
+<!-- Unboxing: peel the film, stickers slap on one by one, then the lid opens onto the site.
+     Copy: content/macbook-v2.md, macbook-stickers.md, home-cynthia.md. Serve the repo root, open /mocks/macbook-v2/.
+     ?done=1 starts peeled with stickers on; ?open=1 starts open; ?open=1&card=autodesk starts with a case study up. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="stage">
+    <div class="scene" id="scene">
+      <div class="world" id="world">
+        <div class="shadow"></div>
+
+        <!-- Base: hinge strip, keys, trackpad (drawn by app.js), front lip -->
+        <div class="base" id="base">
+          <svg viewBox="0 0 960 690" aria-hidden="true" id="deck"></svg>
+          <div class="lip"></div>
+        </div>
+
+        <!-- Lid: outer face (film + stickers) and inner face (screen). Hinged at the back edge. -->
+        <div class="lid" id="lid">
+          <div class="face outer">
+            <svg id="art" viewBox="-220 -150 1080 760" role="img">
+              <defs>
+                <linearGradient id="alu" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#e6e7e9"/><stop offset=".45" stop-color="#d6d8db"/><stop offset="1" stop-color="#c9cbcf"/>
+                </linearGradient>
+                <radialGradient id="aluLight" cx=".28" cy=".18" r=".9">
+                  <stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="mirror" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#fafafa"/><stop offset=".38" stop-color="#b9bcc1"/><stop offset=".52" stop-color="#f4f4f5"/><stop offset=".7" stop-color="#9da1a7"/><stop offset="1" stop-color="#e9eaec"/>
+                </linearGradient>
+                <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset=".58" stop-color="#fff" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="glintGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="curl" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset=".07" stop-color="#fff" stop-opacity=".95"/><stop offset=".3" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/>
+                </linearGradient>
+                <filter id="flapShadow" x="-50%" y="-50%" width="200%" height="200%">
+                  <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#2b3036" flood-opacity=".22"/>
+                </filter>
+                <!-- Die-cut: a 5px white border grown around the drawing -->
+                <filter id="die" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+                  <feMorphology in="SourceAlpha" operator="dilate" radius="5" result="grow"/>
+                  <feFlood flood-color="#fff"/><feComposite in2="grow" operator="in" result="border"/>
+                  <feMerge><feMergeNode in="border"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+                <filter id="drop" x="-40%" y="-40%" width="180%" height="180%">
+                  <feMorphology in="SourceAlpha" operator="dilate" radius="5" result="grow"/>
+                  <feGaussianBlur in="grow" stdDeviation="4"/>
+                  <feFlood flood-color="#2b3036"/><feComposite in2="SourceAlpha" operator="in"/>
+                </filter>
+                <clipPath id="side" clipPathUnits="userSpaceOnUse"><polygon id="sidePoly" points="-9999,-9999 9999,-9999 9999,9999 -9999,9999"/></clipPath>
+                <clipPath id="lidClip"><rect width="640" height="452" rx="24"/></clipPath>
+                <g id="filmFront">
+                  <rect x="-3" y="-3" width="646" height="458" rx="26" fill="#fbfbfa" fill-opacity=".8" stroke="#2b3036" stroke-opacity=".07"/>
+                  <rect x="-3" y="-3" width="646" height="458" rx="26" fill="url(#sheen)"/>
+                  <g transform="translate(640 452) rotate(-45)">
+                    <rect x="-26" y="-14" width="52" height="44" rx="9" fill="#fbfbfa" fill-opacity=".94" stroke="#2b3036" stroke-opacity=".1"/>
+                    <text id="tabLabel" class="tab-label" x="0" y="17" text-anchor="middle"></text>
+                  </g>
+                </g>
+                <g id="filmBack">
+                  <rect x="-3" y="-3" width="646" height="458" rx="26" fill="#f3f3f1"/>
+                  <g transform="translate(640 452) rotate(-45)"><rect x="-26" y="-14" width="52" height="44" rx="9" fill="#f3f3f1"/></g>
+                  <rect x="-3" y="-3" width="646" height="458" rx="26" fill="url(#curl)"/>
+                </g>
+
+                <!-- Sticker art: original drawings, each centred on 0,0 and about 80 wide -->
+                <g id="art-ship-it">
+                  <polygon points="0,-40 12.9,-17.8 38,-12.4 20.9,6.8 23.5,32.4 0,22 -23.5,32.4 -20.9,6.8 -38,-12.4 -12.9,-17.8" fill="#f6c744" stroke="#f6c744" stroke-width="7" stroke-linejoin="round"/>
+                  <text id="starText" class="hand" x="0" y="9" text-anchor="middle" fill="#6b4a10"></text>
+                </g>
+                <g id="art-nfc">
+                  <rect x="-34" y="-34" width="68" height="68" rx="14" fill="#e3b24a"/>
+                  <rect x="-34" y="-34" width="68" height="68" rx="14" fill="none" stroke="#b8862a" stroke-width="2"/>
+                  <circle cx="-19" cy="0" r="3.6" fill="#6b4a10"/>
+                  <g fill="none" stroke="#6b4a10" stroke-width="3.4" stroke-linecap="round">
+                    <path d="M-8.3,-6.4 A10 10 0 0 1 -8.3,6.4"/><path d="M-0.7,-12.9 A20 20 0 0 1 -0.7,12.9"/><path d="M7,-19.3 A30 30 0 0 1 7,19.3"/>
+                  </g>
+                </g>
+                <g id="art-catan">
+                  <polygon points="0,-40 34.6,-20 34.6,20 0,40 -34.6,20 -34.6,-20" fill="#efd27a" stroke="#efd27a" stroke-width="6" stroke-linejoin="round"/>
+                  <g fill="none" stroke="#c9a64a" stroke-width="2.4" stroke-linecap="round"><path d="M-16,-20 q4,-8 8,0"/><path d="M-4,-26 q4,-8 8,0"/><path d="M8,-20 q4,-8 8,0"/><path d="M-20,22 q4,8 8,0"/><path d="M12,22 q4,8 8,0"/></g>
+                  <circle r="14" fill="#f7efd8" stroke="#c9a64a" stroke-width="2"/>
+                  <text class="num" x="0" y="6" text-anchor="middle" fill="#b3392c">8</text>
+                </g>
+                <g id="art-poker">
+                  <circle r="38" fill="#c8373a"/>
+                  <circle r="31" fill="none" stroke="#fff" stroke-width="11" stroke-dasharray="14 10.35"/>
+                  <circle r="21" fill="#c8373a" stroke="#fff" stroke-width="2.5"/>
+                  <path d="M0,-9 L7,0 L0,9 L-7,0 Z" fill="#fff"/>
+                </g>
+                <g id="art-plane">
+                  <path d="M-46,32 C-36,36 -26,28 -22,18" fill="none" stroke="#0e3b8f" stroke-width="2.6" stroke-dasharray="3 6" stroke-linecap="round"/>
+                  <path d="M-40,-4 L40,-28 L-4,10 Z" fill="#2a63c9" stroke="#2a63c9" stroke-width="4" stroke-linejoin="round"/>
+                  <path d="M-4,10 L40,-28 L12,32 Z" fill="#0e3b8f" stroke="#0e3b8f" stroke-width="4" stroke-linejoin="round"/>
+                  <path d="M-4,10 L12,32 L5,13 Z" fill="#082a68" stroke="#082a68" stroke-width="3" stroke-linejoin="round"/>
+                </g>
+                <g id="art-thrift">
+                  <path d="M0,-27 C-26,-62 30,-64 12,-38" fill="none" stroke="#8a6a45" stroke-width="2.6" stroke-linecap="round"/>
+                  <path d="M-22,-36 L22,-36 L30,-28 L30,36 Q30,42 24,42 L-24,42 Q-30,42 -30,36 L-30,-28 Z" fill="#c79a63" stroke="#c79a63" stroke-width="4" stroke-linejoin="round"/>
+                  <circle cx="0" cy="-26" r="5.5" fill="#ecebe8" stroke="#9a7343" stroke-width="2"/>
+                  <g stroke="#8a5a2a" stroke-width="2.6" stroke-linecap="round"><path d="M-16,2 H16"/><path d="M-16,14 H8"/><path d="M-16,26 H12"/></g>
+                </g>
+                <g id="art-headphones">
+                  <path d="M-30,6 C-30,-46 30,-46 30,6" fill="none" stroke="#f2a7c3" stroke-width="9" stroke-linecap="round"/>
+                  <rect x="-42" y="-4" width="20" height="38" rx="9" fill="#f7b8d0" stroke="#f7b8d0" stroke-width="3"/>
+                  <rect x="22" y="-4" width="20" height="38" rx="9" fill="#f7b8d0" stroke="#f7b8d0" stroke-width="3"/>
+                  <rect x="-30" y="2" width="9" height="26" rx="4.5" fill="#e87aa4"/>
+                  <rect x="21" y="2" width="9" height="26" rx="4.5" fill="#e87aa4"/>
+                </g>
+                <g id="art-badge">
+                  <rect x="-38" y="-38" width="76" height="76" rx="18" fill="#0e3b8f"/>
+                  <text id="badgeText" class="badge-t" x="0" y="9" text-anchor="middle" fill="#fff"></text>
+                </g>
+              </defs>
+
+              <!-- Lid face -->
+              <rect width="640" height="452" rx="24" fill="url(#alu)"/>
+              <rect width="640" height="452" rx="24" fill="url(#aluLight)"/>
+              <rect x=".75" y=".75" width="638.5" height="450.5" rx="23.5" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.5"/>
+              <text id="mark" class="mark" x="320" y="262" text-anchor="middle" fill="url(#mirror)"></text>
+              <g clip-path="url(#lidClip)"><rect id="glint" class="glint" x="-260" y="-40" width="180" height="540" fill="url(#glintGrad)" transform="skewX(-18)"/></g>
+
+              <g id="stickers"></g>
+
+              <use id="film" href="#filmFront" clip-path="url(#side)"/>
+              <g id="flapOuter" class="flap-outer">
+                <g filter="url(#flapShadow)"><g clip-path="url(#side)"><g id="reflect"><use href="#filmBack"/></g></g></g>
+              </g>
+            </svg>
+            <button class="grip" id="grip" hidden><span class="grip-t" id="gripT"></span><span class="grip-pill"></span></button>
+          </div>
+
+          <div class="face inner" id="screen" inert>
+            <div class="glass">
+              <div class="desk">
+                <div class="menubar"><span class="mj">j</span><b id="menuName"></b><span class="sp"></span><span id="clock"></span></div>
+                <div class="win" id="win">
+                  <div class="win-bar"><i></i><i></i><i></i><span id="winTitle"></span></div>
+                  <div class="win-body" id="winBody">
+                    <section class="top">
+                      <div class="body">
+                        <h1 class="sig" id="sig"></h1>
+                        <div id="intro"></div>
+                        <ul class="social" id="social"></ul>
+                      </div>
+                      <aside class="recent"><h2 id="recentTitle"></h2><ol id="recent"></ol></aside>
+                    </section>
+                    <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+                    <div class="grid" id="grid"></div>
+                  </div>
+                  <div class="pv" id="pv" hidden role="dialog" aria-modal="true" aria-labelledby="pvTitle">
+                    <button class="pv-x" id="pvX" aria-label="Close">×</button>
+                    <div class="pv-page" id="pvPage"></div>
+                  </div>
+                  <div class="frost" id="frost"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="copy">
+      <p class="hint" id="hint" aria-live="polite"></p>
+      <button class="btn" id="btn"></button>
+      <button class="again" id="again" hidden></button>
+    </div>
+    <div class="tip" id="tip" role="status" hidden></div>
+  </main>
+  <script src="../home-shared/load.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

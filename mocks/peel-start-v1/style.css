@@ -1,0 +1,41 @@
+/* peel-start-v1: minimal grey canvas from the sticker board ref; one object, soft shadows, small grey type. */
+:root { --canvas: #ecebe8; --ink: #2b3036; --soft: #6b7178; --faint: #8b9097; --ease: cubic-bezier(.22, .61, .36, 1); }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--canvas); color: var(--ink); font: 400 15px/1.6 'Figtree', sans-serif; -webkit-font-smoothing: antialiased; overflow: hidden; }
+
+.scene { height: 100%; display: grid; grid-template-rows: 1fr auto; justify-items: center; align-items: center; padding: 2vh 16px 6vh; }
+#stage { width: min(1000px, 96vw); max-height: 74vh; touch-action: none; user-select: none; -webkit-user-select: none; }
+#stage.can-grab { cursor: grab; }
+#stage.grabbing { cursor: grabbing; }
+
+.lid-shadow { fill: #2b3036; opacity: .22; }
+.mark { font: 400 190px/1 'Mrs Saint Delafield', cursive; }
+.tab-label { font: 600 11px/1 'Figtree', sans-serif; letter-spacing: .08em; text-transform: uppercase; fill: var(--faint); }
+
+/* After the peel: the flap flies off, a glint crosses the lid */
+.flap-outer { transform-box: view-box; transition: transform .7s var(--ease), opacity .7s var(--ease); }
+.flap-outer.gone { opacity: 0; }
+.glint { opacity: 0; }
+.glint.run { animation: glint 1.3s var(--ease) .15s; }
+@keyframes glint { 0% { opacity: 1; transform: skewX(-18deg) translateX(0); } 100% { opacity: 1; transform: skewX(-18deg) translateX(1100px); } }
+#film { transition: opacity .35s; }
+#film.faded { opacity: 0; }
+
+.copy { min-height: 112px; text-align: center; }
+.hint { margin: 0 0 10px; color: var(--soft); }
+.peel-btn, .again { all: unset; cursor: pointer; font: 500 13px/1 'Figtree', sans-serif; color: var(--soft); padding: 8px 12px; border-radius: 999px; }
+.peel-btn { box-shadow: 0 0 0 1px rgba(43, 48, 54, .14); }
+.peel-btn:hover, .again:hover { color: var(--ink); }
+.peel-btn:focus-visible, .again:focus-visible, .enter:focus-visible { outline: 2px solid #0e3b8f; outline-offset: 3px; }
+.done { animation: rise .7s var(--ease) both; }
+.hello { margin: 0 0 6px; font-size: 17px; }
+.enter { display: inline-block; color: var(--ink); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(43, 48, 54, .3); }
+.again { display: block; margin: 10px auto 0; font-size: 12px; color: var(--faint); }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+.copy.peeled .hint, .copy.peeled .peel-btn { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .flap-outer, #film { transition-duration: .2s; }
+  .glint.run, .done { animation: none; }
+}

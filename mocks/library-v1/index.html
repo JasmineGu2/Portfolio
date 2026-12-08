@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jasmine Gu · inspo library</title>
+<!-- Copy and items: content/library.md. Serve the repo root and open /mocks/library-v1/. -->
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<style>
+  :root { --canvas: #ecebe8; --card: #fbfbfa; --ink: #2b3036; --soft: #6b7178; --faint: #8b9097; --line: rgba(43,48,54,.1); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--canvas); color: var(--ink); font: 400 15px/1.6 'Figtree', sans-serif; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 64px 32px 96px; }
+  h1 { margin: 0; font: 400 64px/1 'Mrs Saint Delafield', cursive; }
+  .intro { margin: 8px 0 40px; color: var(--soft); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+  .item { background: var(--card); border-radius: 12px; padding: 10px 10px 16px; box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 12px 28px -18px rgba(40,50,60,.45); }
+  .media { aspect-ratio: 16 / 10; border-radius: 8px; overflow: hidden; background: #e2e1de; display: grid; place-items: center; }
+  .media video, .media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .media .wait { color: var(--faint); font-size: 13px; border: 1px dashed rgba(43,48,54,.25); border-radius: 6px; padding: 6px 12px; }
+  .meta { padding: 12px 6px 0; }
+  .meta b { font-weight: 500; }
+  .meta p { margin: 2px 0 0; color: var(--soft); font-size: 14px; }
+  .row { display: flex; gap: 12px; align-items: center; margin-top: 10px; font-size: 13px; color: var(--faint); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #c08a5b; }
+  .dot.recreated { background: #4f8f8a; } .dot.saved { background: #0e3b8f; }
+  .row a { color: var(--ink); text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid #0e3b8f; outline-offset: 2px; }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <h1 id="title"></h1>
+    <p class="intro" id="intro"></p>
+    <div class="grid" id="grid"></div>
+  </main>
+<script>
+(async () => {
+  const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;')
+  let md = ''
+  try { const r = await fetch('/content/library.md'); if (r.ok) md = await r.text() } catch (e) {}
+  md = md.replace(/^---[\s\S]*?---/, '').replace(/<!--[\s\S]*?-->/g, '')
+  const fm = (md.match(/^title: (.+)$/m) || [])[1]
+  const sec = {}; let cur = null
+  for (const l of md.split(/\r?\n/)) { const h = l.match(/^# (.+)$/); if (h) { cur = h[1].trim(); sec[cur] = []; continue } if (cur) sec[cur].push(l) }
+  const items = []; let it = null
+  for (const l of sec.Items || []) {
+    const h = l.match(/^## (.+)$/); if (h) { it = { id: h[1].trim() }; items.push(it); continue }
+    const kv = it && l.match(/^(\w+): (.+)$/); if (kv) it[kv[1].toLowerCase()] = kv[2].trim()
+  }
+  document.getElementById('title').textContent = (sec.Title || []).join(' ').trim()
+  document.getElementById('intro').textContent = (sec.Intro || []).join(' ').trim()
+  const media = (i) => {
+    if (i.status === 'waiting for file' || !i.media) return `<span class="wait">${esc(i.status)}</span>`
+    return /\.(mp4|webm|mov)$/i.test(i.media)
+      ? `<video src="${esc(i.media)}" muted loop playsinline preload="none"${i.poster ? ` poster="${esc(i.poster)}"` : ""} aria-label="${esc(i.title)}"></video>`
+      : `<img src="${esc(i.media)}" alt="${esc(i.title)}" loading="lazy">`
+  }
+  document.getElementById('grid').innerHTML = items.map((i) => `
+    <article class="item">
+      <div class="media">${media(i)}</div>
+      <div class="meta">
+        <b>${esc(i.title)}</b>
+        <p>${esc(i.note)}</p>
+        <div class="row"><span class="dot ${esc((i.status || '').split(' ')[0])}"></span>${esc(i.status)} · ${esc(i.added)}
+          ${i.mock ? ` · <a href="${esc(i.mock)}">mock</a>` : ''}${i.source ? ` · <a href="${esc(i.source)}" target="_blank" rel="noopener">source</a>` : ''}</div>
+      </div>
+    </article>`).join('')
+  // Play a clip only while hovered or focused, so the page never decodes several videos at once
+  document.querySelectorAll('.item video').forEach((v) => {
+    const card = v.closest('.item')
+    card.addEventListener('mouseenter', () => v.play().catch(() => {}))
+    card.addEventListener('mouseleave', () => v.pause())
+  })
+})()
+</script>
+</body>
+</html>

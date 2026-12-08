@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jasmine Gu · macbook-v3 mock (Decorate it)</title>
+<!-- Variant 3 "Decorate it": sticker-board layout, the to-do list is replaced by the closed lid of Jazz's laptop.
+     Copy: content/macbook-v3.md, content/macbook-stickers.md, content/home-cynthia.md. Serve the repo root and open /mocks/macbook-v3/. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs id="defs"></defs>
+  </svg>
+
+  <main class="board" id="board">
+    <section class="side">
+      <div class="sheet" id="sheet" role="group"></div>
+      <p class="hint" id="hint"></p>
+      <p class="hint keys" id="hintKeys"></p>
+    </section>
+
+    <section class="main" id="main">
+      <div class="stage" id="stage">
+        <div class="rig" id="rig">
+          <div class="shadow"></div>
+
+          <!-- Base: keyboard deck, front edge -->
+          <div class="base" aria-hidden="true">
+            <svg viewBox="0 0 640 448" id="deck"></svg>
+            <div class="edge"></div>
+          </div>
+
+          <!-- Lid: outside (stickers) and inside (screen) -->
+          <div class="lid" id="lid">
+            <div class="face outside" id="outside">
+              <svg class="lidsvg" viewBox="0 0 640 448" role="img" id="lidsvg">
+                <defs>
+                  <linearGradient id="v3alu" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#e6e7e9"/><stop offset=".45" stop-color="#d6d8db"/><stop offset="1" stop-color="#c9cbcf"/>
+                  </linearGradient>
+                  <radialGradient id="v3light" cx=".28" cy=".18" r=".9">
+                    <stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/>
+                  </radialGradient>
+                  <linearGradient id="v3mirror" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#fafafa"/><stop offset=".38" stop-color="#b9bcc1"/><stop offset=".52" stop-color="#f4f4f5"/>
+                    <stop offset=".7" stop-color="#9da1a7"/><stop offset="1" stop-color="#e9eaec"/>
+                  </linearGradient>
+                </defs>
+                <rect width="640" height="448" rx="24" fill="url(#v3alu)"/>
+                <rect width="640" height="448" rx="24" fill="url(#v3light)"/>
+                <rect x=".75" y=".75" width="638.5" height="446.5" rx="23.5" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.5"/>
+                <text class="mark" id="mark" x="320" y="262" text-anchor="middle" fill="url(#v3mirror)"></text>
+              </svg>
+              <div class="stickers" id="stickers"></div>
+              <div class="shade"></div>
+            </div>
+
+            <div class="face inside" aria-hidden="false">
+              <div class="screen" id="screen" role="region" inert>
+                <div class="notch"></div>
+                <div class="menubar"><span id="mbName"></span><span id="clock"></span></div>
+                <div class="win" id="win">
+                  <div class="win-bar"><i></i><i></i><i></i><span id="winTitle"></span></div>
+                  <div class="win-body" id="winBody">
+                    <div class="s-top">
+                      <div class="s-main">
+                        <h1 class="s-sig" id="sSig"></h1>
+                        <div id="sIntro"></div>
+                        <ul class="s-social" id="sSocial"></ul>
+                      </div>
+                      <aside class="s-recent"><h2 id="sRecentTitle"></h2><ol id="sRecent"></ol></aside>
+                    </div>
+                    <nav class="s-tabs" id="sTabs"></nav>
+                    <div class="s-grid" id="sGrid"></div>
+                  </div>
+                  <div class="pop" id="pop" hidden>
+                    <div class="pop-card">
+                      <button class="pop-x" id="popX" aria-label="Close">×</button>
+                      <div id="popBody"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="frost"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="under" id="under">
+        <button class="link" id="openBtn" type="button"></button>
+        <ul class="notes" id="notes" aria-live="polite"></ul>
+      </div>
+    </section>
+  </main>
+
+  <div class="fly" id="fly"></div>
+
+  <script src="../home-shared/load.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

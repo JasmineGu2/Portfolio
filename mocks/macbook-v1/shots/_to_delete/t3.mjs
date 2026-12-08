@@ -1,0 +1,15 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ channel: 'chrome' });
+const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+p.on('pageerror', e => console.log('ERR', String(e)));
+await p.goto('http://localhost:5191/mocks/macbook-v1/'); await p.waitForTimeout(1000);
+const el = await p.$('.stk[data-id="poker"]');
+const tr = () => p.evaluate(() => document.querySelector('.stk[data-id="poker"]').style.transform);
+console.log(await tr());
+const bb = await el.boundingBox();
+console.log(bb, await p.evaluate(([x,y]) => document.elementFromPoint(x,y).className, [bb.x+bb.width/2, bb.y+bb.height/2]));
+await p.mouse.move(bb.x+bb.width/2, bb.y+bb.height/2); await p.mouse.down();
+await p.mouse.move(bb.x+bb.width/2-120, bb.y+bb.height/2-90, {steps:8});
+console.log(await tr(), await p.evaluate(()=>document.querySelector('.stk.drag')?.dataset.id));
+await p.mouse.up();
+await b.close();

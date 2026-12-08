@@ -1,0 +1,35 @@
+import { chromium } from 'playwright';
+const B = 'http://localhost:5194/mocks/macbook-v4/';
+const out = (n) => new URL('./' + n, import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1').replace(/%20/g, ' ');
+const b = await chromium.launch({ channel: 'chrome' });
+const errs = [];
+const mk = async (w, h, url) => { const p = await b.newPage({ viewport: { width: w, height: h } }); p.on('response', r => { if (r.status() >= 400) console.log(r.status(), r.url()); }); p.on('pageerror', e => errs.push(String(e))); p.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text()); }); await p.goto(url); await p.waitForTimeout(1800); return p; };
+let p = await mk(1440, 900, B + '?angle=0');
+await p.screenshot({ path: out('1-closed.png') });
+// real drag: lid edge up
+const box = { x: 720, y: 520 };
+await p.mouse.move(box.x, box.y); await p.mouse.down();
+for (let i = 1; i <= 14; i++) { await p.mouse.move(box.x, box.y - i * 12); await p.waitForTimeout(16); }
+await p.waitForTimeout(120); await p.mouse.up(); await p.waitForTimeout(1800);
+console.log('after drag angle', await p.evaluate(() => window.__lap.ang));
+await p.screenshot({ path: out('0-dragged.png') });
+await p.close();
+p = await mk(1440, 900, B + '?angle=0&yaw=-75&pitch=10');
+await p.screenshot({ path: out('2-orbited.png') }); await p.close();
+p = await mk(1440, 900, B + '?angle=45');
+await p.screenshot({ path: out('3-45deg.png') }); await p.close();
+p = await mk(1440, 900, B + '?angle=105');
+await p.screenshot({ path: out('4-open.png') });
+await p.click('#fs'); await p.waitForTimeout(1800);
+await p.screenshot({ path: out('5-fullscreen.png') });
+await p.keyboard.press('Escape'); await p.waitForTimeout(1500);
+console.log('after esc fs?', await p.evaluate(() => document.body.classList.contains('fs')));
+await p.close();
+p = await mk(390, 844, B + '?angle=0');
+await p.screenshot({ path: out('6-phone.png') });
+await p.close();
+p = await mk(390, 844, B + '?angle=105');
+await p.screenshot({ path: out('7-phone-open.png') });
+await p.close();
+console.log(errs.length ? errs.join('\n') : 'no errors');
+await b.close();

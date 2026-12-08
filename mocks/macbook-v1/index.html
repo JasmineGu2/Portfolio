@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jasmine Gu · macbook-v1 mock (scroll hinge)</title>
+<!-- Variant 1, "Scroll hinge": scrolling drives the lid angle. Copy: content/macbook-v1.md, macbook-stickers.md, home-cynthia.md.
+     Serve the repo root and open /mocks/macbook-v1/ . Query: ?a=NN opens to NN degrees (for screenshots). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Shared die-cut border: dilate the alpha, fill white -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="die" x="-25%" y="-25%" width="150%" height="150%">
+        <feMorphology in="SourceAlpha" operator="dilate" radius="3.2" result="d"/>
+        <feFlood flood-color="#fff"/>
+        <feComposite in2="d" operator="in" result="w"/>
+        <feMerge><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="runway" id="runway">
+    <div class="stage" id="stage">
+      <div class="rig" id="rig">
+        <div class="ground" id="ground"></div>
+
+        <!-- Base: keyboard deck lying flat, hinge along its back edge -->
+        <div class="base" id="base">
+          <div class="deck">
+            <div class="spk l"></div><div class="spk r"></div>
+            <div class="keys"></div>
+            <div class="pad"></div>
+          </div>
+        </div>
+        <div class="slab f"></div><div class="slab l"></div><div class="slab r"></div>
+
+        <!-- Lid: pivots on the hinge. Inner face = screen, outer face = stickers -->
+        <div class="hinge" id="hinge">
+          <div class="lid" id="lid">
+            <div class="face scr" id="scr"></div>
+            <div class="face out" id="out">
+              <div class="art" id="art">
+                <div class="mark" id="mark"></div>
+                <div class="stickers" id="stickers" role="group"></div>
+                <i class="probe" id="p0"></i><i class="probe" id="p1"></i><i class="probe" id="p2"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="hint" id="hint"></p>
+      <p class="cap" id="cap"></p>
+
+      <div class="ctl" id="ctl">
+        <button class="txt" id="toggle"></button>
+        <label class="sl"><span id="angLabel"></span>
+          <input type="range" id="slider" min="0" max="110" step="1" value="0">
+          <output id="angOut">0°</output></label>
+        <button class="txt" id="reset"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- The OS: lives inside the lid's screen; on phones it docks to a full-screen layer once the lid is open -->
+  <div class="os" id="os" inert>
+    <div class="paper">
+      <div class="menubar"><b id="mb-name"></b><span id="clock"></span></div>
+      <div class="win" id="win">
+        <div class="titlebar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wt" id="wt"></span></div>
+        <div class="win-body" id="winbody">
+          <section class="wrap top">
+            <div class="body">
+              <h1 class="sig" id="sig"><span class="name"></span></h1>
+              <div id="intro"></div>
+              <ul class="social" id="social"></ul>
+            </div>
+            <aside class="recent">
+              <h2 id="recent-title"></h2>
+              <ol id="recent"></ol>
+            </aside>
+          </section>
+          <nav class="tabs" aria-label="Sections"><div class="wrap" id="tabs"></div></nav>
+          <section class="wrap grid-wrap"><div class="grid" id="grid"></div></section>
+        </div>
+        <div class="frost" id="frost"></div>
+      </div>
+      <button class="dock-close" id="dockClose" hidden></button>
+
+      <div class="pv" id="pv" hidden>
+        <div class="pv-scrim" data-close></div>
+        <div class="pv-book" role="dialog" aria-modal="true" aria-labelledby="pv-title">
+          <button class="pv-x" data-close>×</button>
+          <button class="pv-turn pv-prev" id="pv-prev">←</button>
+          <button class="pv-turn pv-next" id="pv-next">→</button>
+          <div class="pv-page" id="pv-page"></div>
+          <p class="pv-more" id="pv-more"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../home-shared/load.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

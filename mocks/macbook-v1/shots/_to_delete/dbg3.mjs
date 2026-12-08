@@ -1,0 +1,10 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ channel: 'chrome' });
+const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+await p.goto('http://localhost:5191/mocks/macbook-v1/?a=110'); await p.waitForTimeout(2500);
+const probe = async (name, fn) => { await p.evaluate(fn); await p.waitForTimeout(400);
+  const px = await p.evaluate(async () => 0); await p.screenshot({ path: 'dbg-' + name + '.png', clip: { x: 200, y: 280, width: 400, height: 220 } }); };
+await probe('c1', () => { document.getElementById('winbody').style.willChange = 'auto'; });
+await probe('c2', () => { document.getElementById('os').style.containerType = 'normal'; });
+await probe('c3', () => { document.getElementById('lid').style.willChange = 'auto'; document.getElementById('rig').style.willChange = 'auto'; });
+await b.close();

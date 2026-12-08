@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jasmine Gu · macbook-v5 mock</title>
+<!-- Stickers are the menu. Closed lid, top-down: each sticker is a link. Click one and the lid opens in 3D onto what it opens.
+     Copy: content/macbook-stickers.md, home-cynthia.md, home-prose.md, case-overviews.md, *-case-study.md, macbook-v5.md.
+     Serve the repo root and open /mocks/macbook-v5/. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Shared paint: die-cut border filter, aluminium and mirror gradients -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="die" x="-15%" y="-15%" width="130%" height="130%">
+        <feMorphology in="SourceAlpha" operator="dilate" radius="5.5" result="d"/>
+        <feGaussianBlur in="d" stdDeviation="1.6" result="b"/>
+        <feComponentTransfer in="b" result="r"><feFuncA type="linear" slope="9" intercept="-3.5"/></feComponentTransfer>
+        <feFlood flood-color="#fff"/>
+        <feComposite in2="r" operator="in" result="w"/>
+        <feMerge><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <linearGradient id="mirror" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fafafa"/><stop offset=".38" stop-color="#b9bcc1"/><stop offset=".52" stop-color="#f4f4f5"/>
+        <stop offset=".7" stop-color="#9da1a7"/><stop offset="1" stop-color="#e9eaec"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div class="stage" id="stage">
+    <div class="world" id="world">
+      <div class="drop"></div>
+      <div class="base" aria-hidden="true">
+        <div class="deck"><div class="keys"></div><div class="pad"></div></div>
+      </div>
+      <div class="lid" id="lid">
+        <div class="face outer">
+          <svg class="mark-svg" viewBox="0 0 960 670" aria-hidden="true"><text id="mark" x="480" y="410" text-anchor="middle" fill="url(#mirror)"></text></svg>
+          <div class="stickers" id="stickers"></div>
+        </div>
+        <div class="face inner" aria-hidden="false">
+          <div class="screen" id="screen">
+            <div class="menubar"><b id="mb-name"></b><span id="clock"></span></div>
+            <div class="desk" id="desk"></div>
+            <nav class="dock" id="dock" aria-label="Open"></nav>
+            <div class="glass"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phone: the window sits on a sheet over the opened laptop -->
+  <div class="sheet" id="sheet"></div>
+
+  <footer class="caption" id="caption">
+    <h1 class="sig" id="sig"></h1>
+    <p class="line" id="line"></p>
+    <p class="hint" id="hint"></p>
+  </footer>
+
+  <button class="close" id="close" inert></button>
+  <script src="/mocks/home-shared/load.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

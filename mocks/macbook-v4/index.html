@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jasmine Gu · macbook-v4 mock (hinge simulator)</title>
+<!-- A real CSS-3D laptop: drag the lid to set its angle, drag the background to orbit, slider or arrow keys as alternatives.
+     Copy: content/macbook-v4.md, macbook-stickers.md, home-cynthia.md, home-prose.md. Serve the repo root; open /mocks/macbook-v4/. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1 class="title" data-t="title"></h1>
+
+  <div class="stage" id="stage">
+    <div class="world" id="world">
+      <div class="rig" id="rig">
+        <div class="shadow3d"></div>
+        <div class="laptop" id="laptop"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="hud" id="hud">
+    <p class="note" id="note" aria-live="polite"></p>
+    <div class="row">
+      <label for="angle" data-t="angle label"></label>
+      <input type="range" id="angle" min="0" max="125" step="1" value="0">
+      <output id="deg" for="angle">0°</output>
+    </div>
+    <div class="btns">
+      <button type="button" id="fs" data-t="full screen"></button>
+      <button type="button" id="reset" data-t="reset"></button>
+    </div>
+    <p class="hint" data-t="hint"></p>
+  </footer>
+
+  <button type="button" class="exit" id="exit" data-t="exit" hidden></button>
+
+  <script src="../home-shared/load.js"></script>
+  <script src="site.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
