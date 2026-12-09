@@ -1,0 +1,6 @@
+# opening-git-v8: the garden bed in cut paper
+
+- Idea: opening-git-v3's git story, timing, pill, buttons and hand-off, redone as layered cut paper. Branch is a leaf sprig, commit a white anemone with a navy centre, merge a layered pink ranunculus (stacked scalloped discs), live the tallest stem, a big mustard-and-pink dahlia that pops up like a pop-up book: the head unfolds off a hinge, then each petal layer springs out back to front with a small twist. The roots under the torn kraft soil are still the git graph (kraft main, cobalt branch, green live). The dahlia's cobalt centre grows into the #f7f3ea wipe.
+- Differs: flat riso colours (hot pink, mustard, cobalt, mint) on cream instead of soft pastels; every paper layer casts a soft drop shadow on the one below; petals and leaves are folded (two shades split down a crease); paper-grain noise over the sheet; low paper hills behind the bed; a small riso misregistration on the flower centres.
+- Look at: /mocks/opening-git-v8/ (?stay=1 holds the last frame, ?t=7.7 catches the dahlia mid pop-up). Copy: content/opening-git.md, same as v1 and v3.
+- Open: are the hills too busy behind the stems? Shadows are SVG filters on every layer; check the sway stays smooth on a slower laptop.

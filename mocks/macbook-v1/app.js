@@ -35,7 +35,6 @@
   $('reset').textContent = ui.reset; $('angLabel').textContent = ui.angle
   $('slider').setAttribute('aria-label', ui.slider)
   $('stickers').setAttribute('aria-label', ui.stickers)
-  $('mark').textContent = ui.mark
   document.querySelector('.pv-x').setAttribute('aria-label', ui['close popup'])
   $('pv-prev').setAttribute('aria-label', ui.previous); $('pv-next').setAttribute('aria-label', ui.next)
   $('dockClose').textContent = ui.close

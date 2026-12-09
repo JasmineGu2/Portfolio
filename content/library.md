@@ -66,3 +66,12 @@ Added: 2026-12-08
 Media: /context/library/uiinspo-1085.jpg
 Note: Really like this one.
 Status: waiting for file
+
+## uiinspo-38
+Title: Git graph that ships
+Added: 2026-12-08
+Media: /context/library/uiinspo-38.mp4
+Poster: /context/library/uiinspo-38-poster.png
+Note: Branch, commit, merge, deploy, live. As the opening scene: my site shipping itself, then the laptop.
+Status: recreated
+Mock: /mocks/opening-git-v1/

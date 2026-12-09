@@ -35,7 +35,6 @@
   const name = para('Name') || home.name
   $('sig').textContent = name
   $('mb-name').textContent = name
-  $('mark').textContent = name.charAt(0).toLowerCase()
   $('hint').textContent = ui.hint || ''
   $('close').textContent = ui.close || ''
   const introParas = para('Intro').split(/\n\s*\n/)

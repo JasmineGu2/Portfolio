@@ -1,0 +1,6 @@
+# opening-git-v5: the garden bed as a watercolour of wildflowers
+
+- Idea: opening-git-v3's garden, painted. The git story and timing are unchanged. Branch is a clover sprout, commit a red poppy, merge a cornflower, and live is the tallest stem: a pink cosmos that opens petal by petal. The roots under an ochre soil wash are still the git graph, and the cosmos's centre grows into the #f7f3ea paper wipe that hands off to the desktop.
+- Differs: everything is a loose wash drawn as SVG in code. Filters give the edges a wobble and soft bleed, darken the rims where pigment pools and add grain. Each head has a soft colour bloom behind it, and a paper-grain layer sits over the scene. The sky is a faint lilac-to-peach wash, the palette is a warm sunset, and the timestamps are hand-lettered (Caveat). The pill, buttons, params and leave() are the same as v3.
+- Look at: /mocks/opening-git-v5/ (?stay=1 holds the last frame, ?t=3.8 freezes a moment). Copy: content/opening-git.md, same as v1/v3.
+- Open: are the filters too heavy on a slow laptop, since every frame re-filters while things sway? Does the paper grain read as texture or as noise inside the Desktop v1 overlay? Should the coral branch root match the poppy more closely?

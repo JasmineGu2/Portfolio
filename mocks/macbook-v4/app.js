@@ -63,7 +63,7 @@
   lid.g.classList.add('lid')
   for (const k of ['front', 'back', 'left', 'right']) lid[k].classList.add('lidedge')
   // outside of the lid: mark + stickers
-  lid.top.innerHTML = '<div class="jmark" aria-hidden="true">j</div>'
+  lid.top.innerHTML = '<div class="jmark" aria-hidden="true"></div>'
 
   // ---------- sticker art (original, flat, white die-cut border) ----------
   const poly = (n, cx, cy, R, r, rot) => { const pts = []; for (let i = 0; i < n * (r ? 2 : 1); i++) { const a = rot + (Math.PI * 2 * i) / (n * (r ? 2 : 1)); const rr = r && i % 2 ? r : R; pts.push((cx + rr * Math.cos(a)).toFixed(1) + ',' + (cy + rr * Math.sin(a)).toFixed(1)) } return pts.join(' ') }

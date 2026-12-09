@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jasmine Gu · footer-pixel-v1 mock</title>
+<!-- Three ways to decorate the footer with game-style pixel flowers (original sprites drawn below, one character per pixel,
+     in the style of a reference Jazz saved). Name and line come from content/macbook-desktop.md # Footer.
+     Serve the repo root and open /mocks/footer-pixel-v1/. -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
+<style>
+  body { margin: 0; background: #f7f3ea; font: 400 14px 'Inter', sans-serif; color: #32404f; }
+  .lab { margin: 0; padding: 28px 32px 10px; font-size: 13px; color: rgba(50, 64, 79, .6); }
+  footer { position: relative; height: 380px; overflow: hidden; border-top: 1px solid rgba(50, 64, 79, .12); }
+  footer.tall { height: 460px; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+  .plate { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 4px; padding: 16px 38px 18px; background: #fff;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, .04), 0 20px 40px -24px rgba(30, 36, 44, .35); }
+  .garland .plate { top: 62%; }
+  .name { font: 400 64px/1 'Mrs Saint Delafield', cursive; color: #1d1d1f; }
+  .line { font-size: 14px; color: rgba(29, 29, 31, .6); }
+</style>
+</head>
+<body>
+  <p class="lab"></p>
+  <footer class="bed"><canvas></canvas><div class="plate"><span class="name"></span><span class="line"></span></div></footer>
+  <p class="lab"></p>
+  <footer class="garland"><canvas></canvas><div class="plate"><span class="name"></span><span class="line"></span></div></footer>
+  <p class="lab"></p>
+  <footer class="sheet tall"><canvas></canvas><div class="plate"><span class="name"></span><span class="line"></span></div></footer>
+  <script src="/mocks/macbook-desktop-v1/pixelsprites.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

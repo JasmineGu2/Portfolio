@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jasmine Gu · opening-git-v1 mock</title>
+<!-- Opening scene recreated from context/library/uiinspo-38.mp4: the site branches, commits, merges and goes live,
+     then the green ring grows into the home. Copy: content/opening-git.md. Serve the repo root, open /mocks/opening-git-v1/.
+     ?stay=1 holds on the last frame instead of moving on; ?t=<seconds> freezes at that moment (screenshots). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
+<style>
+  :root { --paper: #f6f5f2; --ink: #26292e; --soft: #8b9097; --line: #c9cacd; --branch: #5b55d6; --green: #2fb954; --add: #2a8a3e; --del: #c8363b; --ease: cubic-bezier(.22, .61, .36, 1); }
+  html, body { margin: 0; height: 100%; background: var(--paper); overflow: hidden; font: 500 15px/1 'Figtree', sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .rail { fill: none; stroke: var(--line); stroke-width: 3; stroke-linecap: round; }
+  .br { fill: none; stroke: var(--branch); stroke-width: 3; stroke-linecap: round; }
+  .go { fill: none; stroke: var(--green); stroke-width: 3; stroke-linecap: round; }
+  .halo { fill: #e4e4e6; } .dot { fill: #8e9196; }
+  .cdot { fill: var(--branch); } .glow { fill: var(--branch); opacity: .25; filter: blur(4px); }
+  .gdot { fill: var(--green); } .gglow { fill: var(--green); opacity: .3; filter: blur(4px); }
+  .ring { fill: #fff; stroke: var(--green); stroke-width: 6; }
+  .tm { font: 500 13px 'Figtree', sans-serif; fill: var(--soft); text-anchor: middle; }
+  .tm.g { fill: var(--green); }
+  /* Status pill */
+  .pill { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 9px; height: 38px; padding: 0 18px 0 14px; border-radius: 999px; background: #fff; white-space: nowrap;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, .05), 0 8px 20px -10px rgba(20, 25, 35, .3); transform: translate(-50%, 0); font-size: 15px; }
+  .pill::before { content: ''; position: absolute; left: 50%; top: -6px; margin-left: -6px; border: 6px solid transparent; border-top: 0; border-bottom-color: #fff; filter: drop-shadow(0 -1px 0 rgba(0, 0, 0, .05)); }
+  .pill .d { width: 8px; height: 8px; border-radius: 50%; background: #8e9196; flex: none; transition: background .3s; }
+  .pill .tx { position: relative; display: grid; }
+  .pill .tx span { grid-area: 1 / 1; transition: opacity .35s, transform .35s var(--ease); }
+  .pill .tx span.out { opacity: 0; transform: translateY(-6px); }
+  .pill .tx span.in { animation: in .35s var(--ease); }
+  @keyframes in { from { opacity: 0; transform: translateY(6px); } }
+  .pill .pend { color: #3b3f45; }
+  .pill .soft { color: #a0a4aa; }
+  .pill code { font: 500 14px 'JetBrains Mono', ui-monospace, monospace; }
+  .pill .diff { display: flex; gap: 8px; margin-left: 6px; font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .4s; }
+  .pill .diff.on { opacity: 1; }
+  .pill .a { color: var(--add); } .pill .r { color: var(--del); }
+  .pill.live .tx { color: var(--green); }
+  .pill.live .d, .pill .d.g { background: var(--green); } .pill .d.p { background: var(--branch); }
+  /* Ring grows into the next page */
+  .wipe { position: fixed; left: 0; top: 0; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; background: #f7f3ea; transform: scale(0); pointer-events: none; z-index: 5;
+    box-shadow: 0 0 0 6px var(--green); }
+  .wipe.go { transition: transform 1s cubic-bezier(.7, 0, .3, 1), box-shadow .6s .3s; transform: scale(var(--s)); box-shadow: 0 0 0 0 var(--green); }
+  .ctl { position: fixed; right: 18px; bottom: 16px; display: flex; gap: 8px; z-index: 6; }
+  .ctl button { all: unset; cursor: pointer; padding: 7px 13px; border-radius: 999px; font-size: 13px; color: var(--soft); background: rgba(255, 255, 255, .7); box-shadow: 0 0 0 1px rgba(0, 0, 0, .06); }
+  .ctl button:hover { color: var(--ink); }
+  .ctl button:focus-visible { outline: 2px solid var(--branch); outline-offset: 2px; }
+  .still *, .still *::before { transition: none !important; animation: none !important; }
+  .still .pill .tx span.out { display: none; }
+</style>
+</head>
+<body>
+  <svg id="svg" aria-hidden="true">
+    <g id="cam">
+      <path class="rail" id="rail0"/>
+      <path class="rail" id="rail1"/>
+      <path class="br" id="br"/>
+      <path class="br" id="mg"/>
+      <path class="go" id="go"/>
+      <g id="nodes"></g>
+    </g>
+  </svg>
+  <div class="pill" id="pill" role="status" aria-live="polite"><i class="d" id="pd"></i><span class="tx" id="tx"></span><span class="diff" id="diff"><span class="a" id="add"></span><span class="r" id="rem"></span></span></div>
+  <div class="wipe" id="wipe"></div>
+  <div class="ctl"><button id="replay"></button><button id="skip"></button></div>
+  <script src="app.js"></script>
+</body>
+</html>

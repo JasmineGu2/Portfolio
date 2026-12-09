@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jasmine Gu · opening-git-v2 mock (Vine)</title>
+<!-- "Vine": opening-git-v1's story (branch, commit, merge, live) told as a growing plant. The stem grows with leaves,
+     buds open into blossoms, the branch is a tendril ending in a pink flower, and going live is a big bloom whose petals
+     burst into the next page. Copy: content/opening-git.md. Serve the repo root, open /mocks/opening-git-v2/.
+     ?stay=1 holds on the last frame instead of moving on; ?t=<seconds> freezes at that moment (screenshots). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
+<style>
+  :root { --paper: #f7f3ea; --ink: #3a3a36; --soft: #9a988f; --stem: #8aa889; --tendril: #9dbb95; --leaf: #bcd2b4; --pink: #e89aab; --sage: #6f9a6d;
+    --add: #4f8a52; --del: #c0605e; --ease: cubic-bezier(.22, .61, .36, 1); }
+  html, body { margin: 0; height: 100%; background: var(--paper); overflow: hidden; font: 500 15px/1 'Figtree', sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .stem { fill: none; stroke: var(--stem); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .tendril { fill: none; stroke: var(--tendril); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .curl { fill: none; stroke: var(--tendril); stroke-width: 1.3; stroke-linecap: round; }
+  .leaf { fill: var(--leaf); stroke: var(--stem); stroke-width: .8; stroke-linejoin: round; }
+  .rib { fill: none; stroke: var(--stem); stroke-width: .6; stroke-linecap: round; opacity: .8; }
+  .sepal { fill: #a9c4a2; stroke: var(--stem); stroke-width: .7; }
+  .tip { fill: #cfe0c6; } .tipglow { fill: #cfe0c6; opacity: .6; filter: blur(3px); }
+  .pglow { fill: var(--pink); opacity: 0; filter: blur(6px); }
+  .tm { font: 500 13px 'Figtree', sans-serif; fill: var(--soft); text-anchor: middle; }
+  .tm.g { fill: var(--sage); }
+  /* Status pill (as v1) */
+  .pill { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 9px; height: 38px; padding: 0 18px 0 14px; border-radius: 999px; background: #fffdf8; white-space: nowrap;
+    box-shadow: 0 0 0 1px rgba(70, 60, 30, .06), 0 8px 20px -10px rgba(70, 60, 30, .3); transform: translate(-50%, 0); font-size: 15px; }
+  .pill::before { content: ''; position: absolute; left: 50%; top: -6px; margin-left: -6px; border: 6px solid transparent; border-top: 0; border-bottom-color: #fffdf8; filter: drop-shadow(0 -1px 0 rgba(70, 60, 30, .06)); }
+  .pill .d { width: 8px; height: 8px; border-radius: 50%; background: #b3b1a8; flex: none; transition: background .3s; }
+  .pill .tx { position: relative; display: grid; }
+  .pill .tx span { grid-area: 1 / 1; transition: opacity .35s, transform .35s var(--ease); }
+  .pill .tx span.out { opacity: 0; transform: translateY(-6px); }
+  .pill .tx span.in { animation: in .35s var(--ease); }
+  @keyframes in { from { opacity: 0; transform: translateY(6px); } }
+  .pill .pend { color: #4a4943; }
+  .pill .soft { color: #a8a69d; }
+  .pill code { font: 500 14px 'JetBrains Mono', ui-monospace, monospace; }
+  .pill .diff { display: flex; gap: 8px; margin-left: 6px; font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .4s; }
+  .pill .diff.on { opacity: 1; }
+  .pill .a { color: var(--add); } .pill .r { color: var(--del); }
+  .pill.live .tx { color: var(--sage); }
+  .pill.live .d, .pill .d.g { background: var(--sage); } .pill .d.p { background: var(--pink); }
+  /* Petal burst into the next page (driven from app.js) */
+  #burst { position: fixed; z-index: 5; pointer-events: none; display: none; }
+  #burst.on { display: block; }
+  .bp { fill: var(--paper); stroke: #efc6bf; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+  .ctl { position: fixed; right: 18px; bottom: 16px; display: flex; gap: 8px; z-index: 6; }
+  .ctl button { all: unset; cursor: pointer; padding: 7px 13px; border-radius: 999px; font-size: 13px; color: var(--soft); background: rgba(255, 253, 248, .75); box-shadow: 0 0 0 1px rgba(70, 60, 30, .08); }
+  .ctl button:hover { color: var(--ink); }
+  .ctl button:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+  .still *, .still *::before { transition: none !important; animation: none !important; }
+  .still .pill .tx span.out { display: none; }
+</style>
+</head>
+<body>
+  <svg id="svg" aria-hidden="true">
+    <g id="cam">
+      <g id="leaves"></g>
+      <path class="stem" id="rail0"/>
+      <path class="stem" id="rail1"/>
+      <path class="tendril" id="br"/>
+      <path class="tendril" id="mg"/>
+      <path class="stem" id="go"/>
+      <g id="curls"></g>
+      <g id="nodes"></g>
+    </g>
+  </svg>
+  <div class="pill" id="pill" role="status" aria-live="polite"><i class="d" id="pd"></i><span class="tx" id="tx"></span><span class="diff" id="diff"><span class="a" id="add"></span><span class="r" id="rem"></span></span></div>
+  <svg id="burst" aria-hidden="true"><g id="bg"></g></svg>
+  <div class="ctl"><button id="replay"></button><button id="skip"></button></div>
+  <script src="app.js"></script>
+</body>
+</html>

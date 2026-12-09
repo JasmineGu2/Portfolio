@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jasmine Gu · opening-git-v4 mock</title>
+<!-- "Pressed flowers": opening-git-v1's git graph (same geometry and timing) drawn as a botanical ink sketch on a
+     pressed-flower page. Copy: content/opening-git.md. Serve the repo root, open /mocks/opening-git-v4/.
+     ?stay=1 holds on the last frame instead of moving on; ?t=<seconds> freezes at that moment (screenshots). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --paper: #f5eedf; --ink: #4a3829; --sepia: #6e5540; --soft: #9a8670; --stem: #5d5a36;
+    --rose: #d9a1a3; --lav: #a99ccc; --butter: #e9c96a; --leaf: #a7b88a;
+    --add: #5d7d45; --del: #b0565b; --ease: cubic-bezier(.22, .61, .36, 1);
+    /* paper grain, drawn in code (tiled turbulence) */
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .26 0 0 0 0 .16 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+    --mottle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='1000' preserveAspectRatio='none'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.003' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .42 0 0 0 0 .25 0 0 0 .16 -.04'/%3E%3C/filter%3E%3Crect width='1600' height='1000' filter='url(%23m)'/%3E%3C/svg%3E");
+  }
+  html, body { margin: 0; height: 100%; overflow: hidden; font: 500 15px/1 'Figtree', sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  body { background: var(--grain), var(--mottle), radial-gradient(120% 90% at 50% 40%, #f8f3e7 0%, var(--paper) 60%, #ece2cc 100%); background-size: auto, cover, auto; background-repeat: repeat, no-repeat, no-repeat; }
+  svg#svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .ink { fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+  .stem { fill: none; stroke: var(--stem); stroke-width: 1.4; stroke-linecap: round; }
+  .go { fill: none; stroke: #7a5a2c; stroke-width: 1.5; stroke-linecap: round; }
+  .nib { fill: var(--ink); }
+  .tm { font: 600 18px 'Caveat', 'Bradley Hand', cursive; fill: var(--sepia); text-anchor: middle; letter-spacing: .2px; }
+  .tm.g { fill: #8f6a1f; }
+  /* Specimen tag (was the status pill) */
+  .pill { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 9px; height: 36px; padding: 0 16px 0 13px; background: #fcf9f1; white-space: nowrap;
+    border: 1px solid #bfae90; border-radius: 2px; transform: translate(-50%, 0) rotate(-1.2deg); font-size: 15px; color: var(--ink);
+    box-shadow: inset 0 0 0 3px #fcf9f1, inset 0 0 0 4px rgba(191, 174, 144, .45), 0 6px 14px -9px rgba(90, 64, 30, .45); background-image: var(--grain); }
+  .pill::before { content: ''; position: absolute; left: 50%; top: -9px; width: 46px; height: 15px; margin-left: -23px; transform: rotate(3deg);
+    background: rgba(233, 222, 196, .78); box-shadow: 0 0 0 .5px rgba(150, 125, 90, .25);
+    clip-path: polygon(0 8%, 6% 0, 12% 10%, 20% 2%, 30% 9%, 42% 1%, 55% 8%, 68% 0, 80% 9%, 90% 2%, 100% 7%, 99% 94%, 90% 100%, 78% 91%, 66% 99%, 52% 92%, 40% 100%, 28% 92%, 15% 99%, 6% 91%, 0 98%); }
+  .pill .d { width: 8px; height: 8px; border-radius: 50%; background: var(--sepia); flex: none; transition: background .3s; box-shadow: 0 0 0 1px rgba(74, 56, 41, .35); }
+  .pill .tx { position: relative; display: grid; }
+  .pill .tx span { grid-area: 1 / 1; transition: opacity .35s, transform .35s var(--ease); }
+  .pill .tx span.out { opacity: 0; transform: translateY(-6px); }
+  .pill .tx span.in { animation: in .35s var(--ease); }
+  @keyframes in { from { opacity: 0; transform: translateY(6px); } }
+  .pill .pend { color: #6d5d4c; }
+  .pill code { font: 500 14px 'JetBrains Mono', ui-monospace, monospace; color: var(--ink); }
+  .pill .diff { display: flex; gap: 8px; margin-left: 6px; padding-left: 10px; border-left: 1px dashed #cdbd9f; font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .4s; }
+  .pill .diff.on { opacity: 1; }
+  .pill .a { color: var(--add); } .pill .r { color: var(--del); }
+  .pill.live .tx { color: #7c5a14; }
+  .pill .d.p { background: var(--lav); } .pill.live .d, .pill .d.g { background: var(--butter); }
+  /* Outro: a fresh sheet slides up over the page */
+  .sheet { position: fixed; left: -4vw; right: -4vw; top: -2vh; height: 106vh; z-index: 5; pointer-events: none; transform: translateY(110%);
+    background: var(--grain), linear-gradient(#f9f4e8, #f6efe0); box-shadow: 0 -14px 36px -10px rgba(90, 64, 30, .28), 0 -1px 0 rgba(150, 125, 90, .35); }
+  .ctl { position: fixed; right: 18px; bottom: 16px; display: flex; gap: 8px; z-index: 6; }
+  .ctl button { all: unset; cursor: pointer; padding: 7px 13px; border-radius: 2px; font-size: 13px; color: var(--soft); background: rgba(252, 249, 241, .75); box-shadow: 0 0 0 1px rgba(150, 125, 90, .28); }
+  .ctl button:hover { color: var(--ink); }
+  .ctl button:focus-visible { outline: 2px solid var(--sepia); outline-offset: 2px; }
+  .still *, .still *::before { transition: none !important; animation: none !important; }
+  .still .pill .tx span.out { display: none; }
+</style>
+</head>
+<body>
+  <svg id="svg" aria-hidden="true">
+    <defs>
+      <!-- soft, bleeding watercolour edges for petals and leaves -->
+      <filter id="wash" x="-30%" y="-30%" width="160%" height="160%">
+        <feTurbulence type="fractalNoise" baseFrequency=".35" numOctaves="2" seed="3" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feGaussianBlur in="d" stdDeviation=".25"/>
+      </filter>
+      <filter id="press" x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur stdDeviation="1.4"/>
+      </filter>
+    </defs>
+    <g id="cam">
+      <g>
+        <path class="ink" id="rail0"/>
+        <path class="ink" id="rail1"/>
+        <path class="stem" id="br"/>
+        <path class="stem" id="mg"/>
+        <path class="go" id="go"/>
+      </g>
+      <g id="leaves"></g>
+      <g id="nodes"></g>
+      <g id="drift"></g>
+    </g>
+  </svg>
+  <div class="pill" id="pill" role="status" aria-live="polite"><i class="d" id="pd"></i><span class="tx" id="tx"></span><span class="diff" id="diff"><span class="a" id="add"></span><span class="r" id="rem"></span></span></div>
+  <div class="sheet" id="sheet"></div>
+  <div class="ctl"><button id="replay"></button><button id="skip"></button></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -30,7 +30,6 @@
   $('sheet').setAttribute('aria-label', ui['sheet label'])
   $('lidsvg').setAttribute('aria-label', ui['lid label'])
   $('screen').setAttribute('aria-label', ui['screen label'])
-  $('mark').textContent = name.charAt(0).toLowerCase()
   $('mbName').textContent = name
   $('winTitle').textContent = name
 

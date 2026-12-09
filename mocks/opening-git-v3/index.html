@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jasmine Gu · opening-git-v3 mock</title>
+<!-- Opening scene, "garden bed" take on opening-git-v1: each git step grows a flower out of the soil, the roots under
+     the soil are the git graph, and the sunflower's centre grows into the home. Copy: content/opening-git.md.
+     Serve the repo root, open /mocks/opening-git-v3/. ?stay=1 holds on the last frame; ?t=<seconds> freezes at that moment. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
+<style>
+  :root { --paper: #f7f3ea; --soil: #efe7d7; --soil-line: #d8cab0; --ink: #2f3129; --soft: #9a9584; --root: #cbbb9c; --branch: #a491e0; --green: #5fae6c; --gold: #eebf45;
+    --stem: #9fb995; --add: #4f8f55; --del: #c2595b; --ease: cubic-bezier(.22, .61, .36, 1); }
+  html, body { margin: 0; height: 100%; background: var(--paper); overflow: hidden; font: 500 15px/1 'Figtree', sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .soil { fill: var(--soil); } .soil-line { fill: none; stroke: var(--soil-line); stroke-width: 2.5; stroke-linecap: round; }
+  .pebble { fill: #e6dcc7; }
+  .rail { fill: none; stroke: var(--root); stroke-width: 2.5; stroke-linecap: round; }
+  .br { fill: none; stroke: var(--branch); stroke-width: 2.5; stroke-linecap: round; }
+  .go { fill: none; stroke: var(--green); stroke-width: 2.5; stroke-linecap: round; }
+  .tap { fill: none; stroke-width: 1.6; stroke-linecap: round; opacity: .8; }
+  .halo { fill: #e9e0cd; } .dot { fill: #b9a888; }
+  .cdot { fill: var(--branch); } .glow { fill: var(--branch); opacity: .3; filter: blur(3px); }
+  .gdot { fill: var(--green); } .gglow { fill: var(--green); opacity: .3; filter: blur(3px); }
+  .ring { fill: var(--soil); stroke: var(--green); stroke-width: 3.5; }
+  .stem { fill: none; stroke: var(--stem); stroke-width: 3; stroke-linecap: round; }
+  .stem.thick { stroke-width: 4.5; stroke: #93b388; }
+  .leaf { fill: #b9d1a9; } .leaf.dk { fill: #a6c496; } .rib { fill: none; stroke: #93b388; stroke-width: 1; opacity: .7; }
+  .tm { font: 500 12.5px 'Figtree', sans-serif; fill: var(--soft); text-anchor: middle; paint-order: stroke; stroke: var(--soil); stroke-width: 6px; stroke-linejoin: round; }
+  .tm.g { fill: var(--green); }
+  /* Status pill, floating above the newest flower */
+  .pill { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 9px; height: 38px; padding: 0 18px 0 14px; border-radius: 999px; background: #fff; white-space: nowrap;
+    box-shadow: 0 0 0 1px rgba(60, 50, 20, .06), 0 10px 22px -12px rgba(60, 50, 20, .35); transform: translate(-50%, -100%); font-size: 15px; --px: 50%; }
+  .pill::after { content: ''; position: absolute; left: var(--px); bottom: -6px; margin-left: -6px; border: 6px solid transparent; border-bottom: 0; border-top-color: #fff; filter: drop-shadow(0 1px 0 rgba(60, 50, 20, .06)); }
+  .pill .d { width: 8px; height: 8px; border-radius: 50%; background: #b9a888; flex: none; transition: background .3s; }
+  .pill .tx { position: relative; display: grid; }
+  .pill .tx span { grid-area: 1 / 1; transition: opacity .35s, transform .35s var(--ease); }
+  .pill .tx span.out { opacity: 0; transform: translateY(-6px); }
+  .pill .tx span.in { animation: in .35s var(--ease); }
+  @keyframes in { from { opacity: 0; transform: translateY(6px); } }
+  .pill .pend { color: #45463d; }
+  .pill code { font: 500 14px 'JetBrains Mono', ui-monospace, monospace; }
+  .pill .diff { display: flex; gap: 8px; margin-left: 6px; font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .4s; }
+  .pill .diff.on { opacity: 1; }
+  .pill .a { color: var(--add); } .pill .r { color: var(--del); }
+  .pill.live .tx { color: var(--green); }
+  .pill.live .d, .pill .d.g { background: var(--green); } .pill .d.p { background: var(--branch); }
+  /* Sunflower centre grows into the next page */
+  .wipe { position: fixed; left: 0; top: 0; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; background: var(--paper); transform: scale(0); pointer-events: none; z-index: 5;
+    box-shadow: 0 0 0 5px var(--gold); }
+  .wipe.go { transition: transform 1.1s cubic-bezier(.7, 0, .3, 1), box-shadow .6s .35s; transform: scale(var(--s)); box-shadow: 0 0 0 0 var(--gold); }
+  .ctl { position: fixed; right: 18px; bottom: 16px; display: flex; gap: 8px; z-index: 6; }
+  .ctl button { all: unset; cursor: pointer; padding: 7px 13px; border-radius: 999px; font-size: 13px; color: var(--soft); background: rgba(255, 255, 255, .7); box-shadow: 0 0 0 1px rgba(60, 50, 20, .07); }
+  .ctl button:hover { color: var(--ink); }
+  .ctl button:focus-visible { outline: 2px solid var(--branch); outline-offset: 2px; }
+  .still *, .still *::before, .still *::after { transition: none !important; animation: none !important; }
+  .still .pill .tx span.out { display: none; }
+</style>
+</head>
+<body>
+  <svg id="svg" aria-hidden="true">
+    <g id="cam">
+      <rect class="soil" id="soil" x="-1400" y="0" width="3200" height="900"/>
+      <path class="soil-line" id="soilLine"/>
+      <g id="pebbles"></g>
+      <g id="taps"></g>
+      <path class="rail" id="rail0"/>
+      <path class="rail" id="rail1"/>
+      <path class="br" id="br"/>
+      <path class="br" id="mg"/>
+      <path class="go" id="go"/>
+      <g id="nodes"></g>
+      <g id="plants"></g>
+    </g>
+  </svg>
+  <div class="pill" id="pill" role="status" aria-live="polite"><i class="d" id="pd"></i><span class="tx" id="tx"></span><span class="diff" id="diff"><span class="a" id="add"></span><span class="r" id="rem"></span></span></div>
+  <div class="wipe" id="wipe"></div>
+  <div class="ctl"><button id="replay"></button><button id="skip"></button></div>
+  <script src="app.js"></script>
+</body>
+</html>

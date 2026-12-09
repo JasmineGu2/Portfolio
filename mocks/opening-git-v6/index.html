@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jasmine Gu · opening-git-v6 mock</title>
+<!-- Opening scene, "night garden" take on opening-git-v3: same git story and timing, grown at dusk. Fern curl (branch),
+     bluebell (commit), lavender spike (merge), a glowing moonflower (live) whose glow blooms to cream. Roots are faint
+     glowing threads. Copy: content/opening-git.md. Serve the repo root, open /mocks/opening-git-v6/.
+     ?stay=1 holds on the last frame; ?t=<seconds> freezes at that moment. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
+<style>
+  :root { --paper: #f7f3ea; --soil: #1b1940; --soil-line: #4b4796; --ink: #2f3129; --soft: #8f8cc0; --root: #5d5aa6; --branch: #b9a8ff; --glowgo: #8ce8c6;
+    --green: #2f9a72; --add: #3f8f5c; --del: #c2595b; --ease: cubic-bezier(.22, .61, .36, 1); }
+  html, body { margin: 0; height: 100%; overflow: hidden; font: 500 15px/1 'Figtree', sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased;
+    background: linear-gradient(to bottom, #10173a 0%, #1d1d4a 34%, #3a2756 62%, #55305e 78%, #55305e 100%); }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .soil { fill: url(#soilG); } .soil-line { fill: none; stroke: var(--soil-line); stroke-width: 2; stroke-linecap: round; filter: url(#glow); opacity: .8; }
+  .pebble { fill: #262452; }
+  .tuft { fill: none; stroke: #2a2350; stroke-width: 2; stroke-linecap: round; }
+  .star { fill: #fdf8e4; }
+  .fly { fill: #f2ffc0; } .flyg { fill: #e8ff9a; opacity: .35; filter: blur(3px); }
+  .rail { fill: none; stroke: var(--root); stroke-width: 1.6; stroke-linecap: round; opacity: .8; filter: url(#glow); }
+  .br { fill: none; stroke: var(--branch); stroke-width: 1.8; stroke-linecap: round; opacity: .85; filter: url(#glow); }
+  .go { fill: none; stroke: var(--glowgo); stroke-width: 1.8; stroke-linecap: round; opacity: .9; filter: url(#glow); }
+  .tap { fill: none; stroke-width: 1.2; stroke-linecap: round; opacity: .6; filter: url(#glow); }
+  .halo { fill: #2a2858; } .dot { fill: #8582c8; }
+  .cdot { fill: var(--branch); } .glow { fill: var(--branch); opacity: .45; filter: blur(3px); }
+  .gdot { fill: var(--glowgo); } .gglow { fill: var(--glowgo); opacity: .45; filter: blur(3px); }
+  .ring { fill: var(--soil); stroke: var(--glowgo); stroke-width: 2.5; filter: url(#glow); }
+  .stem { fill: none; stroke: #5f9c95; stroke-width: 2.2; stroke-linecap: round; }
+  .stem.thick { stroke-width: 3.2; stroke: #6aa9a0; }
+  .leaf { fill: #24504f; stroke: #78c3b3; stroke-width: 1; } .leaf.dk { fill: #1f4446; stroke: #63a99c; } .rib { fill: none; stroke: #78c3b3; stroke-width: .8; opacity: .6; }
+  .lum { filter: url(#glow); }
+  .tm { font: 500 12.5px 'Figtree', sans-serif; fill: var(--soft); text-anchor: middle; paint-order: stroke; stroke: #1d1b44; stroke-width: 6px; stroke-linejoin: round; }
+  .tm.g { fill: var(--glowgo); }
+  /* Status pill, floating above the newest flower; stays light for contrast against the night */
+  .pill { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 9px; height: 38px; padding: 0 18px 0 14px; border-radius: 999px; background: #fbf8f1; white-space: nowrap;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .25), 0 0 26px -6px rgba(205, 195, 255, .55), 0 12px 24px -12px rgba(0, 0, 0, .6); transform: translate(-50%, -100%); font-size: 15px; --px: 50%; }
+  .pill::after { content: ''; position: absolute; left: var(--px); bottom: -6px; margin-left: -6px; border: 6px solid transparent; border-bottom: 0; border-top-color: #fbf8f1; }
+  .pill .d { width: 8px; height: 8px; border-radius: 50%; background: #8f8cc0; flex: none; transition: background .3s; }
+  .pill .tx { position: relative; display: grid; }
+  .pill .tx span { grid-area: 1 / 1; transition: opacity .35s, transform .35s var(--ease); }
+  .pill .tx span.out { opacity: 0; transform: translateY(-6px); }
+  .pill .tx span.in { animation: in .35s var(--ease); }
+  @keyframes in { from { opacity: 0; transform: translateY(6px); } }
+  .pill .pend { color: #45463d; }
+  .pill code { font: 500 14px 'JetBrains Mono', ui-monospace, monospace; }
+  .pill .diff { display: flex; gap: 8px; margin-left: 6px; font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .4s; }
+  .pill .diff.on { opacity: 1; }
+  .pill .a { color: var(--add); } .pill .r { color: var(--del); }
+  .pill.live .tx { color: var(--green); }
+  .pill.live .d, .pill .d.g { background: #3fbf8c; } .pill .d.p { background: #9a86f0; }
+  /* The moonflower's glow blooms into the (cream) next page */
+  .wipe { position: fixed; left: 0; top: 0; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; background: var(--paper); transform: scale(0); pointer-events: none; z-index: 5;
+    box-shadow: 0 0 14px 8px rgba(255, 249, 226, .95); }
+  .wipe.go { transition: transform 1.1s cubic-bezier(.7, 0, .3, 1), box-shadow .7s .3s; transform: scale(var(--s)); box-shadow: 0 0 0 0 rgba(255, 249, 226, 0); }
+  .ctl { position: fixed; right: 18px; bottom: 16px; display: flex; gap: 8px; z-index: 6; }
+  .ctl button { all: unset; cursor: pointer; padding: 7px 13px; border-radius: 999px; font-size: 13px; color: #b6b3dc; background: rgba(255, 255, 255, .07); box-shadow: 0 0 0 1px rgba(255, 255, 255, .12); }
+  .ctl button:hover { color: #fff; }
+  .ctl button:focus-visible { outline: 2px solid var(--branch); outline-offset: 2px; }
+  .still *, .still *::before, .still *::after { transition: none !important; animation: none !important; }
+  .still .pill .tx span.out { display: none; }
+</style>
+</head>
+<body>
+  <svg id="svg" aria-hidden="true">
+    <defs>
+      <filter id="glow" filterUnits="userSpaceOnUse" x="-1600" y="-800" width="3600" height="1800"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <filter id="bloom" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <radialGradient id="halo"><stop offset="0" stop-color="#fff9e6" stop-opacity=".9"/><stop offset=".35" stop-color="#efe8ff" stop-opacity=".45"/><stop offset="1" stop-color="#cfc4ff" stop-opacity="0"/></radialGradient>
+      <radialGradient id="moonG" cx=".4" cy=".4"><stop offset="0" stop-color="#fffdf2"/><stop offset="1" stop-color="#e9e3c8"/></radialGradient>
+      <linearGradient id="soilG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="260"><stop offset="0" stop-color="#211e4a"/><stop offset="1" stop-color="#110f2b"/></linearGradient>
+    </defs>
+    <g id="cam">
+      <g id="sky"></g>
+      <g id="tufts"></g>
+      <rect class="soil" id="soil" x="-1400" y="0" width="3200" height="900"/>
+      <path class="soil-line" id="soilLine"/>
+      <g id="pebbles"></g>
+      <g id="taps"></g>
+      <path class="rail" id="rail0"/>
+      <path class="rail" id="rail1"/>
+      <path class="br" id="br"/>
+      <path class="br" id="mg"/>
+      <path class="go" id="go"/>
+      <g id="nodes"></g>
+      <g id="plants"></g>
+      <g id="flies"></g>
+    </g>
+  </svg>
+  <div class="pill" id="pill" role="status" aria-live="polite"><i class="d" id="pd"></i><span class="tx" id="tx"></span><span class="diff" id="diff"><span class="a" id="add"></span><span class="r" id="rem"></span></span></div>
+  <div class="wipe" id="wipe"></div>
+  <div class="ctl"><button id="replay"></button><button id="skip"></button></div>
+  <script src="app.js"></script>
+</body>
+</html>

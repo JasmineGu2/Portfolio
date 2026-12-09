@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jasmine Gu · opening-git-v7 mock</title>
+<!-- Opening scene, "pixel garden" take on opening-git-v3: the same git story (branch, commit, merge, live) grown as the
+     footer's pixel flower bed coming to life (sprites and palette from /mocks/macbook-desktop-v1/pixelsprites.js). Stems grow
+     cell by cell, the roots are pixel lines (the git graph), the bed fills in behind, and the sunflower assembles last.
+     Copy: content/opening-git.md.
+     Serve the repo root, open /mocks/opening-git-v7/. ?stay=1 holds on the last frame; ?t=<seconds> freezes at that moment. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600&family=VT323&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
+<style>
+  :root { --paper: #f7f3ea; --soil: #e8dfcc; --ink: #3a3a33; --soft: #9a9584; --edge: #d9ccb3; --branch: #8b5fc0; --green: #4e9a3a; --gold: #f7d23a;
+    --add: #4f8f55; --del: #c2595b; --ease: cubic-bezier(.22, .61, .36, 1); }
+  html, body { margin: 0; height: 100%; background: var(--paper); overflow: hidden; font: 500 15px/1 'Pixelify Sans', sans-serif; color: var(--ink); }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; shape-rendering: crispEdges; }
+  .tm { font: 13px 'VT323', ui-monospace, monospace; fill: var(--soft); text-anchor: middle; paint-order: stroke; stroke: var(--soil); stroke-width: 4px; stroke-linejoin: miter; letter-spacing: .5px; }
+  .tm.g { fill: var(--green); }
+  /* Status pill: a pixel plaque with notched corners, floating above the newest flower */
+  .pill { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 9px; height: 36px; padding: 0 16px 0 13px; background: #fff; white-space: nowrap;
+    box-shadow: 0 -3px 0 0 var(--edge), 0 3px 0 0 var(--edge), -3px 0 0 0 var(--edge), 3px 0 0 0 var(--edge), 3px 6px 0 0 #ebe2cf, 6px 3px 0 0 #ebe2cf;
+    transform: translate(-50%, -100%); font-size: 15px; --px: 50%; }
+  .pill::after { content: ''; position: absolute; left: var(--px); top: calc(100% + 3px); width: 15px; height: 9px; margin-left: -7.5px; background: var(--edge);
+    clip-path: polygon(0 0, 100% 0, 100% 33.4%, 80% 33.4%, 80% 66.7%, 60% 66.7%, 60% 100%, 40% 100%, 40% 66.7%, 20% 66.7%, 20% 33.4%, 0 33.4%); }
+  .pill .d { width: 8px; height: 8px; background: #b9a888; flex: none; transition: background .3s; box-shadow: 0 0 0 2px #f1ebde; }
+  .pill .tx { position: relative; display: grid; }
+  .pill .tx span { grid-area: 1 / 1; transition: opacity .35s steps(3), transform .35s steps(3); }
+  .pill .tx span.out { opacity: 0; transform: translateY(-6px); }
+  .pill .tx span.in { animation: in .35s steps(3); }
+  @keyframes in { from { opacity: 0; transform: translateY(6px); } }
+  .pill .pend { color: #4a4b42; }
+  .pill code { font: 19px 'VT323', ui-monospace, monospace; letter-spacing: .3px; }
+  .pill .diff { display: flex; gap: 8px; margin-left: 6px; font: 19px 'VT323', ui-monospace, monospace; opacity: 0; transition: opacity .4s steps(3); }
+  .pill .diff.on { opacity: 1; }
+  .pill .a { color: var(--add); } .pill .r { color: var(--del); }
+  .pill.live .tx { color: var(--green); }
+  .pill.live .d, .pill .d.g { background: var(--green); } .pill .d.p { background: var(--branch); }
+  /* Sunflower centre grows (in pixel steps) into the next page */
+  .wipe { position: fixed; left: 0; top: 0; width: 24px; height: 24px; margin: -12px 0 0 -12px; background: var(--paper); transform: scale(0); pointer-events: none; z-index: 5;
+    box-shadow: 0 0 0 6px var(--gold); }
+  .wipe.go { transition: transform 1.1s steps(10, end), box-shadow .6s .35s steps(3); transform: scale(var(--s)); box-shadow: 0 0 0 0 var(--gold); }
+  .ctl { position: fixed; right: 20px; bottom: 18px; display: flex; gap: 12px; z-index: 6; }
+  .ctl button { all: unset; cursor: pointer; padding: 6px 12px; font: 13px 'Pixelify Sans', sans-serif; color: var(--soft); background: rgba(255, 255, 255, .75);
+    box-shadow: 0 -2px 0 0 var(--edge), 0 2px 0 0 var(--edge), -2px 0 0 0 var(--edge), 2px 0 0 0 var(--edge); }
+  .ctl button:hover { color: var(--ink); }
+  .ctl button:focus-visible { outline: 2px solid var(--branch); outline-offset: 4px; }
+  .still *, .still *::before, .still *::after { transition: none !important; animation: none !important; }
+  .still .pill .tx span.out { display: none; }
+</style>
+</head>
+<body>
+  <svg id="svg" aria-hidden="true">
+    <g id="cam">
+      <rect id="soil" x="-1600" y="0" width="3600" height="900" fill="#e8dfcc"/>
+      <g id="ground"></g>
+      <g id="roots"></g>
+      <g id="labels"></g>
+      <g id="bed"></g>
+      <g id="plants"></g>
+      <g id="fx"></g>
+    </g>
+  </svg>
+  <div class="pill" id="pill" role="status" aria-live="polite"><i class="d" id="pd"></i><span class="tx" id="tx"></span><span class="diff" id="diff"><span class="a" id="add"></span><span class="r" id="rem"></span></span></div>
+  <div class="wipe" id="wipe"></div>
+  <div class="ctl"><button id="replay"></button><button id="skip"></button></div>
+  <script src="/mocks/macbook-desktop-v1/pixelsprites.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

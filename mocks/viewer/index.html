@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Mock viewer</title>
+<style>
+  html,body{margin:0;height:100%;background:#ecebe8;font:500 14px Figtree,system-ui,sans-serif;color:#2b3036}
+  body{display:flex;flex-direction:column}
+  nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;background:#fff;border-bottom:1px solid #ddd;align-items:center}
+  button{font:inherit;padding:7px 12px;border:1px solid #ccc;border-radius:999px;background:#fff;cursor:pointer}
+  button:hover{background:#f3f2ef}
+  button.on{background:#2b3036;color:#fff;border-color:#2b3036}
+  .sep{width:1px;height:22px;background:#ddd;margin:0 4px}
+  a{margin-left:auto;color:#777;font-size:12px}
+  iframe{flex:1;border:0;width:100%;background:#fff}
+</style></head><body>
+<nav id="nav"></nav>
+<iframe id="frame"></iframe>
+<script>
+const pages = [
+  ['macbook-desktop-v1/?intro=1','★ Full site'],
+  ['macbook-desktop-v1/?intro=0&layout=after','Layout · laptop after'],
+  ['macbook-desktop-v1/?intro=0&layout=play','Layout · Play tab'],
+  ['macbook-desktop-v1/?intro=0&layout=grid','Layout · in work grid'],
+  '|',
+  ['opening-git-v1/?stay=1','Opening · git graph'],
+  ['opening-git-v2/?stay=1','Opening · vine'],
+  ['opening-git-v3/?stay=1','Opening · garden'],
+  ['opening-git-v4/?stay=1','Opening · pressed'],
+  ['opening-git-v5/?stay=1','Garden · watercolour'],
+  ['opening-git-v6/?stay=1','Garden · night'],
+  ['opening-git-v7/?stay=1','Garden · pixel'],
+  ['opening-git-v8/?stay=1','Garden · paper cut'],
+  ['opening-git-v9/?stay=1','Garden · line art'],
+  ['macbook-desktop-v1','Desktop v1 · laptop above site'],
+  ['footer-pixel-v1','Footer · pixel flowers'],
+  ['macbook-desktop-v2','Desktop v2 · site inside laptop'],
+  '|',
+  ['peel-start-v1','Peel start'],
+  '|',
+  ['macbook-v1','v1 Scroll hinge'],
+  ['macbook-v2','v2 Unboxing'],
+  ['macbook-v3','v3 Decorate it'],
+  ['macbook-v4','v4 Hinge sim'],
+  ['macbook-v5','v5 Stickers = menu'],
+  '|',
+  ['library-v1','Library'],
+  ['cynthia-v1','Cynthia-style'],
+  ['macbook-compare','Compare sheet'],
+];
+const nav = document.getElementById('nav'), frame = document.getElementById('frame');
+const btns = {};
+function show(id){
+  frame.src = '../' + id + (id.includes('?') ? '' : '/');
+  for (const k in btns) btns[k].classList.toggle('on', k === id);
+  location.hash = id;
+  link.href = '../' + id + (id.includes('?') ? '' : '/');
+}
+for (const p of pages){
+  if (p === '|'){ const s=document.createElement('span'); s.className='sep'; nav.append(s); continue; }
+  const b = document.createElement('button'); b.textContent = p[1]; b.onclick = () => show(p[0]);
+  btns[p[0]] = b; nav.append(b);
+}
+const link = document.createElement('a'); link.textContent = 'open full tab ↗'; link.target = '_blank'; nav.append(link);
+show(location.hash.slice(1) in btns ? location.hash.slice(1) : 'macbook-desktop-v1/?intro=1');
+</script>
+</body></html>

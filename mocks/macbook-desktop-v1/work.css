@@ -1,0 +1,84 @@
+/* The work section, styled after rachelchen.tech (read from her stylesheet 2026-12-08): a serif for headings
+   (Libre Baskerville, weight 400, -0.02em), a plain sans for everything else (hers is TWK Lausanne; Inter stands in),
+   one ink colour at a few strengths (100 / 60 / 40 / 25%), no uppercase, no boxes. Layered over ../cynthia-v1/style.css,
+   which stays as the layout reference. Colours come from the theme variables, so every theme still works. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Libre+Baskerville:ital@0;1&display=swap');
+:root {
+  --serif: 'Libre Baskerville', Georgia, serif; --sans: 'Inter', system-ui, sans-serif;
+  --ink-80: color-mix(in srgb, var(--ink) 80%, transparent); --ink-60: color-mix(in srgb, var(--ink) 60%, transparent);
+  --ink-40: color-mix(in srgb, var(--ink) 40%, transparent); --ink-25: color-mix(in srgb, var(--ink) 25%, transparent);
+  --accent: var(--teal);
+}
+:is(main, .pv) :is(p, li, a, b, small, span, dt, dd, button, h4, td, th):not(.sig, .sig *) { font-family: var(--sans); }
+/* Your name stays in cursive */
+.sig, .sig .name { font-family: 'Mrs Saint Delafield', cursive; }
+
+/* Intro: the first paragraph is a serif headline, the rest is quiet body copy */
+.intro { font-size: 16px; line-height: 1.625; color: var(--ink-80); }
+.intro:first-child { font: 400 26px/1.35 var(--serif) !important; letter-spacing: -.02em; color: var(--ink); }
+.intro:first-child a { font-family: inherit !important; }
+.intro + .intro { margin-top: 18px; }
+.intro a { color: inherit; border-bottom: 1px solid var(--ink-25); transition: color .15s, border-color .15s; }
+.intro a:hover { color: var(--accent); border-color: currentColor; }
+
+/* Social: plain words */
+.social { gap: 6px 20px; margin-top: 26px; font-size: 15px; }
+.social a { color: var(--ink-60); border: 0; }
+.social a:hover { color: var(--accent); }
+
+/* Most recently: a label, then rows of "Title / Kind" with the line under */
+.recent h2 { margin: 0 0 14px; padding: 0; border: 0; font: 400 15px var(--sans) !important; color: var(--ink-60); }
+.recent ol { gap: 14px; }
+.recent li { grid-template-columns: auto 1fr auto; column-gap: 0; }
+.recent b { font-weight: 400; font-size: 15px; color: var(--ink); }
+.recent .k { font-size: 15px; color: var(--ink-60); text-align: left; }
+.recent .k::before { content: '/'; margin: 0 7px; color: var(--ink-25); }
+.recent .y { font-size: 15px; color: var(--ink-40); }
+.recent small { grid-column: 1 / -1; margin-top: 2px; font-size: 14px; line-height: 1.5; color: var(--ink-60); }
+.recent li:hover b { color: var(--accent); text-decoration: none; }
+
+/* Tabs: words with slashes between them, like her breadcrumb; the bar is see-through so the sky continues */
+.tabs { border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--pg) 30%, transparent) !important; }
+.tabs .wrap { gap: 0; }
+.tabs button { position: relative; font-size: 15px; color: var(--ink-40); font-weight: 400 !important; }
+.tabs button::before { display: none; }
+.tabs button + button { margin-left: 30px; }
+.tabs button + button::before { display: block; content: '/'; position: absolute; left: -18px; width: auto; height: auto; border-radius: 0; background: none; color: var(--ink-25); }
+.tabs button:hover { color: var(--ink-80); }
+.tabs button.on { color: var(--ink); }
+
+/* Cards: "Title / Status Year" */
+.pj .th { border-radius: 6px; }
+.pj:hover .th { transform: translateY(-2px); }
+.pj p { margin-top: 12px; font-size: 15px; }
+.pj p b { font-weight: 400; color: var(--ink); transition: color .15s; }
+.pj .sl { margin: 0 7px; color: var(--ink-25); }
+.pj .st { color: var(--ink-60); }
+.pj:hover p b { color: var(--accent); }
+
+/* Case-study popup */
+.rc-crumb { margin: 0 0 18px; font-size: 15px; color: var(--ink-60); }
+.rc-crumb span { margin: 0 6px; color: var(--ink-25); }
+.pv-title.rc-h { margin: 0; font: 400 36px/1.15 var(--serif) !important; letter-spacing: -.02em; color: var(--ink); max-width: 24ch; }
+.rc-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 30px 0 8px; }
+.rc-meta div { display: flex; flex-direction: column; gap: 4px; }
+.rc-meta dt { font-size: 15px; color: var(--ink-60); }
+.rc-meta dd { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink); }
+.rc-sec { max-width: 640px; margin-top: 44px; }
+.rc-sec h3 { margin: 0 0 10px; font: 400 15px var(--sans); color: var(--ink-60); }
+.pv-cin :is(.rc-sec, .pv-write) p { font-size: 16px; line-height: 1.625; color: var(--ink-80); }
+.pv-write h3 { font: 400 28px/1.2 var(--serif) !important; letter-spacing: -.02em; color: var(--ink); margin-top: 56px; }
+.pv-write h4 { font: 400 18px/1.3 var(--serif) !important; letter-spacing: -.02em; }
+.pv-cin a { color: inherit; border-bottom: 1px solid var(--ink-25); }
+.pv-cin a:hover { color: var(--accent); }
+@media (max-width: 700px) { .rc-meta { grid-template-columns: 1fr; gap: 14px; } .intro:first-child { font-size: 22px !important; } }
+
+/* Case-study close button in pixel art: a stepped square frame with a blocky X (matches the pixel garden) */
+.pv-x { width: 38px; height: 38px; border: 0; border-radius: 0; font-size: 0; color: transparent; background: var(--pg); cursor: pointer;
+  clip-path: polygon(4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px), 0 4px, 4px 4px);
+  box-shadow: inset 0 0 0 4px var(--ink), inset 4px 4px 0 4px color-mix(in srgb, var(--ink) 8%, transparent); transition: transform .08s; }
+.pv-x::before { content: ''; position: absolute; inset: 10px; background: var(--ink); image-rendering: pixelated;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='1' height='1'/%3E%3Crect x='6' y='0' width='1' height='1'/%3E%3Crect x='1' y='1' width='1' height='1'/%3E%3Crect x='5' y='1' width='1' height='1'/%3E%3Crect x='2' y='2' width='1' height='1'/%3E%3Crect x='4' y='2' width='1' height='1'/%3E%3Crect x='3' y='3' width='1' height='1'/%3E%3Crect x='3' y='3' width='1' height='1'/%3E%3Crect x='4' y='4' width='1' height='1'/%3E%3Crect x='2' y='4' width='1' height='1'/%3E%3Crect x='5' y='5' width='1' height='1'/%3E%3Crect x='1' y='5' width='1' height='1'/%3E%3Crect x='6' y='6' width='1' height='1'/%3E%3Crect x='0' y='6' width='1' height='1'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='1' height='1'/%3E%3Crect x='6' y='0' width='1' height='1'/%3E%3Crect x='1' y='1' width='1' height='1'/%3E%3Crect x='5' y='1' width='1' height='1'/%3E%3Crect x='2' y='2' width='1' height='1'/%3E%3Crect x='4' y='2' width='1' height='1'/%3E%3Crect x='3' y='3' width='1' height='1'/%3E%3Crect x='3' y='3' width='1' height='1'/%3E%3Crect x='4' y='4' width='1' height='1'/%3E%3Crect x='2' y='4' width='1' height='1'/%3E%3Crect x='5' y='5' width='1' height='1'/%3E%3Crect x='1' y='5' width='1' height='1'/%3E%3Crect x='6' y='6' width='1' height='1'/%3E%3Crect x='0' y='6' width='1' height='1'/%3E%3C/svg%3E") center / contain no-repeat; }
+.pv-x:hover { background: color-mix(in srgb, var(--accent) 22%, var(--pg)); }
+.pv-x:active { transform: translate(2px, 2px); }
+.pv-x:focus-visible { outline: none; box-shadow: inset 0 0 0 4px var(--accent); }

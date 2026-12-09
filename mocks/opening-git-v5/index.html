@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jasmine Gu · opening-git-v5 mock</title>
+<!-- Opening scene, "watercolour wildflowers" take on opening-git-v3: same git story and timing, painted as loose washes on
+     paper. Branch -> clover sprout, commit -> red poppy, merge -> cornflower, live -> a big cosmos whose centre grows into
+     the home. Copy: content/opening-git.md. Serve the repo root, open /mocks/opening-git-v5/.
+     ?stay=1 holds on the last frame; ?t=<seconds> freezes at that moment. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
+<style>
+  :root { --paper: #f7f3ea; --soil: #f1dcc2; --ink: #3a2f2c; --soft: #a0806f; --root: #d8b597; --branch: #e0705a; --green: #5c9a68; --rose: #e0679a;
+    --add: #4f8a55; --del: #c2504f; --ease: cubic-bezier(.22, .61, .36, 1); }
+  html, body { margin: 0; height: 100%; overflow: hidden; font: 500 15px/1 'Figtree', sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  /* sky: a faint lilac-to-peach wash, with a couple of soft blooms where the paint pooled */
+  body { background:
+    radial-gradient(60% 45% at 18% 22%, rgba(214, 196, 232, .55), transparent 70%),
+    radial-gradient(50% 40% at 82% 30%, rgba(250, 205, 186, .55), transparent 70%),
+    radial-gradient(70% 35% at 55% 70%, rgba(252, 214, 180, .6), transparent 75%),
+    linear-gradient(180deg, #ebe1f0 0%, #f3e2e6 38%, #f9e1cf 68%, #f7e6d6 100%); }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .paper { pointer-events: none; mix-blend-mode: multiply; opacity: .5; z-index: 1; }
+  .scene { z-index: 0; }
+  .soil-line { fill: none; stroke: #d39a72; stroke-width: 3; stroke-linecap: round; opacity: .55; }
+  .pebble { fill: #e4c3a2; opacity: .7; }
+  .rail { fill: none; stroke: var(--root); stroke-width: 3; stroke-linecap: round; }
+  .br { fill: none; stroke: var(--branch); stroke-width: 3; stroke-linecap: round; opacity: .85; }
+  .go { fill: none; stroke: var(--green); stroke-width: 3; stroke-linecap: round; opacity: .9; }
+  .tap { fill: none; stroke-width: 1.8; stroke-linecap: round; opacity: .7; }
+  .halo { fill: #e9c9aa; opacity: .8; } .dot { fill: #c79a78; }
+  .cdot { fill: var(--branch); } .glow { fill: var(--branch); opacity: .3; filter: blur(3px); }
+  .gdot { fill: var(--green); } .gglow { fill: var(--green); opacity: .3; filter: blur(3px); }
+  .ring { fill: #f6e6d2; stroke: var(--green); stroke-width: 3.5; }
+  .stem { fill: none; stroke: #86a56b; stroke-width: 3; stroke-linecap: round; opacity: .9; }
+  .stem.thick { stroke-width: 4.5; stroke: #7d9d62; }
+  .leaf { fill: #9dbb78; opacity: .85; } .leaf.dk { fill: #82a463; } .rib { fill: none; stroke: #6f8f55; stroke-width: 1; opacity: .5; }
+  .tm { font: 500 17px 'Caveat', cursive; fill: var(--soft); text-anchor: middle; paint-order: stroke; stroke: #f2dcc2; stroke-opacity: .85; stroke-width: 6px; stroke-linejoin: round; }
+  .tm.g { fill: var(--green); }
+  /* Status pill, floating above the newest flower */
+  .pill { position: absolute; left: 0; top: 0; z-index: 3; display: flex; align-items: center; gap: 9px; height: 38px; padding: 0 18px 0 14px; border-radius: 999px; background: #fffbf6; white-space: nowrap;
+    box-shadow: 0 0 0 1px rgba(110, 60, 40, .07), 0 10px 22px -12px rgba(110, 60, 40, .38); transform: translate(-50%, -100%); font-size: 15px; --px: 50%; }
+  .pill::after { content: ''; position: absolute; left: var(--px); bottom: -6px; margin-left: -6px; border: 6px solid transparent; border-bottom: 0; border-top-color: #fffbf6; filter: drop-shadow(0 1px 0 rgba(110, 60, 40, .07)); }
+  .pill .d { width: 8px; height: 8px; border-radius: 50%; background: #c79a78; flex: none; transition: background .3s; }
+  .pill .tx { position: relative; display: grid; }
+  .pill .tx span { grid-area: 1 / 1; transition: opacity .35s, transform .35s var(--ease); }
+  .pill .tx span.out { opacity: 0; transform: translateY(-6px); }
+  .pill .tx span.in { animation: in .35s var(--ease); }
+  @keyframes in { from { opacity: 0; transform: translateY(6px); } }
+  .pill .pend { color: #4c403b; }
+  .pill code { font: 500 14px 'JetBrains Mono', ui-monospace, monospace; }
+  .pill .diff { display: flex; gap: 8px; margin-left: 6px; font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .4s; }
+  .pill .diff.on { opacity: 1; }
+  .pill .a { color: var(--add); } .pill .r { color: var(--del); }
+  .pill.live .tx { color: var(--green); }
+  .pill.live .d, .pill .d.g { background: var(--green); } .pill .d.p { background: var(--branch); }
+  /* Cosmos centre grows into the next page */
+  .wipe { position: fixed; left: 0; top: 0; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; background: var(--paper); transform: scale(0); pointer-events: none; z-index: 5;
+    box-shadow: 0 0 0 5px var(--rose); }
+  .wipe.go { transition: transform 1.1s cubic-bezier(.7, 0, .3, 1), box-shadow .6s .35s; transform: scale(var(--s)); box-shadow: 0 0 0 0 var(--rose); }
+  .ctl { position: fixed; right: 18px; bottom: 16px; display: flex; gap: 8px; z-index: 6; }
+  .ctl button { all: unset; cursor: pointer; padding: 7px 13px; border-radius: 999px; font-size: 13px; color: #8a6e60; background: rgba(255, 251, 246, .75); box-shadow: 0 0 0 1px rgba(110, 60, 40, .08); }
+  .ctl button:hover { color: var(--ink); }
+  .ctl button:focus-visible { outline: 2px solid var(--branch); outline-offset: 2px; }
+  .still *, .still *::before, .still *::after { transition: none !important; animation: none !important; }
+  .still .pill .tx span.out { display: none; }
+</style>
+</head>
+<body>
+  <svg id="svg" class="scene" aria-hidden="true">
+    <defs>
+      <!-- wash: wobbly edge, soft bleed, pigment pooling at the rim, granulated body -->
+      <filter id="wash" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="1" seed="7" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="4.5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feGaussianBlur in="d" stdDeviation=".55" result="b"/>
+        <feMorphology in="b" operator="erode" radius="1.3" result="e"/>
+        <feComposite in="b" in2="e" operator="out" result="rim"/>
+        <feGaussianBlur in="rim" stdDeviation=".5" result="rim2"/>
+        <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="2" result="g"/>
+        <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.4 0 0 0 1.45" result="ga"/>
+        <feComposite in="b" in2="ga" operator="in" result="body"/>
+        <feMerge><feMergeNode in="body"/><feMergeNode in="rim2"/></feMerge>
+      </filter>
+      <!-- line: a brush stroke, slightly wavering and soft -->
+      <filter id="line" x="-30%" y="-10%" width="160%" height="120%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="11" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feGaussianBlur in="d" stdDeviation=".45"/>
+      </filter>
+      <filter id="roots" filterUnits="userSpaceOnUse" x="-1000" y="-20" width="1700" height="140" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="5" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feGaussianBlur in="d" stdDeviation=".5"/>
+      </filter>
+      <!-- bleed: a colour bloom around each flower head -->
+      <filter id="bleed" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="3" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feGaussianBlur in="d" stdDeviation="5"/>
+      </filter>
+      <!-- soil wash: an ochre band with a hard, darker drying edge at the top -->
+      <filter id="soilwash" filterUnits="userSpaceOnUse" x="-1500" y="-40" width="3500" height="420" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency=".012 .05" numOctaves="3" seed="8" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="12" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feGaussianBlur in="d" stdDeviation="1.2"/>
+      </filter>
+      <linearGradient id="soilG" gradientUnits="userSpaceOnUse" x1="0" y1="-4" x2="0" y2="260">
+        <stop offset="0" stop-color="#e6b98f" stop-opacity=".85"/>
+        <stop offset=".07" stop-color="#efd0ae" stop-opacity=".75"/>
+        <stop offset=".45" stop-color="#f3dcc0" stop-opacity=".6"/>
+        <stop offset="1" stop-color="#f5e4cf" stop-opacity=".35"/>
+      </linearGradient>
+      <linearGradient id="cosA" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0" stop-color="#b8407a"/><stop offset=".3" stop-color="#df6c9f"/><stop offset="1" stop-color="#f6b3cd"/>
+      </linearGradient>
+      <linearGradient id="cosB" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0" stop-color="#cc5a8d"/><stop offset=".35" stop-color="#ea8fb5"/><stop offset="1" stop-color="#f9c9da"/>
+      </linearGradient>
+      <radialGradient id="popG"><stop offset=".15" stop-color="#b8302a"/><stop offset=".5" stop-color="#e2473a"/><stop offset="1" stop-color="#f27052"/></radialGradient>
+    </defs>
+    <g id="cam">
+      <g filter="url(#soilwash)"><path id="soil" fill="url(#soilG)"/></g>
+      <path class="soil-line" id="soilLine" filter="url(#roots)"/>
+      <g id="pebbles"></g>
+      <g filter="url(#roots)">
+        <g id="taps"></g>
+        <path class="rail" id="rail0"/>
+        <path class="rail" id="rail1"/>
+        <path class="br" id="br"/>
+        <path class="br" id="mg"/>
+        <path class="go" id="go"/>
+      </g>
+      <g id="nodes"></g>
+      <g id="labels"></g>
+      <g id="plants"></g>
+    </g>
+  </svg>
+  <svg class="paper" aria-hidden="true">
+    <filter id="paper" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="4" result="f"/>
+      <feColorMatrix in="f" type="matrix" values="0 0 0 0 .55  0 0 0 0 .42  0 0 0 0 .36  -.7 0 0 0 .44" result="grain"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".004 .007" numOctaves="3" seed="9" result="m"/>
+      <feColorMatrix in="m" type="matrix" values="0 0 0 0 .78  0 0 0 0 .6  0 0 0 0 .62  -.9 0 0 0 .52" result="mottle"/>
+      <feMerge><feMergeNode in="mottle"/><feMergeNode in="grain"/></feMerge>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#paper)"/>
+  </svg>
+  <div class="pill" id="pill" role="status" aria-live="polite"><i class="d" id="pd"></i><span class="tx" id="tx"></span><span class="diff" id="diff"><span class="a" id="add"></span><span class="r" id="rem"></span></span></div>
+  <div class="wipe" id="wipe"></div>
+  <div class="ctl"><button id="replay"></button><button id="skip"></button></div>
+  <script src="app.js"></script>
+</body>
+</html>

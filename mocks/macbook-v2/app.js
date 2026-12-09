@@ -32,7 +32,6 @@
   const popupText = kv(S.Popup)
   const para = (k) => (S[k] || []).join('\n').trim()
 
-  $('mark').textContent = T.mark || ''
   $('tabLabel').textContent = T.tab || ''
   $('starText').textContent = T['star text'] || ''
   $('badgeText').textContent = T['badge text'] || ''

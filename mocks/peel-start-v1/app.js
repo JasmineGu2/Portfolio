@@ -13,7 +13,6 @@
   for (const l of md.replace(/^---[\s\S]*?---/, '').replace(/<!--[\s\S]*?-->/g, '').split(/\r?\n/)) {
     const m = l.match(/^([\w ]+): (.+)$/); if (m) copy[m[1].trim().toLowerCase()] = m[2].trim()
   }
-  $('mark').textContent = copy.mark || ''
   $('tabLabel').textContent = copy.tab || ''
   $('hint').textContent = copy.hint || ''
   $('peelBtn').textContent = copy.button || ''

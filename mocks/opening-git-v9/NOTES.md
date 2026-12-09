@@ -1,0 +1,6 @@
+# opening-git-v9: the garden bed as one ink line
+
+- Idea: opening-git-v3's garden, drawn Matisse-style. Each git step is one continuous fine ink line that draws stem, leaves and flower in a single stroke (a small nib rides the tip), then one flat colour floods in under it, set a few units off the line like cut paper. Branch is a sage fern frond, commit a coral calla lily, merge a butter-yellow wild rose, live the tallest stem, a big lilac peony whose line spirals into its heart and fills last. The roots under the soil are the git graph in thin ink; the commit and merge nodes carry their flower's colour, live is a lilac ring. The peony's heart grows into the #f7f3ea wipe and hands off as before.
+- Differs: v3 has filled, shaded flowers popping open on sage stems over tan soil. Here everything is line first, colour second, on white-cream paper with an ink soil line, a dotted tap from each root node, italic serif timestamps and an ink-outlined pill. Same timing (about 8.6s), pill text, buttons, params and leave() hand-off.
+- Look at: /mocks/opening-git-v9/ (?stay=1 holds the last frame, ?t=3.8 freezes a moment, ?t=7.6 catches the peony outline before it fills). Copy: content/opening-git.md, same as v1 and v3.
+- Open: does the peony's spiral read as petals or as a swirl? Should the leaves take a paler tint of their flower's colour too, or stay as bare line?
