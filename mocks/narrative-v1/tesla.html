@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tesla factory ML inspection tools case study, Jasmine Gu</title>
+<meta name="claude:search" content="A mockup of a personal portfolio for a software engineer, in a quiet editorial style: serif headings, grey text, grey callout boxes and framed placeholders for images. Pages are a homepage and case studies with impact numbers, a table of contents and soft fade-ins, dark by default.">
+<meta name="description" content="React and TypeScript tools used in four Tesla factories to review ML camera results. About 40% faster time-to-insight and 20% faster page loads.">
+<link rel="canonical" href="https://www.jasminegu.com/work/tesla-factory-ml-tools">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Jasmine Gu">
+<meta property="og:title" content="Tesla factory ML inspection tools case study, Jasmine Gu">
+<meta property="og:description" content="React and TypeScript tools used in four Tesla factories to review ML camera results. About 40% faster time-to-insight and 20% faster page loads.">
+<meta property="og:url" content="https://www.jasminegu.com/work/tesla-factory-ml-tools">
+<meta property="og:image" content="https://www.jasminegu.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "@id": "https://www.jasminegu.com/work/tesla-factory-ml-tools#work", "name": "Building reusable factory software", "headline": "Building reusable factory software", "abstract": "Frontend for the ML systems that watch Tesla's factory cameras.", "url": "https://www.jasminegu.com/work/tesla-factory-ml-tools", "author": {"@type": "Person", "@id": "https://www.jasminegu.com/#person", "name": "Jasmine Gu"}, "creator": {"@type": "Person", "@id": "https://www.jasminegu.com/#person", "name": "Jasmine Gu"}, "sourceOrganization": {"@type": "Organization", "name": "Tesla"}, "isPartOf": {"@id": "https://www.jasminegu.com/#profile"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Geist+Mono:wght@400;500&family=Geist:wght@400;500&family=Libre+Baskerville&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><a class="crumb" href="index.html">← Work <span>/ Tesla</span></a><button class="tgl" id="tgl" type="button" aria-label="Switch to light mode">☀</button></header>
+<nav class="toc" aria-label="On this page"><a href="#impact">Impact</a><a href="#overview">Overview</a><a href="#built">What I built</a><a href="#highlight">Highlight</a><a href="#learned">What I learned</a></nav>
+<main class="col">
+<article>
+<header class="rv">
+  <figure class="hero-frame"><div class="ph" role="img" aria-label="Placeholder: the video investigation view with mock data: footage on the left, detections updating on the right."><span class="tag">hero · investigation view</span></div><figcaption>Visual: the video investigation view with mock data: footage on the left, detections updating on the right.</figcaption></figure>
+  <h1 class="cs-title">Building reusable factory software</h1>
+  <p class="sub">Frontend for the ML systems that watch Tesla's factory cameras.</p>
+  <dl class="meta"><div><dt>Role</dt><dd><span>Frontend Engineering Intern</span></dd></div><div><dt>Timeline</dt><dd><span>May to August 2025</span></dd></div><div><dt>Scope</dt><dd><span>ML factory software</span><span>Video tooling</span><span>Design system</span></dd></div><div><dt>Stack</dt><dd><span>React</span><span>TypeScript</span></dd></div></dl>
+  <p class="frame-note"><b>Goal.</b> Turn factory-camera inference into workflows operators can act on.</p>
+</header>
+<section id="impact" aria-labelledby="h-impact">
+  <p class="label" id="h-impact">Impact</p>
+  <div class="stats"><div class="stat rv" style="--d:0.00s"><span class="n">~40%</span><span class="t">faster time-to-insight for operations teams</span></div><div class="stat rv" style="--d:0.06s"><span class="n">~20%</span><span class="t">faster page loads</span></div><div class="stat rv" style="--d:0.12s"><span class="n">10+</span><span class="t">production components reused across workflows</span></div><div class="stat rv" style="--d:0.18s"><span class="n">4</span><span class="t">factories: Shanghai, Fremont, Austin, Berlin</span></div></div>
+</section>
+<section id="overview" aria-labelledby="h-ov">
+  <p class="label">Overview</p>
+  <h2 class="claim rv" id="h-ov">One investigation loop, three kinds of user.</h2>
+  <p class="lede rv">Tesla runs ML models on footage from its factory cameras. Operators, ML engineers and technicians use the results to investigate what's happening on the line. I built the frontend that turns those detections into one loop they can act on: review → filter → inspect → act → go back without losing context.</p>
+  <figure class="rv"><div class="ph" role="img" aria-label="Placeholder: the investigation loop as five steps, with a screenshot (mock data) under each."><span class="tag">the loop</span></div><figcaption>Visual: the investigation loop as five steps, with a screenshot (mock data) under each.</figcaption><p class="hand">five steps, one screen, no lost context</p></figure>
+</section>
+<section id="built" aria-labelledby="h-built">
+  <p class="label">What I built</p>
+  <h2 class="claim rv" id="h-built">The pieces, one line each.</h2>
+  <div class="grid3"><div class="rv" style="--d:0.00s"><b>Live charts and tables</b>Update in real time without moving what you're looking at.</div><div class="rv" style="--d:0.05s"><b>Video investigation view</b>Keeps footage in sync with detection data.</div><div class="rv" style="--d:0.10s"><b>Protected video streaming</b>Authentication and custom headers, built with the backend team.</div><div class="rv" style="--d:0.15s"><b>Faster loading</b>Lazy loading, parallel fetching, skeletons and memoization.</div><div class="rv" style="--d:0.20s"><b>Reusable component library</b>Tables, filters, charts and investigation patterns.</div></div>
+</section>
+<section id="highlight" aria-labelledby="h-hl">
+  <p class="label">Highlight</p>
+  <h2 class="claim rv" id="h-hl">Live updates kept resetting the video</h2>
+  <div class="pdr">
+    <div class="box rv"><span class="k">Problem</span><p>Video and detection data lived in one piece of state. Every metadata update could remount the player, so an operator mid-investigation lost their place.</p></div>
+    <figure class="rv short"><div class="ph" role="img" aria-label="Placeholder: a detection update arrives and the player jumps back to 0:00."><span class="tag">before</span></div><figcaption>Visual: a detection update arrives and the player jumps back to 0:00.</figcaption><p class="hand">every update = back to the start</p></figure>
+    <div class="box decision rv"><span class="k">Decision</span><p><s>One shared state</s><span class="arrow" aria-label="changed to">→</span>video state and metadata state that update independently</p></div>
+    <div class="box rv"><span class="k">Result</span><p>Detections keep streaming in beside the video while it keeps playing. A small change that decided whether someone could finish an investigation.</p></div>
+    <figure class="rv short"><div class="ph" role="img" aria-label="Placeholder: the video keeps playing while the side panel updates."><span class="tag">after</span></div><figcaption>Visual: the video keeps playing while the side panel updates.</figcaption></figure>
+  </div>
+</section>
+<section id="learned" aria-labelledby="h-l">
+  <p class="label">What I learned</p>
+  <h2 class="claim rv" id="h-l">Two things I'd tell the next person.</h2>
+  <div class="takes"><div class="take rv" style="--d:0.00s"><h3>Architecture is user experience.</h3><p>Splitting two pieces of state decided whether someone kept their place.</p></div><div class="take rv" style="--d:0.12s"><h3>Performance is a product problem.</h3><p>A faster page matters because someone gets their answer sooner.</p></div></div>
+</section>
+</article>
+<nav class="next" aria-label="Next case study"><div><p class="label">Next</p><a class="t" href="autodesk.html">The problem underneath the problem</a></div><a href="index.html">All work</a></nav>
+</main>
+<script src="site.js"></script>
+</body>
+</html>

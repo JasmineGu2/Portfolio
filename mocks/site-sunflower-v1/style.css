@@ -1,0 +1,99 @@
+/* site-sunflower-v1: warm cream paper, deep brown-green ink, one sunflower gold. Layered over ../cynthia-v1/style.css
+   (layout, grid, popup) and ../macbook-desktop-v1/work.css (Rachel Chen-style type). The pixel images (seed, bud,
+   seed band) are drawn by sunflower.js into --seed-sep, --seeds, --bud and --bud-open. */
+:root {
+  --paper: #fbf3df; --pg: #fdf8ec; --ink: #2f2a1e;
+  --body: color-mix(in srgb, #2f2a1e 80%, transparent); --soft: color-mix(in srgb, #2f2a1e 62%, transparent);
+  --faint: color-mix(in srgb, #2f2a1e 45%, transparent);
+  --line: rgba(47, 42, 30, .13); --thumb: #f3e7c6;
+  --gold: #e9a92b; --gold-deep: #95600f; --leaf: #7fa44a; --butter: #f6e4b0;
+  --teal: var(--gold-deep); --accent: var(--gold-deep);
+}
+html, body { background: var(--paper); }
+::selection { background: color-mix(in srgb, var(--gold) 40%, transparent); }
+
+/* ---------- Hero: name + intro on the left, the sunflower on the right */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 56px; align-items: end; padding-top: 64px; min-height: min(88vh, 700px); }
+.hero-text { align-self: center; padding-bottom: 36px; }
+.sig { font-size: 84px; height: 96px; margin: 0 0 14px; }
+.hero .social { margin-top: 28px; }
+.stage { margin: 0; display: flex; flex-direction: column; align-items: center; }
+.sf-host { position: relative; display: block; }
+.sf-host canvas { position: absolute; display: block; image-rendering: pixelated; }
+.sf-head { top: 0; transform-origin: 50% 50%; will-change: transform; }
+.soil { display: block; image-rendering: pixelated; position: relative; }
+.motto { margin: 16px 0 0; font: italic 400 15px/1.4 var(--serif); letter-spacing: -.01em; color: var(--ink-60); text-align: center; }
+
+/* ---------- Seed-head band: the section divider */
+.seeds { width: 216px; height: 15px; margin: 64px auto; background: var(--seeds) 0 0 / 12px 12px repeat;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 28%, #000 72%, transparent); mask: linear-gradient(90deg, transparent, #000 28%, #000 72%, transparent); }
+
+/* ---------- Most recently: two columns under the hero */
+.recent-wrap { padding-top: 0; }
+.recent { padding: 0; }
+.recent ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 64px; }
+.recent li { border-radius: 4px; }
+.recent li:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+/* the "/" between title and kind becomes a tiny pixel seed */
+.recent .k::before { content: ''; display: inline-block; width: 6px; height: 8px; margin: 0 9px 1px; vertical-align: middle; background: var(--seed-sep) center / 6px 8px no-repeat; }
+
+/* ---------- Tabs: gold underline on the open one */
+.tabs { margin-top: 72px; background: color-mix(in srgb, var(--paper) 96%, transparent) !important; }
+.grid-wrap { padding-bottom: 72px; }
+.tabs button.on::after { content: ''; position: absolute; left: 0; right: 0; bottom: -17px; height: 3px; background: var(--gold); }
+.tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+/* ---------- Cards: "Title · Status Year" with a pixel seed between */
+.pj .th { background: var(--thumb); }
+.pj:hover .th { box-shadow: inset 0 0 0 1px var(--line), 0 18px 26px -20px rgba(80, 56, 10, .55); }
+.pj:focus-visible .th { outline: 2px solid var(--accent); outline-offset: 3px; }
+.pj .sl { display: inline-block; width: 6px; height: 8px; margin: 0 9px 1px; vertical-align: middle; font-size: 0; color: transparent; background: var(--seed-sep) center / 6px 8px no-repeat; }
+
+/* ---------- Footer: the sunflower's field */
+.field { position: relative; margin-top: 24px; background: linear-gradient(var(--paper), var(--butter) 78%, #f2d993); overflow: hidden; }
+.field-copy { text-align: center; padding-top: 8px; }
+.field .seeds { margin: 0 auto 40px; }
+.field-line { max-width: 31ch; margin: 0 auto; font: 400 24px/1.4 'Libre Baskerville', Georgia, serif; letter-spacing: -.02em; color: var(--ink); }
+.field-sub { margin: 14px 0 0; font: 400 15px/1.5 'Inter', system-ui, sans-serif; color: var(--ink-60); }
+.field-sub a { margin-left: 10px; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--ink-25); }
+.field-sub a:hover { color: var(--accent); border-color: currentColor; }
+.field-sub a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.field-bed { position: relative; height: 190px; margin-top: 36px; }
+.field-bed .sf-host { position: absolute; }
+.field-bed .soil { position: absolute; left: 0; bottom: 0; }
+
+/* ---------- The small sunflower that follows once the hero is gone (also: back to top) */
+.mini { all: unset; position: fixed; right: 32px; bottom: 0; z-index: 40; display: flex; flex-direction: column; align-items: center; cursor: pointer;
+  opacity: 0; visibility: hidden; transform: translateY(24px); transition: opacity .4s, transform .6s var(--ease), visibility 0s .6s; }
+.mini.on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.mini:hover .sf-host { transform: translateY(-3px); }
+.mini .sf-host { transition: transform .3s var(--ease); }
+.mini:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+/* ---------- Case-study popup: warm paper, and the close button is a pixel bud that opens on hover */
+.pv-scrim { background: rgba(47, 42, 30, .28); }
+.pv-x { width: 40px; height: 40px; clip-path: none; box-shadow: none; border-radius: 8px; background: var(--bud) center / 30px 30px no-repeat, var(--pg); image-rendering: pixelated; }
+.pv-x::before { display: none; }
+.pv-x:hover { background: var(--bud-open) center / 30px 30px no-repeat, color-mix(in srgb, var(--gold) 14%, var(--pg)); }
+.pv-x:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; box-shadow: none; }
+.pv-turn:focus-visible { outline: 2px solid var(--accent); }
+.pv-side li::before { border-color: var(--gold); }
+
+/* ---------- Screenshots (?still=1): everything at rest, no fades */
+html.still *, html.still *::before, html.still *::after { animation: none !important; transition: none !important; }
+html.still .fade, html.still .pj { opacity: 1 !important; transform: none !important; }
+html.still .sig .name { clip-path: none !important; }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-top: 28px; min-height: 0; }
+  .stage { order: -1; margin-bottom: 18px; }
+  .hero-text { padding-bottom: 0; }
+  .sig { font-size: 60px; height: 70px; }
+  .recent ol { grid-template-columns: minmax(0, 1fr); }
+  .seeds { margin: 48px auto; }
+  .tabs { margin-top: 48px; }
+  .field-line { font-size: 20px; padding: 0 8px; }
+  .field-bed { height: 150px; }
+  .mini { right: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .mini { transform: none; } }

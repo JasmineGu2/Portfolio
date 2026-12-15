@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jasmine Gu · site-planting-v1 mock</title>
+<!-- One motif: planting. A garden gets planted as you scroll.
+     Content + rendering: ../cynthia-v1/app.js (same element ids) + ../macbook-desktop-v1/work.js; art: ../macbook-desktop-v1/pixelsprites.js.
+     Copy: content/home-cynthia.md, home-prose.md, case-overviews.md, work-meta.md, *-case-study.md, site-planting.md.
+     Serve the repo root and open /mocks/site-planting-v1/ (?still=1 draws everything fully grown; ?garden=demo fills the footer bed). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../cynthia-v1/style.css">
+<link rel="stylesheet" href="../macbook-desktop-v1/work.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../macbook-desktop-v1/footer.css">
+<script>if (new URLSearchParams(location.search).get('still') === '1') document.documentElement.classList.add('still')</script>
+</head>
+<body>
+  <!-- cynthia-v1/app.js expects these; this mock keeps them out of sight so nothing competes with the garden -->
+  <div class="corner" hidden><span class="clock" id="clock"></span><button class="theme" id="theme" tabindex="-1"></button></div>
+  <span id="motif-label" hidden></span>
+
+  <main id="top">
+    <section class="wrap top">
+      <div class="body">
+        <h1 class="sig" id="sig"><span class="name"></span></h1>
+        <div id="intro"></div>
+        <ul class="social" id="social"></ul>
+        <!-- The first moment: a seed on a soil line that sprouts as you start scrolling -->
+        <div class="sp-plot" id="sp-hero">
+          <span class="sp-pot" aria-hidden="true"></span>
+          <p class="sp-hint" id="sp-hint"></p>
+        </div>
+      </div>
+      <aside class="recent">
+        <h2 id="recent-title"></h2>
+        <ol id="recent"></ol>
+      </aside>
+    </section>
+
+    <section class="wrap sp-seeds" id="sp-seeds" aria-labelledby="sp-seeds-title">
+      <h2 class="sp-seeds-title" id="sp-seeds-title"></h2>
+      <p class="sp-seeds-sub" id="sp-seeds-sub"></p>
+      <div class="sp-beds" id="sp-beds"></div>
+    </section>
+
+    <nav class="tabs" aria-label="Sections"><div class="wrap" id="tabs"></div></nav>
+
+    <section class="wrap grid-wrap"><div class="grid" id="grid"></div></section>
+
+    <div class="wrap"><div class="sp-div" aria-hidden="true"></div></div>
+  </main>
+
+  <!-- Footer: the same pixel flower bed as Desktop v1 (pixelsprites.js, drawn by ../macbook-desktop-v1/footer.js) -->
+  <footer class="pf-foot" id="pf-foot">
+    <canvas class="pf-canvas" aria-hidden="true"></canvas>
+    <button class="pf-top" id="pf-top"></button>
+  </footer>
+
+  <div class="pv" id="pv" hidden>
+    <div class="pv-scrim" data-close></div>
+    <div class="pv-book" role="dialog" aria-modal="true" aria-labelledby="pv-title">
+      <button class="pv-x" data-close aria-label="Close">×</button>
+      <button class="pv-turn pv-prev" id="pv-prev" aria-label="Previous project">←</button>
+      <button class="pv-turn pv-next" id="pv-next" aria-label="Next project">→</button>
+      <div class="pv-page" id="pv-page"></div>
+      <p class="pv-more" id="pv-more"></p>
+      <span class="sp-pv" id="sp-pv" aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <script src="../home-shared/load.js"></script>
+  <script src="../cynthia-v1/app.js"></script>
+  <script src="../macbook-desktop-v1/work.js"></script>
+  <script src="../macbook-desktop-v1/pixelsprites.js"></script>
+  <script src="planting.js"></script>
+  <script src="../macbook-desktop-v1/footer.js"></script>
+</body>
+</html>

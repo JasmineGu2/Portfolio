@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jasmine Gu · site-planting-v2 mock</title>
+<!-- site-planting-v1 + "The garden shed": after "Seeds I've left", the closed stickered laptop from macbook-desktop-v1 sits on a
+     pixel soil bed with flowers round its base. Open it onto the Mac desktop (the digital garden).
+     Content + rendering: ../cynthia-v1/app.js + ../macbook-desktop-v1/work.js; laptop: ../macbook-desktop-v1/app.js + os.js (unchanged).
+     Copy: content/site-planting.md (# Digital garden), macbook-desktop.md, macbook-desktop-stickers.md + what site-planting-v1 reads.
+     Serve the repo root and open /mocks/site-planting-v2/ (?still=1 draws everything grown; ?open=1 lands with the laptop open). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../cynthia-v1/style.css">
+<link rel="stylesheet" href="../macbook-desktop-v1/work.css">
+<link rel="stylesheet" href="../macbook-desktop-v1/style.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="shed.css">
+<link rel="stylesheet" href="../macbook-desktop-v1/footer.css">
+<script>
+  if (new URLSearchParams(location.search).get('still') === '1') document.documentElement.classList.add('still')
+  // No garden-opening overlay on this page: app.js only plays it when this is unset
+  try { sessionStorage.setItem('mdv1-intro', '1') } catch (e) {}
+</script>
+</head>
+<body>
+  <!-- Laptop art (from macbook-desktop-v1): the sticker die-cut border, the mirror logo -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="die" x="-15%" y="-15%" width="130%" height="130%">
+        <feMorphology in="SourceAlpha" operator="dilate" radius="5.5" result="d"/>
+        <feGaussianBlur in="d" stdDeviation="1.6" result="b"/>
+        <feComponentTransfer in="b" result="r"><feFuncA type="linear" slope="9" intercept="-3.5"/></feComponentTransfer>
+        <feFlood flood-color="#fff"/>
+        <feComposite in2="r" operator="in" result="w"/>
+        <feMerge><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <linearGradient id="mirror" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fafafa"/><stop offset=".38" stop-color="#b9bcc1"/><stop offset=".52" stop-color="#f4f4f5"/>
+        <stop offset=".7" stop-color="#9da1a7"/><stop offset="1" stop-color="#e9eaec"/>
+      </linearGradient>
+      <path id="apple" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/>
+    </defs>
+  </svg>
+
+  <!-- cynthia-v1/app.js expects these; this mock keeps them out of sight so nothing competes with the garden -->
+  <div class="corner" hidden><span class="clock" id="clock"></span><button class="theme" id="theme" tabindex="-1"></button></div>
+  <span id="motif-label" hidden></span>
+
+  <main id="top">
+    <section class="wrap top">
+      <div class="body">
+        <h1 class="sig" id="sig"><span class="name"></span></h1>
+        <div id="intro"></div>
+        <ul class="social" id="social"></ul>
+        <!-- The first moment: a seed on a soil line that sprouts as you start scrolling -->
+        <div class="sp-plot" id="sp-hero">
+          <span class="sp-pot" aria-hidden="true"></span>
+          <p class="sp-hint" id="sp-hint"></p>
+        </div>
+      </div>
+      <aside class="recent">
+        <h2 id="recent-title"></h2>
+        <ol id="recent"></ol>
+      </aside>
+    </section>
+
+    <section class="wrap sp-seeds" id="sp-seeds" aria-labelledby="sp-seeds-title">
+      <h2 class="sp-seeds-title" id="sp-seeds-title"></h2>
+      <p class="sp-seeds-sub" id="sp-seeds-sub"></p>
+      <div class="sp-beds" id="sp-beds"></div>
+    </section>
+
+    <!-- The garden shed: the closed laptop (markup from macbook-desktop-v1, driven by its app.js) on a soil bed.
+         shed.js places the heading (above or beside), the bed, the flowers and the sprout from where app.js put the lid. -->
+    <header class="lt sh" id="lt" aria-labelledby="sh-title">
+      <div class="sh-head" id="sh-head">
+        <h2 class="sp-seeds-title" id="sh-title"></h2>
+        <p class="sp-seeds-sub" id="sh-sub"></p>
+      </div>
+      <div class="sh-soil" id="sh-soil" aria-hidden="true"></div>
+      <canvas class="sh-sprout" id="sh-sprout" aria-hidden="true"></canvas>
+      <div class="lt-stage" id="stage">
+        <div class="lt-world" id="world">
+          <div class="lt-drop"></div>
+          <div class="lt-base" aria-hidden="true"><div class="lt-deck"><div class="lt-keys"></div><div class="lt-pad"></div></div></div>
+          <div class="lt-lid flat" id="lid">
+            <div class="lt-face lt-outer" id="outer">
+              <svg class="lt-mark" viewBox="0 0 960 670" aria-hidden="true"><use href="#apple" transform="translate(397.2 252.2) scale(6.9)" fill="url(#mirror)"/></svg>
+              <div class="lt-stickers" id="stickers" role="group"></div>
+            </div>
+            <div class="lt-face lt-inner">
+              <div class="lt-screen" id="screen"><div class="lt-replica" id="replica" aria-hidden="true"></div><div class="lt-glass" id="glass"></div></div>
+            </div>
+          </div>
+        </div>
+        <button class="lt-lip" id="lip" aria-label=""><span></span></button>
+      </div>
+      <canvas class="sh-flowers" id="sh-flowers" aria-hidden="true"></canvas>
+
+      <div class="lt-fade" id="fade" aria-hidden="true"></div>
+
+      <!-- The live desktop sits flat over the screen once the lid is open -->
+      <div class="lt-host" id="host" inert><div class="os" id="os"></div></div>
+
+      <button class="lt-power" id="power" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8"/><path d="M6.4 6.6a8 8 0 1 0 11.2 0"/></svg></button>
+
+      <div class="lt-pop" id="pop" role="dialog" aria-live="polite" hidden></div>
+
+      <div class="lt-bar" id="bar">
+        <p class="lt-hint" id="hint"></p>
+        <div class="lt-btns">
+          <button class="pill" id="b-open"></button>
+          <button class="pill" id="b-full" hidden></button>
+          <button class="pill" id="b-close" hidden></button>
+          <button class="pill quiet" id="b-reset" hidden></button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Sections"><div class="wrap" id="tabs"></div></nav>
+
+    <section class="wrap grid-wrap"><div class="grid" id="grid"></div></section>
+
+    <div class="wrap"><div class="sp-div" aria-hidden="true"></div></div>
+  </main>
+
+  <!-- Footer: the same pixel flower bed as Desktop v1 (pixelsprites.js, drawn by ../macbook-desktop-v1/footer.js) -->
+  <footer class="pf-foot" id="pf-foot">
+    <canvas class="pf-canvas" aria-hidden="true"></canvas>
+    <button class="pf-top" id="pf-top"></button>
+  </footer>
+
+  <div class="pv" id="pv" hidden>
+    <div class="pv-scrim" data-close></div>
+    <div class="pv-book" role="dialog" aria-modal="true" aria-labelledby="pv-title">
+      <button class="pv-x" data-close aria-label="Close">×</button>
+      <button class="pv-turn pv-prev" id="pv-prev" aria-label="Previous project">←</button>
+      <button class="pv-turn pv-next" id="pv-next" aria-label="Next project">→</button>
+      <div class="pv-page" id="pv-page"></div>
+      <p class="pv-more" id="pv-more"></p>
+      <span class="sp-pv" id="sp-pv" aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <script src="../home-shared/load.js"></script>
+  <script src="../cynthia-v1/app.js"></script>
+  <script src="../macbook-desktop-v1/work.js"></script>
+  <script src="../macbook-desktop-v1/pixelsprites.js"></script>
+  <script src="planting.js"></script>
+  <script src="../macbook-desktop-v1/footer.js"></script>
+  <!-- the laptop: wallpaper art, the desktop, then the lid. The wallpaper is pixelflower.js's default motif. -->
+  <script src="../macbook-desktop-v1/pixelflower.js"></script>
+  <script src="../macbook-desktop-v1/ascii-walls.js"></script>
+  <script src="shed.js"></script>
+  <script src="../macbook-desktop-v1/os.js"></script>
+  <script src="../macbook-desktop-v1/app.js"></script>
+</body>
+</html>

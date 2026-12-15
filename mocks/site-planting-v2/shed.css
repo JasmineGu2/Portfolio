@@ -1,0 +1,44 @@
+/* site-planting-v2: "The garden shed". Layered over ../macbook-desktop-v1/style.css (the laptop) and style.css (site-planting-v1).
+   shed.js places the heading, bed, flowers and sprout around wherever app.js put the closed lid. */
+
+/* The laptop's section, on the page's paper */
+.lt.sh { margin-top: 8px; }
+.sh .pill { color: var(--ink); background: var(--pg); }
+.sh .pill:focus-visible, .sh .lt-lip:focus-visible span, .sh .lt-power:focus-visible { outline-color: var(--accent); }
+.sh #b-open { padding: 10px 20px; font-size: 14px; color: #fff; background: var(--accent); box-shadow: 0 8px 18px -10px rgba(182, 95, 75, .7); }
+.sh #b-open:hover { background: #c96f58; }
+.sh .lt-hint { color: var(--ink-60); font-size: 13.5px; }
+
+/* Heading: above the lid, beside it, or (no room) back in the page flow */
+.sh-head { position: absolute; z-index: 2; transition: opacity .35s var(--ease); }
+.sh-head.top { left: 50%; transform: translateX(-50%); width: min(620px, calc(100% - 48px)); text-align: center; }
+.sh-head.top .sp-seeds-sub { margin-left: auto; margin-right: auto; }
+.sh-head.side .sp-seeds-title { font-size: 28px; }
+.sh-head.side .sp-seeds-sub { font-size: 15px; }
+.sh-head.flow { position: relative; z-index: 3; margin-top: 8px; }
+.sh-head.away { opacity: 0; pointer-events: none; }
+.sh-head:not(.top):not(.side):not(.flow) { visibility: hidden; }
+
+/* Bed, flowers, sprout: drawn by shed.js. The sprout sits behind the lid (earlier in the stacking order); flowers in front. */
+.sh-soil, .sh-flowers, .sh-sprout { position: absolute; pointer-events: none; opacity: 0; transition: opacity .45s var(--ease); image-rendering: pixelated; }
+.sh-soil { background: var(--soil-bed) left bottom / auto 100% repeat-x; border-radius: 2px;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.sh-flowers { z-index: 2; transform-origin: 50% 100%; }
+.sh-sprout { transform-origin: 50% 100%; }
+.lt.sh-ready .sh-soil, .lt.sh-ready .sh-flowers, .lt.sh-ready .sh-sprout { opacity: 1; }
+/* The lid lifting: the garden steps back so the screen can fill the window */
+.lt.moving .sh-soil, .lt.moving .sh-flowers, .lt.moving .sh-sprout, .lt.moving .sh-head,
+.lt.is-open .sh-soil, .lt.is-open .sh-flowers, .lt.is-open .sh-sprout, .lt.is-open .sh-head { opacity: 0; transition-duration: .2s; }
+/* The lip stays above the front-row flowers */
+.sh .lt-lip { z-index: 3; }
+.sh .lt-stage { z-index: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sh-sprout { animation: sh-peek 4.8s steps(3) infinite; }
+  .lt-stage:hover ~ .sh-flowers { animation: sh-sway 1.6s steps(4) infinite; }
+}
+@keyframes sh-peek { 0%, 70%, 100% { transform: none; } 80% { transform: translateY(-3px) skewX(-4deg); } 90% { transform: translateY(-1px); } }
+@keyframes sh-sway { 0%, 100% { transform: skewX(0); } 25% { transform: skewX(-1.2deg); } 75% { transform: skewX(1.2deg); } }
+html.still .sh-sprout, html.still .sh-flowers { animation: none !important; }
+html.still .sh-soil, html.still .sh-flowers, html.still .sh-sprout, html.still .sh-head { transition: none; }
+html.still .lt, html.still .lt-btns, html.still .lt-hint { transition: none; }

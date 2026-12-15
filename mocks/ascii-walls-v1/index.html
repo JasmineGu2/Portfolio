@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jasmine Gu · ascii-walls-v1 mock</title>
+<!-- Gallery of ASCII flower wallpapers for the laptop screen. Presets: macbook-desktop-v1/ascii-walls.js.
+     Names: content/macbook-desktop.md # Wallpapers. "Use on the laptop" saves the pick and opens Desktop v1 open. -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@500;600&family=Libre+Baskerville&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
+<style>
+  body { margin: 0; padding: 40px 32px 80px; background: #fbeee6; font: 400 14px 'Inter', sans-serif; color: #3b2d2a; }
+  h1 { margin: 0 0 28px; font: 400 32px 'Libre Baskerville', serif; letter-spacing: -.02em; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 28px; }
+  figure { margin: 0; }
+  .screen { padding: 10px; border-radius: 14px; background: #16181b; box-shadow: 0 20px 40px -24px rgba(30, 20, 20, .5); }
+  canvas { display: block; width: 100%; aspect-ratio: 1000 / 688; object-fit: cover; border-radius: 6px; }
+  figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 10px; }
+  figcaption a { color: #b3604a; text-decoration: none; border-bottom: 1px solid currentColor; white-space: nowrap; font-size: 13px; }
+</style>
+</head>
+<body>
+  <h1 id="title"></h1>
+  <div class="grid" id="grid"></div>
+  <script src="/mocks/macbook-desktop-v1/pixelflower.js"></script>
+  <script src="/mocks/macbook-desktop-v1/ascii-walls.js"></script>
+  <script>
+  (async () => {
+    const md = (await (await fetch('/content/macbook-desktop.md')).text()).replace(/<!--[\s\S]*?-->/g, '')
+    const sec = Object.fromEntries(((md.split(/^# Wallpapers\s*$/m)[1] || '').split(/^# /m)[0]).split(/\r?\n/).map((l) => l.match(/^([\w-]+): (.+)$/)).filter(Boolean).map((m) => [m[1].toLowerCase(), m[2].trim()]))
+    document.getElementById('title').textContent = sec.title || ''
+    const grid = document.getElementById('grid')
+    await document.fonts.ready
+    for (const w of AsciiWalls.list) {
+      const f = document.createElement('figure')
+      f.innerHTML = `<div class="screen"><canvas></canvas></div><figcaption><span></span><a href="/mocks/macbook-desktop-v1/?intro=0&open=1&wall=${w.id}"></a></figcaption>`
+      f.querySelector('span').textContent = sec[w.id] || w.id
+      const a = f.querySelector('a'); a.textContent = (sec.use || '') + ' →'
+      a.onclick = () => { try { localStorage.setItem('mdv1-wall', w.id); localStorage.setItem('mdv1-motif', 'ascii') } catch (e) {} }
+      grid.append(f)
+      PixelFlowers.draw(f.querySelector('canvas'), { w: 1200, h: 720, ...w.opts })
+    }
+  })()
+  </script>
+</body>
+</html>

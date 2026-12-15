@@ -47,6 +47,52 @@ A: A · Flower bed: a packed border of plants standing on the ground
 B: B · Garland: a strip of flowers along the top edge, the name below it
 C: C · Sticker sheet: rows of little plants scattered across the whole footer
 
+# Wallpapers
+
+<!-- ASCII flower wallpapers for the laptop screen (mocks/macbook-desktop-v1/ascii-walls.js), shown on mocks/ascii-walls-v1 -->
+Title: Laptop wallpapers
+Use: Use on the laptop
+bloom: Bloom · one big flower and two small ones
+bouquet: Bouquet · three flowers gathered, stems crossing
+field: Field · a row of small flowers on tall stems
+giant: Giant · one huge flower running off the edges
+ink: Ink · black and grey only, like a print
+sorbet: Sorbet · pinks and peach to match the page
+night: Night · glowing flowers on navy
+typewriter: Typewriter · classic text art in ink
+typewriter-colour: Coloured typewriter · text art in petal colours
+tiles: Tiles · a repeating pattern of little flowers
+
+# Principles
+
+<!--
+The principle flowers in the footer (mocks/macbook-desktop-v1/principles.js). Click a flower and its seed-packet card
+opens. `## id` then Title and Line. DRAFT: the lines are Claude's starting point, from notes/intent.md and Jazz's own
+reminders ("Discipline > Motivation", "delight in small details"). Rewrite them in your words.
+-->
+Hint: psst… a few of these flowers have something to say
+Close: Close
+
+## delight
+Title: Delight
+Line: The small details are the product. If it makes someone smile, it stays.
+
+## empathy
+Title: Empathy
+Line: Grow toward the people using it.
+
+## roots
+Title: Roots
+Line: The best work is often the part nobody sees.
+
+## tending
+Title: Tending
+Line: Discipline over motivation. A little care, every day.
+
+## curiosity
+Title: Curiosity
+Line: Ideas travel between flowers. I like being the bee.
+
 # Dock
 
 ## finder
@@ -61,6 +107,8 @@ Title: Photos
 Title: Spotify
 ## safari
 Title: Safari
+## library
+Title: Library
 ## calendar
 Title: Calendar
 ## steam
@@ -104,6 +152,15 @@ With: Catan group chat
 - me: only if I get the wheat port
 - them: you said that last time and then took the longest road too
 - me: and I'd do it again
+
+# Library
+
+<!-- The 3D bookshelf (from the live /play page), as a laptop app. Books and articles come from content/reading.md. -->
+Open: Read it
+Close: Close book
+Prev: Previous book
+Next: Next book
+Hint: Drag, swipe or use the arrows. Click the middle book to open it.
 
 # Spotify
 

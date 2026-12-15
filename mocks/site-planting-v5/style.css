@@ -1,0 +1,156 @@
+/* site-planting-v5: site-planting-v1/style.css (copied), then the "Two gardens" switch + laptop at the end.
+   Pink sorbet paper, one ink at a few strengths, pixel soil, and plants. Nothing else. */
+:root {
+  --paper: #fbeee6; --pg: #fff6f0; --ink: #3b2d2a; --body: #6b5d59; --soft: #91847f; --faint: #aea19b;
+  --line: rgba(59, 45, 42, .12); --teal: #d98068; --thumb: #efe2db; --accent: #d98068;
+  --gx: 28px;
+}
+.corner[hidden] { display: none; }
+::selection { background: color-mix(in srgb, var(--accent) 30%, transparent); }
+canvas { image-rendering: pixelated; }
+
+/* ---- Hero: no motif band above; the garden starts under the intro */
+.top { margin-top: 0; padding-top: 112px; }
+.recent { padding-top: 96px; }
+.sp-plot { position: relative; display: flex; align-items: flex-end; gap: 16px; height: 168px; margin-top: 18px; padding-bottom: var(--soil-hero-h); cursor: default; }
+.sp-plot::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: var(--soil-hero-h);
+  background: var(--soil-hero) left bottom / auto 100% repeat-x;
+  -webkit-mask: linear-gradient(90deg, #000 85%, transparent); mask: linear-gradient(90deg, #000 85%, transparent); }
+.sp-pot { position: relative; z-index: 1; line-height: 0; margin-left: 6px; }
+.sp-pot canvas { display: block; transform-origin: 50% 100%; }
+.sp-plot:not(.growing) .sp-pot canvas { animation: settle 2.4s steps(2) infinite; }
+@keyframes settle { 0%, 70%, 100% { transform: none; } 80% { transform: translateY(-2px); } }
+.sp-plot.grown .sp-pot canvas { animation: breeze 5s steps(5) infinite; }
+@keyframes breeze { 0%, 100% { transform: skewX(0); } 50% { transform: skewX(-2.5deg); } }
+.sp-hint { margin: 0 0 8px; max-width: 30ch; font: 400 15px/1.45 var(--sans); color: var(--ink-60); transition: color .6s; }
+.sp-plot.grown .sp-hint { font: italic 400 16px/1.45 var(--serif); letter-spacing: -.01em; color: var(--ink-80); animation: fadein .9s var(--ease) both; opacity: 0; }
+
+/* ---- Grid: each card stands on a soil line shared across its row, with its plant at the base */
+.tabs { margin-top: 64px; }
+.grid-wrap { padding-bottom: 40px; }
+.grid { row-gap: 40px; column-gap: var(--gx); }
+.pj { position: relative; padding-bottom: var(--soil-h); }
+.pj::after { content: ''; position: absolute; left: calc(var(--gx) / -2); right: calc(var(--gx) / -2); bottom: 0; height: var(--soil-h);
+  background: var(--soil-line) left bottom / auto 100% repeat-x; }
+@media (min-width: 901px) {
+  .grid .pj:nth-child(3n + 1)::after { left: 0; }
+  .grid .pj:nth-child(3n)::after, .grid .pj:last-child::after { right: 0; }
+}
+.pj p { min-height: 52px; margin: 12px 0 0; padding-right: calc(var(--plw, 40px) + 14px); }
+.sp-pl { position: absolute; right: 6px; bottom: var(--soil-h); z-index: 1; line-height: 0; transform-origin: 50% 100%; transition: transform .35s var(--ease); }
+.sp-pl canvas { display: block; transform-origin: 50% 100%; }
+.pj:hover .sp-pl, .pj:focus-visible .sp-pl { transform: scale(1.12); }
+.pj:hover .sp-pl canvas, .pj:focus-visible .sp-pl canvas { animation: sway 1.4s steps(4) infinite; }
+@keyframes sway { 0%, 100% { transform: skewX(0); } 25% { transform: skewX(-6deg); } 75% { transform: skewX(6deg); } }
+.pj:focus-visible { outline: none; }
+
+/* ---- Divider: a soil line with a sprout in the middle */
+.sp-div { position: relative; display: flex; justify-content: center; align-items: flex-end; height: 44px; margin: 0 0 8px; }
+.sp-div::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: var(--soil-h); background: var(--soil-line) left bottom / auto 100% repeat-x;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent); mask: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent); }
+.sp-div canvas { position: relative; z-index: 1; margin-bottom: var(--soil-h); }
+
+/* ---- Footer: an open bed */
+.sp-foot { padding: 56px 0 64px; }
+.sp-line { margin: 0; font: 400 30px/1.25 var(--serif); letter-spacing: -.02em; color: var(--ink); }
+.sp-sub { margin: 10px 0 0; font: 400 15px/1.5 var(--sans); color: var(--ink-60); }
+.sp-bed { position: relative; height: 170px; margin-top: 18px; }
+.sp-bed::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: var(--soil-bed-h); pointer-events: none;
+  background: var(--soil-bed) left bottom / auto 100% repeat-x; border-radius: 2px; }
+.sp-plants { position: absolute; left: 0; right: 0; top: 0; bottom: calc(var(--soil-bed-h) - 6px); pointer-events: none; }
+.sp-plants canvas { position: absolute; bottom: 0; transform-origin: 50% 100%; }
+.sp-hit { all: unset; position: absolute; inset: 0; z-index: 2; cursor: pointer; border-radius: 4px; }
+.sp-hit:focus-visible { outline: 2px dashed var(--accent); outline-offset: 6px; }
+.sp-ghost { position: absolute; bottom: calc(var(--soil-bed-h) - 2px); width: 10px; height: 5px; margin-left: -5px; z-index: 1; pointer-events: none;
+  background: var(--accent); opacity: .7; box-shadow: 0 -5px 0 -0px transparent; }
+.sp-ghost::before { content: ''; position: absolute; left: 3px; bottom: 9px; width: 4px; height: 4px; background: var(--accent); opacity: .6; }
+.sp-ghost[hidden] { display: none; }
+.sp-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 14px; flex-wrap: wrap; }
+.sp-status { margin: 0; min-height: 1.5em; font: 400 14.5px/1.5 var(--sans); color: var(--ink-60); }
+.sp-acts { display: flex; gap: 22px; align-items: baseline; margin-left: auto; }
+.sp-clear { all: unset; cursor: pointer; font: 400 14.5px var(--sans); color: var(--ink-40); }
+.sp-clear[hidden] { display: none; }
+.sp-clear:hover { color: var(--ink-80); }
+.sp-top { font: 400 15px var(--sans); color: var(--ink-80); text-decoration: none; border-bottom: 1px solid var(--ink-25); }
+.sp-top:hover { color: var(--accent); border-color: currentColor; }
+.sp-clear:focus-visible, .sp-top:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* ---- Popup: a grown plant in the bottom-left corner */
+.sp-pv { position: absolute; left: 22px; bottom: 14px; z-index: 3; line-height: 0; pointer-events: none; padding-bottom: 8px; }
+.sp-pv::after { content: ''; position: absolute; left: -8px; right: -8px; bottom: 0; height: 8px; background: var(--soil-line) left bottom / auto 100% repeat-x; }
+.sp-pv:empty { display: none; }
+
+@media (max-width: 900px) {
+  :root { --gx: 16px; }
+  .top { padding-top: 64px; }
+  .sp-plot { height: 128px; }
+  .grid { row-gap: 30px; }
+  .grid .pj:nth-child(2n + 1)::after { left: 0; }
+  .grid .pj:nth-child(2n)::after, .grid .pj:last-child::after { right: 0; }
+  .pj p { min-height: 44px; padding-right: calc(var(--plw, 30px) + 6px); font-size: 14px !important; }
+  .sp-pl { right: 2px; }
+  .sp-line { font-size: 24px; }
+  .sp-bed { height: 140px; }
+  .sp-pv { left: 14px; bottom: 10px; transform: scale(.8); transform-origin: 0 100%; }
+}
+
+/* Screenshots (?still=1) and reduced motion: everything already grown, nothing moving */
+html.still .fade, html.still .pj { opacity: 1 !important; transform: none !important; animation: none !important; }
+html.still .sig .name { clip-path: none !important; animation: none !important; }
+html.still .sp-plot .sp-hint { opacity: 1; animation: none; }
+html.still canvas { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .sp-pot canvas, .sp-pl canvas, .sp-pl { animation: none !important; transform: none !important; }
+}
+html.still .pv-scrim, html.still .pv-book { animation: none !important; opacity: 1 !important; }
+
+/* ---------- Seeds I've left: products, communities, people ---------- */
+.sp-seeds { margin-top: 72px; margin-bottom: 56px; }
+.sp-seeds-title { margin: 0; font: 400 30px/1.2 var(--serif); letter-spacing: -.02em; color: var(--ink); }
+.sp-seeds-sub { margin: 10px 0 0; max-width: 56ch; font: 400 16px/1.6 var(--sans); color: var(--ink-60); }
+.sp-beds { display: flex; flex-wrap: wrap; gap: 28px 36px; margin-top: 36px; }
+.sp-bedcol h3 { margin: 0 0 14px; font: 400 15px var(--sans); color: var(--ink-60); }
+.sp-row { display: flex; gap: 14px; align-items: flex-start; }
+.sp-seed { all: unset; display: flex; flex-direction: column; width: 134px; cursor: pointer; }
+/* each plant stands in its own patch of soil, all on one ground level */
+.sp-seed-pl { display: flex; align-items: flex-end; justify-content: center; height: 132px; line-height: 0; transform-origin: 50% 100%; transition: transform .35s var(--ease); }
+.sp-seed-pl::after { content: none; }
+.sp-seed .sp-seed-pl + b { margin-top: calc(var(--soil-h) + 10px); position: relative; }
+.sp-seed .sp-seed-pl + b::before { content: ''; position: absolute; left: 0; right: 0; top: calc(-1 * var(--soil-h) - 10px); height: var(--soil-h); background: var(--soil-line) left bottom / auto 100% repeat-x; }
+.sp-seed:hover .sp-seed-pl, .sp-seed:focus-visible .sp-seed-pl { transform: rotate(-3deg) scale(1.05); }
+.sp-seed b { font: 400 15px var(--sans); color: var(--ink); transition: color .15s; }
+.sp-seed small { margin-top: 3px; font: 400 13px/1.45 var(--sans); color: var(--ink-60); }
+.sp-seed:hover b { color: var(--accent); }
+.sp-seed:focus-visible { outline: 2px dashed var(--accent); outline-offset: 6px; border-radius: 4px; }
+@media (max-width: 760px) { .sp-row { flex-wrap: wrap; } .sp-seed { width: 140px; } }
+
+/* ================= site-planting-v5: Two gardens ================= */
+/* The switch: the site's slash tabs, quieter. Under the active one, a thin pixel soil line with a sprout on it. */
+.tg { position: relative; display: flex; align-items: flex-end; gap: 0; margin-top: 56px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.tg button { all: unset; position: relative; cursor: pointer; padding: 6px 22px 10px 0; font: 400 15px var(--sans); color: var(--ink-40); transition: color .2s; }
+.tg button + button { margin-left: 30px; }
+.tg button + button::before { content: '/'; position: absolute; left: -22px; color: var(--ink-25); }
+.tg button:hover { color: var(--ink-80); }
+.tg button.on { color: var(--ink); }
+.tg button::after { content: ''; position: absolute; left: 0; right: 0; bottom: -14px; height: 6px; opacity: 0; transform: scaleX(.4); transform-origin: 0 50%;
+  background: var(--soil-line) left bottom / auto 100% repeat-x; transition: opacity .3s, transform .45s var(--ease); }
+.tg button.on::after { opacity: 1; transform: none; }
+.tg button:focus-visible { outline: 2px dashed var(--accent); outline-offset: 4px; border-radius: 3px; }
+.tg-sprout { position: absolute; bottom: 2px; image-rendering: pixelated; pointer-events: none; transition: left .45s var(--ease); }
+html.still .tg-sprout, html.still .tg button::after { transition: none; }
+
+/* The two panes */
+html[data-view="work"] #view-garden, html[data-view="garden"] #view-work { display: none; }
+#view-work .sp-seeds { margin-top: 56px; }
+
+/* Digital garden: the Sub line, then Desktop v1's laptop across the page width, centred on the column */
+.tg-sub { margin: 26px 0 0; max-width: 56ch; font: 400 16px/1.6 var(--sans); color: var(--ink-60); }
+#view-garden .lt { margin-top: -8px; }
+.lt-hint { color: var(--ink-40); }
+.pill:focus-visible, .lt-lip:focus-visible span, .stk:focus-visible::after, .lt-power:focus-visible { outline-color: var(--accent); }
+@media (max-width: 900px) {
+  .tg { margin-top: 40px; }
+  .tg button { font-size: 14px; padding-right: 20px; }
+  .tg button + button { margin-left: 24px; }
+  .tg button + button::before { left: -17px; }
+}

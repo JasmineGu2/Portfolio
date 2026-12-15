@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autodesk SQL editor migration case study, Jasmine Gu</title>
+<meta name="claude:search" content="A mockup of a personal portfolio for a software engineer, in a quiet editorial style: serif headings, grey text, grey callout boxes and framed placeholders for images. Pages are a homepage and case studies with impact numbers, a table of contents and soft fade-ins, dark by default.">
+<meta name="description" content="How I helped about 360 Autodesk analysts move from PopSQL to ADP Studio: user research, roadmap, workflow redesign and an LLM and MCP evaluation framework.">
+<link rel="canonical" href="https://www.jasminegu.com/work/autodesk-adp-studio">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Jasmine Gu">
+<meta property="og:title" content="Autodesk SQL editor migration case study, Jasmine Gu">
+<meta property="og:description" content="How I helped about 360 Autodesk analysts move from PopSQL to ADP Studio: user research, roadmap, workflow redesign and an LLM and MCP evaluation framework.">
+<meta property="og:url" content="https://www.jasminegu.com/work/autodesk-adp-studio">
+<meta property="og:image" content="https://www.jasminegu.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "@id": "https://www.jasminegu.com/work/autodesk-adp-studio#work", "name": "The problem underneath the problem", "headline": "The problem underneath the problem", "abstract": "Getting 360 analysts to actually use a new SQL editor before the old one shut down.", "url": "https://www.jasminegu.com/work/autodesk-adp-studio", "author": {"@type": "Person", "@id": "https://www.jasminegu.com/#person", "name": "Jasmine Gu"}, "creator": {"@type": "Person", "@id": "https://www.jasminegu.com/#person", "name": "Jasmine Gu"}, "sourceOrganization": {"@type": "Organization", "name": "Autodesk"}, "isPartOf": {"@id": "https://www.jasminegu.com/#profile"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Geist+Mono:wght@400;500&family=Geist:wght@400;500&family=Libre+Baskerville&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><a class="crumb" href="index.html">← Work <span>/ Autodesk</span></a><button class="tgl" id="tgl" type="button" aria-label="Switch to light mode">☀</button></header>
+<nav class="toc" aria-label="On this page"><a href="#impact">Impact</a><a href="#overview">Overview</a><a href="#built">What I built</a><a href="#highlight">Highlight</a><a href="#learned">What I learned</a></nav>
+<main class="col">
+<article>
+<header class="rv">
+  <figure class="hero-frame"><div class="ph" role="img" aria-label="Placeholder: PopSQL → ADP Studio, with &quot;moved&quot; and &quot;adopted&quot; drawn as two separate lines."><span class="tag">hero · moved vs adopted</span></div><figcaption>Visual: PopSQL → ADP Studio, with "moved" and "adopted" drawn as two separate lines.</figcaption></figure>
+  <h1 class="cs-title">The problem underneath the problem</h1>
+  <p class="sub">Getting 360 analysts to actually use a new SQL editor before the old one shut down.</p>
+  <dl class="meta"><div><dt>Role</dt><dd><span>Technical Platform PM Intern</span><span>The only PM on the product</span></dd></div><div><dt>Timeline</dt><dd><span>May to August 2026</span></dd></div><div><dt>Scope</dt><dd><span>ADP Studio</span><span>Roadmap</span><span>Research and prototyping</span><span>AI benchmarking</span></dd></div><div><dt>Team</dt><dd><span>Engineering in India</span><span>Security, Legal, Metadata</span></dd></div></dl>
+  <p class="frame-note"><b>Goal.</b> Move about 360 PopSQL users to ADP Studio before September 1, and get them to use it.</p>
+</header>
+<section id="impact" aria-labelledby="h-impact">
+  <p class="label" id="h-impact">Impact</p>
+  <div class="stats"><div class="stat rv" style="--d:0.00s"><span class="n">~30 → <mark>[Sept 1]</mark></span><span class="t">active users of ADP Studio, from May to the PopSQL shutdown</span></div><div class="stat rv" style="--d:0.06s"><span class="n">20+</span><span class="t">issues caught before engineering built them, ~40% faster concept-to-validation</span></div><div class="stat rv" style="--d:0.12s"><span class="n">20+</span><span class="t">LLM and MCP workflows benchmarked</span></div><div class="stat rv" style="--d:0.18s"><span class="n">10</span><span class="t">engineering teams joined the initiative that grew from my thesis</span></div><div class="stat rv" style="--d:0.24s"><span class="n">6</span><span class="t">handoff docs for the next PM</span></div></div>
+</section>
+<section id="overview" aria-labelledby="h-ov">
+  <p class="label">Overview</p>
+  <h2 class="claim rv" id="h-ov">The migration was mandatory. Adoption wasn't.</h2>
+  <p class="lede rv">PopSQL was shutting down on September 1, and about 360 Autodesk analysts had to move to ADP Studio. I was the only PM, with no designer, an engineering team in India and a manager on sabbatical for seven of my sixteen weeks.</p>
+  <figure class="rv"><div class="ph" role="img" aria-label="Placeholder: before and after of the editor (mock data)."><span class="tag">before / after</span></div><figcaption>Visual: before and after of the editor (mock data).</figcaption><p class="hand">built for how analysts work, not for feature parity</p></figure>
+</section>
+<section id="built" aria-labelledby="h-built">
+  <p class="label">What I built</p>
+  <h2 class="claim rv" id="h-built">The pieces, one line each.</h2>
+  <div class="grid3"><div class="rv" style="--d:0.00s"><b>A roadmap reset</b>Unblock the workflow first, then everyday usability, then AI.</div><div class="rv" style="--d:0.05s"><b>7+ redesigned workflows</b>With a 12-component design system, tested through 12+ prototypes built in Claude Code.</div><div class="rv" style="--d:0.10s"><b>An AI benchmark</b>20+ LLM and MCP workflows scored on accuracy, latency, task completion and trust.</div><div class="rv" style="--d:0.15s"><b>Spec Mode</b>The working prototype next to its user stories, requirements and feedback, so ten teams built the same thing.</div></div>
+</section>
+<section id="highlight" aria-labelledby="h-hl">
+  <p class="label">Highlight</p>
+  <h2 class="claim rv" id="h-hl">Export and AI were failing for the same reason</h2>
+  <div class="pdr">
+    <div class="box rv"><span class="k">Problem</span><p>Analysts kept asking for an export button. The AI assistant kept picking the wrong table. Two complaints from two groups of people.</p></div>
+    <figure class="rv short"><div class="ph" role="img" aria-label="Placeholder: a root-cause tree. &quot;Analysts can&#x27;t export&quot; and &quot;AI picks the wrong table&quot; both point down to &quot;tables lack classification and descriptions.&quot;"><span class="tag">root cause</span></div><figcaption>Visual: a root-cause tree. "Analysts can't export" and "AI picks the wrong table" both point down to "tables lack classification and descriptions."</figcaption><p class="hand">two symptoms, one root</p></figure>
+    <div class="box decision rv"><span class="k">Decision</span><p><s>Argue for an export button</s><span class="arrow" aria-label="changed to">→</span>trace what happens to the data after the query</p></div>
+    <div class="box rv"><span class="k">Result</span><p>Both came back to one gap: tables nobody had classified or described. Export needed classifications to gate safely; the assistant needed descriptions to rank tables. I found the metadata team that owned it and tied their backfills to both product problems.</p></div>
+    <figure class="rv short"><div class="ph" role="img" aria-label="Placeholder: a 30-second Spec Mode walkthrough: prototype on the left, spec on the right."><span class="tag">spec mode</span></div><figcaption>Visual: a 30-second Spec Mode walkthrough: prototype on the left, spec on the right.</figcaption></figure>
+  </div>
+</section>
+<section id="learned" aria-labelledby="h-l">
+  <p class="label">What I learned</p>
+  <h2 class="claim rv" id="h-l">Two things I'd tell the next person.</h2>
+  <div class="takes"><div class="take rv" style="--d:0.00s"><h3>In enterprise AI, the model is one part of the product.</h3><p>Metadata and permissions decided the assistant's quality more than the model did.</p></div><div class="take rv" style="--d:0.12s"><h3>Understanding the org is part of the architecture.</h3><p>Half the job was finding who owned a system, and why a constraint existed.</p></div></div>
+</section>
+</article>
+<nav class="next" aria-label="Next case study"><div><p class="label">Next</p><a class="t" href="intuit.html">Sign-up flows for TurboTax</a></div><a href="index.html">All work</a></nav>
+</main>
+<script src="site.js"></script>
+</body>
+</html>

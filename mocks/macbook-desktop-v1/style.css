@@ -362,3 +362,82 @@ html[data-layout="after"] .lt { margin-top: 40px; }
 
 /* Hidden things stay hidden even where a display rule is set (layout.js Play tab) */
 #grid[hidden], .lt[hidden] { display: none !important; }
+
+/* ---------- Pixel flowers through the page (garden.js) ---------- */
+.pg-divider { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 40px; margin-bottom: -28px; opacity: .9; }
+.pg-divider canvas, .pg-sprout, .pf-play { image-rendering: pixelated; }
+.pj { position: relative; }
+.pg-sprout { position: absolute; right: 10px; bottom: 34px; z-index: 2; pointer-events: none; animation: pg-grow .5s steps(6) both; }
+@keyframes pg-grow { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+.pf-play { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+.pf-foot .pf-top { z-index: 2; }
+@media (prefers-reduced-motion: reduce) { .pg-sprout { animation: none; } }
+
+/* ---------- Library app: the 3D bookshelf from the live /play page (components/portfolio/reading/book-shelf.css), scoped to the laptop ---------- */
+.os-library .os-body { background: #fbf4ee; }
+.os-library .bs-sub { margin: -6px 0 18px; font: 400 20px/1.4 Inter, sans-serif; color: rgba(27, 27, 27, .66); }
+.os-library .bs { position: relative; height: 100%; width: 100%; outline: none; user-select: none; -webkit-user-select: none; cursor: grab; }
+.os-library .bs:focus-visible { outline: 2px solid #ed3801; outline-offset: 6px; border-radius: 8px; }
+.os-library .bs:active { cursor: grabbing; }
+
+.os-library .bs-caption {
+  position: absolute; top: 8px; left: 0; right: 0; z-index: 10; margin: 0; padding: 0;
+  display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; pointer-events: none;
+  transition: opacity .5s ease, transform .5s ease;
+}
+.os-library .bs-caption.hidden { opacity: 0; transform: translateY(-8px); }
+.os-library .bs-kind { font: 500 11px/1 'JetBrains Mono', monospace; letter-spacing: .18em; text-transform: uppercase; color: #d98068; }
+.os-library .bs-now { font: 400 18px/1.25 "Libre Baskerville", Georgia, serif; color: #1b1b1b; max-width: 36ch; }
+
+.os-library .bs-close {
+  position: absolute; top: 8px; right: 8px; z-index: 100; width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid rgba(27, 27, 27, .15); background: #fffefb; font: 400 22px/1 Inter, sans-serif; color: #1b1b1b;
+  cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .4s ease, transform .4s ease;
+}
+.os-library .bs-close.visible { opacity: 1; pointer-events: auto; }
+.os-library .bs-close:hover { transform: scale(1.08); }
+.os-library .bs-close:focus-visible { outline: 2px solid #ed3801; outline-offset: 2px; }
+
+.os-library .bs-scene { position: absolute; inset: 0; perspective: 3000px; overflow: hidden; }
+.os-library .bs-track { position: absolute; bottom: 64px; left: 50%; transform-style: preserve-3d; }
+.os-library .bs-wrapper { position: absolute; bottom: 0; transform-style: preserve-3d; will-change: transform; cursor: pointer; }
+.os-library .bs-book { position: relative; width: 220px; transform-style: preserve-3d; transform-origin: left center; }
+.os-library .bs-face { position: absolute; backface-visibility: hidden; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.os-library .bs-hinge { width: 220px; height: 100%; top: 0; left: 0; transform-origin: left center; transform-style: preserve-3d; will-change: transform; }
+.os-library .bs-front { height: 100%; top: 0; left: 0; }
+.os-library .bs-inside { height: 100%; top: 0; left: 0; background: #ece8dc; transform: rotateY(180deg) translateZ(1px); background-image: linear-gradient(to right, rgba(0,0,0,.18), rgba(0,0,0,0) 10%); }
+.os-library .bs-page { width: 216px; height: calc(100% - 4px); top: 2px; left: 2px; background: #fffefb; border-radius: 1px 3px 3px 1px; background-image: repeating-linear-gradient(transparent 0 27px, rgba(80,130,200,.18) 27px 28px); }
+.os-library .bs-page-inner { text-align: center; padding: 20px; }
+.os-library .bs-page-eyebrow { font: 500 10px/1 'JetBrains Mono', monospace; letter-spacing: .22em; text-transform: uppercase; color: #d98068; margin-bottom: 14px; }
+.os-library .bs-page-title { font: 400 19px/1.3 "Libre Baskerville", Georgia, serif; color: #1b1b1b; margin: 0; }
+.os-library .bs-page-by { font: 400 13px/1.4 Inter, sans-serif; color: #555; margin: 10px 0 0; }
+.os-library .bs-page-rule { width: 22px; height: 1px; background: #1b1b1b; margin: 16px auto; }
+.os-library .bs-page-link { font: 500 13px/1 Inter, sans-serif; color: #0e3b8f; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+.os-library .bs-page-link:hover, .bs-page-link:focus-visible { color: #d98068; }
+
+.os-library .bs-overlay { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to right, rgba(255,255,255,.2), rgba(255,255,255,0) 10%, rgba(0,0,0,.1) 95%, rgba(0,0,0,.2)); }
+.os-library .bs-cover { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 26px 22px; width: 100%; height: 100%; justify-content: center; text-align: left; }
+.os-library .bs-cover-kind { font: 500 10px/1 'JetBrains Mono', monospace; letter-spacing: .2em; text-transform: uppercase; opacity: .75; }
+.os-library .bs-cover-title { font: 400 21px/1.2 "Libre Baskerville", Georgia, serif; }
+.os-library .bs-cover-by { font: 400 12px/1.4 Inter, sans-serif; opacity: .8; }
+.os-library .bs-back { height: 100%; top: 0; left: 0; }
+.os-library .bs-spine { height: 100%; top: 0; transform: rotateY(-90deg); box-shadow: inset 5px 0 10px rgba(255,255,255,.2), inset -5px 0 10px rgba(0,0,0,.3); }
+.os-library .bs-spine-text { writing-mode: vertical-rl; transform: rotate(180deg); font: 700 11px/1 Inter, sans-serif; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-height: 92%; }
+.os-library .bs-pages { background: #f4f2ec; background-image: repeating-linear-gradient(to right, transparent 0 2px, rgba(0,0,0,.05) 2px 3px); }
+.os-library .bs-pages-right { height: 100%; top: 0; transform: rotateY(90deg); }
+.os-library .bs-pages-top { width: 220px; left: 0; transform: rotateX(90deg); background-image: repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0,0,0,.05) 2px 3px); }
+
+.os-library .bs-controls { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 20; display: flex; align-items: center; gap: 14px; }
+.os-library .bs-controls button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(27,27,27,.18); background: #fffefb; color: #1b1b1b; font: 400 16px/1 Inter, sans-serif; cursor: pointer; }
+.os-library .bs-controls button:disabled { opacity: .35; cursor: default; }
+.os-library .bs-controls button:focus-visible { outline: 2px solid #ed3801; outline-offset: 2px; }
+.os-library .bs-progress { width: 180px; height: 2px; background: rgba(27,27,27,.12); }
+.os-library .bs-progress-bar { height: 100%; width: 0; background: #d98068; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bs-caption, .bs-close { transition: none; }
+}
+
+/* Pixel signature (sigpixel.js): the cursive name redrawn in chunky pixels on top of the real (transparent) text */
+.sig .name.sig-pixel { position: relative; color: transparent !important; }
+.sig .name .sig-px { position: absolute; left: 0; top: 50%; transform: translateY(-50%); image-rendering: pixelated; pointer-events: none; }

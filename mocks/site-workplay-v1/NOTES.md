@@ -1,0 +1,6 @@
+# site-workplay-v1: two tabs, Work and Play; Play is a blocky game-style laptop
+
+- Idea: the site splits into two top-level tabs. Work is macbook-desktop-v1's page without the laptop (name, intro, social, Most recently, the Work / Side projects / Community grid, the case-study popup, the pixel flower bed). Play is only the laptop: closed stickered lid, scroll / drag the lip / "Open the laptop", then the desktop with my apps, full screen, power key.
+- Blocky skin (mc.css, scoped to `#lt.mc`): stepped pixel corners, flat grey aluminium with a 3-tone pixel noise, square keys, a pixel apple, pixelated stickers with square die-cut borders, chunky pixel buttons, square bevelled windows and scrollbars, Pixelify Sans for the desktop chrome, the Dock as a hotbar of square slots (open apps framed), blocky flowers wallpaper by default. Original art, nothing copied from any game.
+- Behaviour is all macbook-desktop-v1's files, loaded from ../macbook-desktop-v1/; the garden intro is off here. The tabs hide while the open laptop's menu bar is up (like the clock).
+- Copy: content/site-workplay.md (tab words, Play hint) + what macbook-desktop-v1 reads. Open: /mocks/site-workplay-v1/ (?tab=play, ?tab=play&open=1 or &open=music lands open).

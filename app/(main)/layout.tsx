@@ -10,7 +10,7 @@ import { VisitTracker } from '@/components/analytics/VisitTracker'
 import { SiteCursor } from '@/components/portfolio/cursor/SiteCursor'
 import { VideoAutoplay } from '@/components/portfolio/VideoAutoplay'
 import { SITE_METADATA } from '@/lib/portfolio/site-copy'
-import './globals.css'
+import '../globals.css'
 
 export const metadata: Metadata = {
   title: SITE_METADATA.title,

@@ -3,26 +3,29 @@
 // ?theme=<id> picks one on load; the choice is remembered. "cream" is the original cynthia-v1 look.
 (() => {
   const T = [
-    { id: 'cream', name: 'Classic sky', dot: '#d6edfb', accent: '#79b7f0' },
-    { id: 'slate', name: 'Overcast', dot: '#eef2f6', accent: '#9fb4c8', sig: 'Mrs Saint Delafield', sigSize: '76px', sigW: 400,
-      v: { paper: '#fdfdfc', pg: '#ffffff', ink: '#32404f', body: '#4f5b68', soft: '#7a8490', faint: '#9aa2ab', line: 'rgba(50,64,79,.12)', teal: '#e65f2e', thumb: '#eef0f2' } },
-    { id: 'peach', name: 'Pink sorbet', dot: '#fde3d3', accent: '#f4a99a', body: 'DM Sans', sig: 'Homemade Apple', sigSize: '50px', sigW: 400,
-      v: { paper: '#fbeee6', pg: '#fff6f0', ink: '#3b2d2a', body: '#5e4a45', soft: '#8a716a', faint: '#a8918a', line: 'rgba(59,45,42,.12)', teal: '#d98068', thumb: '#f3dfd4' } },
-    { id: 'mint', name: 'Aqua', dot: '#dff5ee', accent: '#7fd3c6', body: 'Nunito', sig: 'Caveat', sigSize: '78px', sigW: 600,
-      v: { paper: '#edf4ec', pg: '#f6faf4', ink: '#24322a', body: '#4a5a50', soft: '#6c7c72', faint: '#8e9c93', line: 'rgba(36,50,42,.12)', teal: '#5e9b7e', thumb: '#dceadb' } },
-    { id: 'lavender', name: 'Lilac', dot: '#ebe5fb', accent: '#a99be8', body: 'Instrument Sans', sig: 'Instrument Serif', sigSize: '74px', sigW: 400, sigStyle: 'italic',
-      v: { paper: '#f2eff8', pg: '#f9f7fd', ink: '#2d2a3c', body: '#514c66', soft: '#75708b', faint: '#9792ab', line: 'rgba(45,42,60,.12)', teal: '#8b7fd0', thumb: '#e4def3' } },
-    { id: 'sky', name: 'Deep blue', dot: '#bcdcf8', accent: '#4f93e8', body: 'Manrope', sig: 'Dancing Script', sigSize: '70px', sigW: 500,
-      v: { paper: '#edf3f9', pg: '#f7fafd', ink: '#22303f', body: '#4a5868', soft: '#6d7b8b', faint: '#909cab', line: 'rgba(34,48,63,.12)', teal: '#5b8fc7', thumb: '#dce7f2' } },
-    { id: 'butter', name: 'Golden hour', dot: '#fdf1cc', accent: '#f3c75a', body: 'Space Grotesk', sig: 'Fraunces', sigSize: '64px', sigW: 400, sigStyle: 'italic',
-      v: { paper: '#fbf4dc', pg: '#fffbeb', ink: '#2f2a1e', body: '#5b5340', soft: '#7f765f', faint: '#a39a80', line: 'rgba(47,42,30,.13)', teal: '#e07a5f', thumb: '#f2e8c4' } },
+    // A family of soft pinks; Pink sorbet is the default
+    { id: 'peach', name: 'Pink sorbet', dot: '#fbeee6', accent: '#d98068', v: { paper: '#fbeee6', pg: '#fff6f0', ink: '#3b2d2a', body: '#6b5d59', soft: '#91847f', faint: '#aea19b', line: 'rgba(59,45,42,.12)', teal: '#d98068', thumb: '#efe2db' } },
+    { id: 'petal', name: 'Petal', dot: '#fdf0ee', accent: '#e08f8f', v: { paper: '#fdf0ee', pg: '#fffaf9', ink: '#3b2f2e', body: '#6c5f5e', soft: '#928684', faint: '#afa3a1', line: 'rgba(59,47,46,.12)', teal: '#e08f8f', thumb: '#f1e4e2' } },
+    { id: 'ballet', name: 'Ballet slipper', dot: '#f9ecea', accent: '#c98b8b', v: { paper: '#f9ecea', pg: '#fff7f6', ink: '#3a2e2d', body: '#6a5e5c', soft: '#908482', faint: '#ada09e', line: 'rgba(58,46,45,.12)', teal: '#c98b8b', thumb: '#eee1df' } },
+    { id: 'blush', name: 'Blush', dot: '#fbe9ec', accent: '#d9718a', v: { paper: '#fbe9ec', pg: '#fff4f5', ink: '#3a2a2e', body: '#6a5a5e', soft: '#918084', faint: '#ae9da0', line: 'rgba(58,42,46,.12)', teal: '#d9718a', thumb: '#efdee1' } },
+    { id: 'rose', name: 'Rose quartz', dot: '#f7e4e6', accent: '#c86a80', v: { paper: '#f7e4e6', pg: '#fdf1f2', ink: '#3b2b30', body: '#6a595e', soft: '#907e82', faint: '#ac9a9d', line: 'rgba(59,43,48,.12)', teal: '#c86a80', thumb: '#ecd9db' } },
+    { id: 'strawberry', name: 'Strawberry milk', dot: '#fde3e8', accent: '#e46a8c', v: { paper: '#fde3e8', pg: '#fff1f4', ink: '#3d2730', body: '#6d565e', soft: '#937c83', faint: '#b0989e', line: 'rgba(61,39,48,.12)', teal: '#e46a8c', thumb: '#f1d8dd' } },
+    { id: 'peony', name: 'Peony', dot: '#f8dfe8', accent: '#c2578a', v: { paper: '#f8dfe8', pg: '#fdeef4', ink: '#3a2433', body: '#6a5360', soft: '#907884', faint: '#ac94a0', line: 'rgba(58,36,51,.12)', teal: '#c2578a', thumb: '#edd4dd' } },
+    { id: 'candy', name: 'Cotton candy', dot: '#fbe6f1', accent: '#d46fb0', v: { paper: '#fbe6f1', pg: '#fff3f9', ink: '#36283a', body: '#675868', soft: '#8f7e8c', faint: '#ac9aa8', line: 'rgba(54,40,58,.12)', teal: '#d46fb0', thumb: '#efdbe6' } },
+    // A few slightly orange ones
+    { id: 'apricot', name: 'Apricot', dot: '#fcebdd', accent: '#e08a5a', v: { paper: '#fcebdd', pg: '#fff5ec', ink: '#3c2d24', body: '#6c5c52', soft: '#928277', faint: '#af9f93', line: 'rgba(60,45,36,.12)', teal: '#e08a5a', thumb: '#f0e0d2' } },
+    { id: 'peachfuzz', name: 'Peach fuzz', dot: '#fde6d6', accent: '#e9875e', v: { paper: '#fde6d6', pg: '#fff2e8', ink: '#3d2c25', body: '#6d5a51', soft: '#938075', faint: '#b09c8f', line: 'rgba(61,44,37,.12)', teal: '#e9875e', thumb: '#f1dbcb' } },
+    { id: 'creamsicle', name: 'Creamsicle', dot: '#fdeedd', accent: '#f0954a', v: { paper: '#fdeedd', pg: '#fff8ef', ink: '#3b2e22', body: '#6c5e51', soft: '#928476', faint: '#afa192', line: 'rgba(59,46,34,.12)', teal: '#f0954a', thumb: '#f1e2d2' } },
+    { id: 'melon', name: 'Melon', dot: '#fde4d8', accent: '#ea7f62', v: { paper: '#fde4d8', pg: '#fff1ea', ink: '#3d2a26', body: '#6d5852', soft: '#937e76', faint: '#b09a91', line: 'rgba(61,42,38,.12)', teal: '#ea7f62', thumb: '#f1d9cd' } },
+    { id: 'coral', name: 'Coral blush', dot: '#fbe2da', accent: '#e2735f', v: { paper: '#fbe2da', pg: '#fff0ea', ink: '#3c2928', body: '#6c5754', soft: '#927c78', faint: '#af9893', line: 'rgba(60,41,40,.12)', teal: '#e2735f', thumb: '#f0d7cf' } },
+    { id: 'marmalade', name: 'Marmalade', dot: '#fbe8d2', accent: '#de8a3c', v: { paper: '#fbe8d2', pg: '#fff4e6', ink: '#3a2c1f', body: '#6a5b4c', soft: '#918170', faint: '#ae9d8a', line: 'rgba(58,44,31,.12)', teal: '#de8a3c', thumb: '#efddc7' } },
   ]
 
   // Fonts for every theme in one request
   const fams = [...new Set(T.flatMap((t) => [t.body, t.sig]).filter(Boolean))]
   const link = document.createElement('link'); link.rel = 'stylesheet'
   link.href = 'https://fonts.googleapis.com/css2?' + fams.map((f) => 'family=' + f.replace(/ /g, '+') + (f === 'Fraunces' || f === 'Instrument Serif' ? ':ital@0;1' : ':wght@400;500;600;700')).join('&') + '&display=swap'
-  document.head.appendChild(link)
+  if (fams.length) document.head.appendChild(link)
 
   // Picker + paper grain styles live here so any page can load just this file
   const base = document.createElement('style')
@@ -65,9 +68,12 @@
   picker.innerHTML = T.map((t) => `<button data-t="${t.id}" title="${t.name}" aria-label="${t.name}" style="--d:${t.dot};--a:${t.accent}"></button>`).join('') + '<span class="tname"></span>'
   picker.addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (b) apply(b.dataset.t) })
   window.applyTheme = apply
+  const applyFixed = (id) => { const keep = localStorage.getItem('mdv1-theme'); apply(id); try { keep ? localStorage.setItem('mdv1-theme', keep) : localStorage.removeItem('mdv1-theme') } catch (e) {} }
   // Another page on this site picked a theme (v2's site window follows the outer page)
   addEventListener('storage', (e) => { if (e.key === 'mdv1-theme' && e.newValue) apply(e.newValue) })
   const start = () => {
+    // a finished page sets window.THEME_FIXED: that theme, no picker, the visitor's saved pick is ignored
+    if (window.THEME_FIXED) { applyFixed(window.THEME_FIXED); return }
     if (window.top === window) document.body.appendChild(picker)
     let saved = null; try { saved = localStorage.getItem('mdv1-theme') } catch (e) {}
     apply(new URLSearchParams(location.search).get('theme') || saved || 'peach')

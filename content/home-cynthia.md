@@ -26,9 +26,9 @@ Your motif goes here
 
 # Intro
 
-Hi, I'm Jasmine. I love tech, and hard problems make work feel like play. Most recently I was a platform PM intern at [Autodesk](#autodesk), working on AI-assisted queries for its data platform.
+Hi, I'm Jasmine. I'm an engineer at heart, and I love tech for how far it reaches. I like building things that keep growing after I leave: software used by millions on [Autodesk Fusion](#autodesk-eng), communities like [Hack Western](#hack-western) and the [Ivey Product Society](#ivey-product), and the [little tools](#tools) I make whenever something bugs me.
 
-Off the clock you'll find me playing Catan (very competitively), at poker club or Hip Hop Western, or traveling (not vacationing, there's a difference). And I [build little tools](#tools) whenever something bugs me.
+Off the clock you'll find me playing Catan (very competitively), at poker club or Hip Hop Western, or traveling (not vacationing, there's a difference).
 
 # Recent
 

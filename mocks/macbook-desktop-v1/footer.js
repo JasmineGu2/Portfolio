@@ -8,7 +8,7 @@
   top.onclick = () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
   // the art behind the plate: a packed pixel flower bed, redrawn to the footer's size
   const canvas = foot.querySelector('.pf-canvas')
-  const draw = () => window.PixelSprites?.bed(canvas, foot.clientWidth, foot.clientHeight, { px: Math.max(6, Math.round(foot.clientHeight / 56)), seed: 31, groundH: Math.max(6, Math.round(foot.clientHeight / 56)) * 6 })
+  const draw = () => window.PixelSprites?.bed(canvas, foot.clientWidth, foot.clientHeight, { px: Math.max(6, Math.round(foot.clientHeight / 56)), seed: 31, groundH: Math.max(6, Math.round(foot.clientHeight / 56)) * 9 })
   let t = 0; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(draw, 150) })
   draw()
   // the bed rises in once the footer is on screen (scroll check as well, in case the observer never fires)

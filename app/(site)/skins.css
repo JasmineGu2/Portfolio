@@ -1,0 +1,345 @@
+/* Skins: grey, minimal colour and type combinations layered over the homepage, for trying looks (Rachel Chen, Jerry, agentiquette).
+   Nothing here applies unless <html> carries data-sk-* attributes, set by components/site/SkinSwitcher.tsx.
+   The layout, pixel flowers and case popups are untouched; only colour tokens, fonts and sizes change.
+   Axes: data-sk-pal (palette) · data-sk-head (heading font) · data-sk-body (body font) · data-sk-hs (heading size) · data-sk-bs (body size) */
+
+/* ---------- palettes: light then dark. --teal is the site's accent; in skins it is a grey ---------- */
+html[data-sk-pal=slate]:not(.dark) { --paper: #ffffff; --pg: #ffffff; --ink: #32404f; --body: #6f7883; --soft: #848c96; --faint: #a7adb5; --line: rgba(50,64,79,.1); --teal: #32404f; --thumb: #f4f5f7; }
+html.dark[data-sk-pal=slate]       { --paper: #13161b; --pg: #191d23; --ink: #e4e7eb; --body: #9aa2ad; --soft: #848c97; --faint: #5f6772; --line: rgba(228,231,235,.1); --teal: #e4e7eb; --thumb: #1f242c; }
+
+html[data-sk-pal=ash]:not(.dark)   { --paper: #ffffff; --pg: #ffffff; --ink: #1f1f1f; --body: #928d8d; --soft: #9d9898; --faint: #bdb9b9; --line: rgba(31,31,31,.09); --teal: #1f1f1f; --thumb: #f5f5f4; }
+html.dark[data-sk-pal=ash]         { --paper: #111111; --pg: #181818; --ink: #f2f2f2; --body: #8f8b8b; --soft: #8a8686; --faint: #5c5959; --line: rgba(242,242,242,.09); --teal: #f2f2f2; --thumb: #1c1c1c; }
+
+html[data-sk-pal=stone]:not(.dark) { --paper: #fbfbfa; --pg: #ffffff; --ink: #2a2725; --body: #635d58; --soft: #7d7671; --faint: #a8a19c; --line: rgba(42,39,37,.1); --teal: #2a2725; --thumb: #f1f0ee; }
+html.dark[data-sk-pal=stone]       { --paper: #1a1817; --pg: #211f1d; --ink: #ece8e3; --body: #a8a29e; --soft: #8f8984; --faint: #625c58; --line: rgba(236,232,227,.1); --teal: #ece8e3; --thumb: #262321; }
+
+html[data-sk-pal=graphite]:not(.dark) { --paper: #fafafa; --pg: #ffffff; --ink: #171717; --body: #5c5c5c; --soft: #7a7a7a; --faint: #a3a3a3; --line: rgba(23,23,23,.1); --teal: #171717; --thumb: #efefef; }
+html.dark[data-sk-pal=graphite]       { --paper: #161616; --pg: #1d1d1d; --ink: #ededed; --body: #a3a3a3; --soft: #8a8a8a; --faint: #5c5c5c; --line: rgba(237,237,237,.1); --teal: #ededed; --thumb: #222222; }
+
+html[data-sk-pal=fog]:not(.dark)   { --paper: #ececea; --pg: #f5f5f3; --ink: #1d1d1b; --body: #55554f; --soft: #74746d; --faint: #9c9c95; --line: rgba(29,29,27,.11); --teal: #1d1d1b; --thumb: #e0e0dd; }
+html.dark[data-sk-pal=fog]         { --paper: #202124; --pg: #27282b; --ink: #e8eaed; --body: #a9acb1; --soft: #8e9197; --faint: #61646a; --line: rgba(232,234,237,.1); --teal: #e8eaed; --thumb: #2d2e32; }
+
+html[data-sk-pal=navy]:not(.dark)  { --paper: #f6f5f3; --pg: #ffffff; --ink: #2f3b48; --body: #5b5853; --soft: #7a766f; --faint: #a6a19b; --line: rgba(47,59,72,.11); --teal: #2f3b48; --thumb: #ecebe8; }
+html.dark[data-sk-pal=navy]        { --paper: #1c2331; --pg: #232a38; --ink: #e7e3d9; --body: #b4b8c0; --soft: #979ca5; --faint: #6b717c; --line: rgba(231,227,217,.1); --teal: #e7e3d9; --thumb: #2a3242; }
+
+/* skins are clean: no paper grain, grey link colour, grey callouts */
+html[data-sk-pal] body::after { display: none; }
+html[data-sk-pal] .pop-go { color: var(--ink); border-color: var(--line); }
+html[data-sk-pal] :is(.pv-soon, .pv-write .note) { background: var(--thumb); border-left-color: var(--faint); }
+
+/* ---------- heading font: the intro sentence, case titles, write-up headings, card and list titles ---------- */
+html[data-sk-head=baskerville] { --sk-h: var(--f-serif), Georgia, serif; --sk-hw: 400; --sk-hls: -.02em; }
+html[data-sk-head=instrument]  { --sk-h: 'Instrument Serif', Georgia, serif; --sk-hw: 400; --sk-hls: -.01em; }
+html[data-sk-head=newsreader]  { --sk-h: 'Newsreader', Georgia, serif; --sk-hw: 400; --sk-hls: -.015em; }
+html[data-sk-head=source]      { --sk-h: 'Source Serif 4', Georgia, serif; --sk-hw: 400; --sk-hls: -.015em; }
+html[data-sk-head=helvetica]   { --sk-h: 'Helvetica Neue', Helvetica, Arial, sans-serif; --sk-hw: 500; --sk-hls: -.025em; }
+html[data-sk-head=system]      { --sk-h: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif; --sk-hw: 500; --sk-hls: -.02em; }
+html[data-sk-head=geist]       { --sk-h: 'Geist', system-ui, sans-serif; --sk-hw: 500; --sk-hls: -.035em; }
+html[data-sk-head] { --serif: var(--sk-h); }
+html[data-sk-head] :is(.intro:first-child, .pv-title.rc-h, .pv-write h3, .pv-write h4, .pv-title) { font-family: var(--sk-h) !important; font-weight: var(--sk-hw) !important; letter-spacing: var(--sk-hls) !important; }
+
+/* ---------- body font ---------- */
+html[data-sk-body=inter]     { --sans: var(--f-inter), system-ui, sans-serif; }
+html[data-sk-body=geist]     { --sans: 'Geist', system-ui, sans-serif; }
+html[data-sk-body=helvetica] { --sans: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+html[data-sk-body=system]    { --sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; }
+html[data-sk-body=figtree]   { --sans: var(--f-figtree), system-ui, sans-serif; }
+html[data-sk-body] body { font-family: var(--sans); }
+html[data-sk-body] :is(.clock, .recent h2, .pv-side h4) { font-family: var(--sans) !important; }
+
+/* ---------- heading sizes: intro sentence / case title / write-up h3 / h4 ---------- */
+html[data-sk-hs=s] { --sk-intro: 22px; --sk-title: 28px; --sk-h3: 21px; --sk-h4: 16px; }
+html[data-sk-hs=m] { --sk-intro: 26px; --sk-title: 36px; --sk-h3: 28px; --sk-h4: 18px; }
+html[data-sk-hs=l] { --sk-intro: 32px; --sk-title: 44px; --sk-h3: 32px; --sk-h4: 20px; }
+html[data-sk-hs] .intro:first-child { font-size: var(--sk-intro) !important; line-height: 1.32 !important; }
+html[data-sk-hs] .pv-title.rc-h { font-size: var(--sk-title) !important; line-height: 1.12 !important; }
+html[data-sk-hs] .pv-write h3 { font-size: var(--sk-h3) !important; line-height: 1.2 !important; }
+html[data-sk-hs] .pv-write h4 { font-size: var(--sk-h4) !important; }
+@media (max-width: 700px) { html[data-sk-hs] .intro:first-child { font-size: calc(var(--sk-intro) * .85) !important; } }
+
+/* ---------- body sizes and leading ---------- */
+html[data-sk-bs="14"] { --sk-b: 14px; --sk-lh: 1.7; }
+html[data-sk-bs="15"] { --sk-b: 15px; --sk-lh: 1.65; }
+html[data-sk-bs="16"] { --sk-b: 16px; --sk-lh: 1.8; }
+html[data-sk-bs] :is(.intro:not(:first-child), .pv-lede p, .pv-write p, .pv-cin .rc-sec p, .pv-write li) { font-size: var(--sk-b) !important; line-height: var(--sk-lh) !important; }
+html[data-sk-bs] :is(.recent b, .recent .k, .recent .y, .pj p, .tabs button, .social, .rc-meta dt, .rc-meta dd, .rc-crumb) { font-size: var(--sk-b) !important; }
+html[data-sk-bs] .recent small { font-size: calc(var(--sk-b) - 1px) !important; }
+
+/* ---------- the switcher panel (only rendered when trying skins) ---------- */
+.sk { position: fixed; left: 16px; bottom: 16px; z-index: 120; font: 400 13px/1.4 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; color: var(--ink); }
+.sk .bar > button { border: 1px solid var(--line); background: var(--pg); color: var(--ink); border-radius: 999px; padding: 9px 14px; cursor: pointer; font: inherit; box-shadow: 0 6px 20px -10px rgba(0,0,0,.4); }
+.sk .pn { position: absolute; left: 0; bottom: 48px; width: 340px; max-height: calc(100vh - 90px); overflow: auto; background: var(--pg); border: 1px solid var(--line); border-radius: 14px; padding: 14px; box-shadow: 0 16px 44px -12px rgba(0,0,0,.35); }
+.sk .k { color: var(--soft); margin: 12px 0 6px; font-size: 12px; }
+.sk .k:first-child { margin-top: 0; }
+.sk .row { display: flex; flex-wrap: wrap; gap: 6px; }
+.sk .chip { border: 1px solid var(--line); background: var(--paper); color: var(--body); border-radius: 999px; padding: 5px 10px; cursor: pointer; font: inherit; display: inline-flex; align-items: center; gap: 6px; }
+.sk .chip[aria-pressed=true] { color: var(--ink); border-color: var(--ink); }
+.sk .combo { display: block; width: 100%; text-align: left; border-radius: 10px; padding: 8px 10px; }
+.sk .combo small { display: block; color: var(--soft); font-size: 11.5px; }
+.sk .dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(128,128,128,.4); }
+.sk .reset { margin-top: 12px; background: none; border: 0; color: var(--soft); cursor: pointer; font: inherit; text-decoration: underline; padding: 0; }
+
+/* ---------- Sartini's 7 rules (x.com/AmandaSartini, Dec 2026): 4 colours with one job each, one loud + one quiet font ---------- */
+/* palette "four": background, text, lines, and one accent (here ink, used only on links and the active tab) */
+html[data-sk-pal=four]:not(.dark) { --paper: #ffffff; --pg: #ffffff; --ink: #111111; --body: #111111; --soft: color-mix(in srgb, #111 62%, #fff); --faint: color-mix(in srgb, #111 45%, #fff); --line: #e5e5e5; --teal: #111111; --thumb: #f5f5f5; }
+html.dark[data-sk-pal=four]       { --paper: #0f0f0f; --pg: #0f0f0f; --ink: #ededed; --body: #ededed; --soft: color-mix(in srgb, #ededed 62%, #0f0f0f); --faint: color-mix(in srgb, #ededed 45%, #0f0f0f); --line: #262626; --teal: #ededed; --thumb: #1a1a1a; }
+html[data-sk-head=gambarino] { --sk-h: 'Gambarino', Georgia, serif; --sk-hw: 400; --sk-hls: -.01em; }
+html[data-sk-body=satoshi]   { --sans: 'Satoshi', system-ui, sans-serif; }
+
+/* rules on: 3 text sizes per screen (headline, 15 body, 13 meta), no borders or shadows, spacing does the grouping */
+html[data-sk-rules=on] :is(.intro:not(:first-child), .pv-lede p, .pv-write p, .pv-cin .rc-sec p, .pv-write li, .recent b, .pj p, .tabs button, .rc-meta dd, .pv-write h4) { font-size: 15px !important; }
+html[data-sk-rules=on] :is(.recent h2, .recent .k, .recent .y, .recent small, .social, .rc-meta dt, .rc-crumb, .clock, .pv-media figcaption, .rc-sec h3) { font-size: 13px !important; }
+html[data-sk-rules=on] .pv-write h3 { font-size: var(--sk-intro, 26px) !important; }
+html[data-sk-rules=on] .pv-write h4 { font-weight: 500 !important; font-family: var(--sans) !important; letter-spacing: 0 !important; }
+html[data-sk-rules=on] :is(.clock, .theme, .pv-turn, .pv-x) { box-shadow: none !important; border: 1px solid var(--line) !important; }
+html[data-sk-rules=on] .pj .th { box-shadow: none; border-radius: 6px; }
+html[data-sk-rules=on] .recent ol { gap: 18px; }
+html[data-sk-rules=on] .recent h2 { margin-bottom: 18px; }
+
+/* ---------- more heading and body fonts ---------- */
+html[data-sk-head=fraunces]  { --sk-h: 'Fraunces', Georgia, serif; --sk-hw: 400; --sk-hls: -.02em; }
+html[data-sk-head=zodiak]    { --sk-h: 'Zodiak', Georgia, serif; --sk-hw: 400; --sk-hls: -.02em; }
+html[data-sk-head=erode]     { --sk-h: 'Erode', Georgia, serif; --sk-hw: 400; --sk-hls: -.015em; }
+html[data-sk-head=sentient]  { --sk-h: 'Sentient', Georgia, serif; --sk-hw: 400; --sk-hls: -.015em; }
+html[data-sk-head=cormorant] { --sk-h: 'Cormorant Garamond', Georgia, serif; --sk-hw: 500; --sk-hls: -.01em; }
+html[data-sk-head=garamond]  { --sk-h: 'EB Garamond', Georgia, serif; --sk-hw: 400; --sk-hls: -.01em; }
+html[data-sk-body=general]   { --sans: 'General Sans', system-ui, sans-serif; }
+html[data-sk-body=switzer]   { --sans: 'Switzer', system-ui, sans-serif; }
+
+/* ---------- label font: Most recently, years, roles, tabs, meta labels, crumbs, captions, clock, links ---------- */
+html[data-sk-label] :is(.recent h2, .recent .k, .recent .y, .tabs button, .rc-meta dt, .rc-crumb, .rc-sec h3, .social a, .clock, .pv-media figcaption, .pv-side dt) { font-family: var(--sk-l) !important; font-size: var(--sk-lsz) !important; letter-spacing: var(--sk-lls) !important; text-transform: var(--sk-ltt) !important; font-style: var(--sk-lst) !important; line-height: var(--sk-llh) !important; }
+html[data-sk-label=same] { --sk-l: var(--sans); --sk-lsz: 14px; --sk-lls: 0; --sk-ltt: none; --sk-lst: normal; --sk-llh: 1.5; }
+html[data-sk-label=geistmono] { --sk-l: 'Geist Mono', ui-monospace, monospace; --sk-lsz: 11px; --sk-lls: .08em; --sk-ltt: uppercase; --sk-lst: normal; --sk-llh: 1.9; }
+html[data-sk-label=plex]      { --sk-l: 'IBM Plex Mono', ui-monospace, monospace; --sk-lsz: 12px; --sk-lls: .02em; --sk-ltt: none; --sk-lst: normal; --sk-llh: 1.8; }
+html[data-sk-label=jetbrains] { --sk-l: var(--f-mono), ui-monospace, monospace; --sk-lsz: 11.5px; --sk-lls: .06em; --sk-ltt: uppercase; --sk-lst: normal; --sk-llh: 1.9; }
+html[data-sk-label=caveat]    { --sk-l: 'Caveat', cursive; --sk-lsz: 19px; --sk-lls: 0; --sk-ltt: none; --sk-lst: normal; --sk-llh: 1.15; }
+html[data-sk-label=italic]    { --sk-l: var(--f-serif), Georgia, serif; --sk-lsz: 14px; --sk-lls: 0; --sk-ltt: none; --sk-lst: italic; --sk-llh: 1.6; }
+html[data-sk-label=smallcaps] { --sk-l: var(--sans); --sk-lsz: 11px; --sk-lls: .12em; --sk-ltt: uppercase; --sk-lst: normal; --sk-llh: 1.9; }
+
+/* ---------- name font: company and project names in the list, the cards and the popup ---------- */
+html[data-sk-name]:not([data-sk-name=same]) :is(.recent b, .pj p b) { font-family: var(--sk-n) !important; font-style: var(--sk-nst) !important; font-weight: var(--sk-nw) !important; font-size: var(--sk-nsz) !important; letter-spacing: var(--sk-nls) !important; }
+html[data-sk-name=baskerville-i] { --sk-n: var(--f-serif), Georgia, serif; --sk-nst: italic; --sk-nw: 400; --sk-nsz: 15.5px; --sk-nls: 0; }
+html[data-sk-name=instrument-i]  { --sk-n: 'Instrument Serif', Georgia, serif; --sk-nst: italic; --sk-nw: 400; --sk-nsz: 19px; --sk-nls: 0; }
+html[data-sk-name=newsreader-i]  { --sk-n: 'Newsreader', Georgia, serif; --sk-nst: italic; --sk-nw: 400; --sk-nsz: 17px; --sk-nls: 0; }
+html[data-sk-name=garamond-i]    { --sk-n: 'EB Garamond', Georgia, serif; --sk-nst: italic; --sk-nw: 400; --sk-nsz: 17.5px; --sk-nls: 0; }
+html[data-sk-name=cormorant-i]   { --sk-n: 'Cormorant Garamond', Georgia, serif; --sk-nst: italic; --sk-nw: 500; --sk-nsz: 19px; --sk-nls: 0; }
+html[data-sk-name=fraunces-i]    { --sk-n: 'Fraunces', Georgia, serif; --sk-nst: italic; --sk-nw: 400; --sk-nsz: 16.5px; --sk-nls: -.01em; }
+html[data-sk-name=medium]        { --sk-n: var(--sans); --sk-nst: normal; --sk-nw: 500; --sk-nsz: 15px; --sk-nls: -.005em; }
+html[data-sk-name=heading]       { --sk-n: var(--sk-h, var(--serif)); --sk-nst: normal; --sk-nw: 400; --sk-nsz: 18px; --sk-nls: -.01em; }
+
+/* switcher group headings */
+.sk .grp { margin: 12px 0 4px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+.sk .grp:first-child { margin-top: 0; }
+
+/* ---------- more warm-grey palettes (for the Agentiquette, Field guide, Lab notes and Archive family) ---------- */
+html[data-sk-pal=linen]:not(.dark)  { --paper: #f4f2ee; --pg: #fbfaf8; --ink: #23201d; --body: #5f5a54; --soft: #7b756e; --faint: #a39d96; --line: rgba(35,32,29,.11); --teal: #23201d; --thumb: #e9e6e0; }
+html.dark[data-sk-pal=linen]        { --paper: #1d1b19; --pg: #252220; --ink: #efebe5; --body: #aaa49d; --soft: #8e8881; --faint: #646059; --line: rgba(239,235,229,.1); --teal: #efebe5; --thumb: #2a2724; }
+html[data-sk-pal=pebble]:not(.dark) { --paper: #e8e6e1; --pg: #f2f0ec; --ink: #1f1d1b; --body: #57534d; --soft: #726d66; --faint: #9a958d; --line: rgba(31,29,27,.12); --teal: #1f1d1b; --thumb: #dcd9d3; }
+html.dark[data-sk-pal=pebble]       { --paper: #262422; --pg: #2e2c29; --ink: #ebe7e1; --body: #b0aaa2; --soft: #938d86; --faint: #69645e; --line: rgba(235,231,225,.11); --teal: #ebe7e1; --thumb: #33302d; }
+html[data-sk-pal=smoke]:not(.dark)  { --paper: #d9d7d3; --pg: #e6e4e0; --ink: #1a1918; --body: #4b4844; --soft: #66625d; --faint: #8c8882; --line: rgba(26,25,24,.13); --teal: #1a1918; --thumb: #cdcac5; }
+html.dark[data-sk-pal=smoke]        { --paper: #2f2e2c; --pg: #383634; --ink: #eeebe7; --body: #b8b3ad; --soft: #9a958f; --faint: #716c67; --line: rgba(238,235,231,.12); --teal: #eeebe7; --thumb: #3d3b38; }
+html[data-sk-pal=charcoal]:not(.dark) { --paper: #f0efed; --pg: #f8f7f6; --ink: #181818; --body: #4f4f4f; --soft: #6d6d6d; --faint: #999999; --line: rgba(24,24,24,.11); --teal: #181818; --thumb: #e4e3e1; }
+html.dark[data-sk-pal=charcoal]       { --paper: #121212; --pg: #1a1a1a; --ink: #f0f0f0; --body: #b5b5b5; --soft: #8f8f8f; --faint: #5e5e5e; --line: rgba(240,240,240,.1); --teal: #f0f0f0; --thumb: #1f1f1f; }
+
+/* ---------- text shades: different kinds of text get different greys (backgrounds stay flat) ----------
+   flat     = the palette as is
+   roles    = 5 greys: headline > names > body > labels > years
+   keywords = roles, and inside the intro sentence only the linked words are full ink; the rest of the sentence is mid grey
+   fade     = keywords, and each older item in Most recently and the card grid is a step lighter */
+html[data-sk-shade]:not([data-sk-shade=flat]) {
+  --s1: var(--ink);
+  --s2: color-mix(in srgb, var(--ink) var(--k2, 84%), var(--paper));
+  --s3: color-mix(in srgb, var(--ink) var(--k3, 66%), var(--paper));
+  --s4: color-mix(in srgb, var(--ink) var(--k4, 50%), var(--paper));
+  --s5: color-mix(in srgb, var(--ink) var(--k5, 36%), var(--paper));
+}
+/* shade strength: how far apart the grey steps are */
+html[data-sk-depth=soft]   { --k2: 90%; --k3: 78%; --k4: 64%; --k5: 52%; }
+html[data-sk-depth=medium] { --k2: 84%; --k3: 66%; --k4: 50%; --k5: 36%; }
+html[data-sk-depth=strong] { --k2: 76%; --k3: 56%; --k4: 40%; --k5: 27%; }
+html[data-sk-shade]:not([data-sk-shade=flat]) .intro:first-child { color: var(--s1) !important; }
+html[data-sk-shade]:not([data-sk-shade=flat]) :is(.recent b, .pj p b, .pv-title, .pv-write h3, .pv-write h4, .rc-meta dd) { color: var(--s2) !important; }
+html[data-sk-shade]:not([data-sk-shade=flat]) :is(.intro:not(:first-child), .recent small, .pv-lede p, .pv-write p, .pv-cin .rc-sec p, .pv-write li) { color: var(--s3) !important; }
+html[data-sk-shade]:not([data-sk-shade=flat]) :is(.recent .k, .tabs button, .social a, .rc-meta dt, .pj p, .pv-media figcaption) { color: var(--s4) !important; }
+html[data-sk-shade]:not([data-sk-shade=flat]) :is(.recent h2, .recent .y, .rc-crumb, .rc-sec h3) { color: var(--s5) !important; }
+html[data-sk-shade]:not([data-sk-shade=flat]) .tabs button.on { color: var(--s1) !important; }
+html[data-sk-shade]:not([data-sk-shade=flat]) :is(.intro a, .pv-write a, .pv-lede a) { border-bottom-color: color-mix(in srgb, var(--ink) 20%, transparent) !important; }
+html[data-sk-shade]:not([data-sk-shade=flat]) .intro:not(:first-child) a { color: var(--s2) !important; }
+
+/* keywords: the sentence goes grey, its linked words stay full ink; same idea for bold words inside write-ups */
+html[data-sk-shade]:not([data-sk-shade=flat]):is([data-sk-shade=keywords], [data-sk-shade=fade]) .intro:first-child { color: var(--s4) !important; }
+html[data-sk-shade]:not([data-sk-shade=flat]):is([data-sk-shade=keywords], [data-sk-shade=fade]) .intro:first-child a { color: var(--s1) !important; }
+html[data-sk-shade]:not([data-sk-shade=flat]):is([data-sk-shade=keywords], [data-sk-shade=fade]) :is(.pv-write p, .pv-lede p) :is(strong, b, a) { color: var(--s1) !important; }
+html[data-sk-shade]:not([data-sk-shade=flat]):is([data-sk-shade=keywords], [data-sk-shade=fade]) .recent b { color: var(--s1) !important; }
+html[data-sk-shade]:not([data-sk-shade=flat]):is([data-sk-shade=keywords], [data-sk-shade=fade]) .recent small { color: var(--s4) !important; }
+
+/* fade: older items step lighter */
+html[data-sk-shade]:not([data-sk-shade=flat])[data-sk-shade=fade] .recent li:nth-child(2) { opacity: .86; }
+html[data-sk-shade]:not([data-sk-shade=flat])[data-sk-shade=fade] .recent li:nth-child(3) { opacity: .72; }
+html[data-sk-shade]:not([data-sk-shade=flat])[data-sk-shade=fade] .recent li:nth-child(n+4) { opacity: .6; }
+html[data-sk-shade]:not([data-sk-shade=flat])[data-sk-shade=fade] .recent li { transition: opacity .2s; }
+html[data-sk-shade]:not([data-sk-shade=flat])[data-sk-shade=fade] .recent li:hover { opacity: 1; }
+html[data-sk-shade]:not([data-sk-shade=flat])[data-sk-shade=fade] .pj p { transition: opacity .2s; }
+html[data-sk-shade]:not([data-sk-shade=flat])[data-sk-shade=fade] .pj:nth-child(n+4) p { opacity: .78; }
+html[data-sk-shade]:not([data-sk-shade=flat])[data-sk-shade=fade] .pj:nth-child(n+7) p { opacity: .6; }
+html[data-sk-shade]:not([data-sk-shade=flat])[data-sk-shade=fade] .pj:hover p { opacity: 1; }
+
+/* more text covered by the shades: popup details, tables, captions, side lists, card subtitles, footer */
+html[data-sk-shade]:not([data-sk-shade=flat]) :is(.pv-side li, .pv-write td, .pv-soon, .pv-write .note) { color: var(--s3) !important; }
+html[data-sk-shade]:not([data-sk-shade=flat]) :is(.pv-side h4, .pv-write th, .pv-title.rc-h) { color: var(--s1) !important; }
+html[data-sk-shade]:not([data-sk-shade=flat]) :is(.pv-side dt, .pv-write figcaption, .pv-more, .pv-title span) { color: var(--s5) !important; }
+html[data-sk-shade]:not([data-sk-shade=flat]) :is(.pv-side dd, .pv-links a) { color: var(--s2) !important; }
+html[data-sk-shade]:not([data-sk-shade=flat]) .tabs button:not(.on) { color: var(--s5) !important; }
+html[data-sk-shade]:not([data-sk-shade=flat]) :is(.recent .k::before) { color: var(--s5) !important; }
+html[data-sk-shade]:not([data-sk-shade=flat]) .pv-write h4 { color: var(--s2) !important; }
+html[data-sk-shade]:not([data-sk-shade=flat]) .pv-write h3 { color: var(--s1) !important; }
+
+/* ---------- Array (dotted display, Fontshare) + Khand (condensed sans, Google) ---------- */
+html[data-sk-head=array] { --sk-h: 'Array', 'Courier New', monospace; --sk-hw: 400; --sk-hls: 0; }
+html[data-sk-head=array] .intro:first-child { line-height: 1.18 !important; }
+html[data-sk-body=khand] { --sans: 'Khand', 'Arial Narrow', sans-serif; }
+html[data-sk-body=khand] body { letter-spacing: .005em; }
+/* Khand runs small and narrow: set it about 18% larger than the chosen body size */
+html[data-sk-body=khand][data-sk-bs] :is(.intro:not(:first-child), .pv-lede p, .pv-write p, .pv-cin .rc-sec p, .pv-write li, .recent b, .recent .k, .recent .y, .pj p, .tabs button, .social, .rc-meta dt, .rc-meta dd, .rc-crumb) { font-size: calc(var(--sk-b) * 1.18) !important; line-height: 1.5 !important; }
+html[data-sk-body=khand][data-sk-bs] .recent small { font-size: calc(var(--sk-b) * 1.12) !important; line-height: 1.4 !important; }
+html[data-sk-name=khand] { --sk-n: 'Khand', sans-serif; --sk-nst: normal; --sk-nw: 500; --sk-nsz: 18px; --sk-nls: .01em; }
+html[data-sk-name=array] { --sk-n: 'Array', monospace; --sk-nst: normal; --sk-nw: 400; --sk-nsz: 16px; --sk-nls: 0; }
+html[data-sk-label=khand] { --sk-l: 'Khand', sans-serif; --sk-lsz: 15px; --sk-lls: .04em; --sk-ltt: uppercase; --sk-lst: normal; --sk-llh: 1.6; }
+
+/* cream: the screenshot's off-white on near-black (and the reverse for light mode) */
+html[data-sk-pal=cream]:not(.dark) { --paper: #f3efdf; --pg: #faf7ec; --ink: #141413; --body: #3f3d38; --soft: #5f5c55; --faint: #8b877e; --line: rgba(20,20,19,.12); --teal: #141413; --thumb: #e8e3d1; }
+html.dark[data-sk-pal=cream]       { --paper: #121212; --pg: #1a1a19; --ink: #f4efdc; --body: #d9d4c2; --soft: #aaa595; --faint: #6f6b61; --line: rgba(244,239,220,.12); --teal: #f4efdc; --thumb: #1e1e1c; }
+
+/* ---------- Array as a motif, never the base font: dotted accents in a few chosen places ---------- */
+html[data-sk-head=khand] { --sk-h: 'Khand', 'Arial Narrow', sans-serif; --sk-hw: 500; --sk-hls: 0; }
+html[data-sk-head=khand] .intro:first-child { line-height: 1.2 !important; }
+/* labels: section labels and tabs (Most recently, Work / Side projects / Community) */
+html[data-sk-motif]:is([data-sk-motif=labels], [data-sk-motif=labels-years], [data-sk-motif=all]) :is(.recent h2, .tabs button, .rc-sec h3, .rc-crumb) {
+  font-family: 'Array', monospace !important; font-size: 14px !important; letter-spacing: .02em !important; text-transform: none !important; font-style: normal !important; line-height: 1.6 !important; }
+/* years: the dates in Most recently, the cards and the popup meta */
+html[data-sk-motif]:is([data-sk-motif=years], [data-sk-motif=labels-years], [data-sk-motif=all]) :is(.recent .y, .clock) {
+  font-family: 'Array', monospace !important; font-size: 14px !important; letter-spacing: .03em !important; text-transform: none !important; font-style: normal !important; }
+/* keywords: the linked words inside the intro sentence turn dotted */
+html[data-sk-motif]:is([data-sk-motif=keywords], [data-sk-motif=all]) .intro:first-child a {
+  font-family: 'Array', monospace !important; font-size: .86em; letter-spacing: 0 !important; font-weight: 400 !important; }
+
+/* ---------- case-study popups: Array title, several fonts, each kind of text its own grey ---------- */
+/* title */
+html[data-sk-cstitle=array] :is(.pv-title.rc-h, .pv-title) { font-family: 'Array', monospace !important; font-weight: 400 !important; letter-spacing: 0 !important; font-size: 34px !important; line-height: 1.18 !important; color: var(--s1, var(--ink)) !important; }
+html[data-sk-cstitle=array-big] :is(.pv-title.rc-h, .pv-title) { font-family: 'Array', monospace !important; font-weight: 400 !important; letter-spacing: 0 !important; font-size: 46px !important; line-height: 1.1 !important; color: var(--s1, var(--ink)) !important; max-width: 20ch; }
+html[data-sk-cstitle^=array] .pv-title span { font-family: var(--sk-n, var(--sans)) !important; font-style: var(--sk-nst, normal) !important; font-size: .5em; color: var(--s4, var(--soft)) !important; }
+@media (max-width: 700px) { html[data-sk-cstitle^=array] :is(.pv-title.rc-h, .pv-title) { font-size: 28px !important; } }
+
+/* mixed fonts inside the popup: label font for small labels, name font for values and h4, heading font for h3, body for paragraphs */
+html[data-sk-csmix=on] :is(.rc-crumb, .rc-meta dt, .rc-sec h3, .pv-side dt, .pv-side h4, .pv-write th, .pv-media figcaption, .pv-write figcaption) {
+  font-family: var(--sk-l, var(--sans)) !important; font-size: var(--sk-lsz, 13px) !important; letter-spacing: var(--sk-lls, .04em) !important; text-transform: var(--sk-ltt, uppercase) !important; font-style: var(--sk-lst, normal) !important; }
+html[data-sk-csmix=on][data-sk-label=same] :is(.rc-crumb, .rc-meta dt, .rc-sec h3, .pv-side dt, .pv-side h4, .pv-write th) { font-size: 12px !important; letter-spacing: .1em !important; text-transform: uppercase !important; }
+html[data-sk-csmix=on] :is(.rc-meta dd, .pv-side dd, .pv-write h4) { font-family: var(--sk-n, var(--serif)) !important; font-style: var(--sk-nst, italic) !important; font-weight: var(--sk-nw, 400) !important; letter-spacing: 0 !important; }
+html[data-sk-csmix=on][data-sk-name=same] :is(.rc-meta dd, .pv-side dd, .pv-write h4) { font-family: var(--serif) !important; font-style: italic !important; }
+html[data-sk-csmix=on] .rc-meta dd { font-size: 17px !important; }
+html[data-sk-csmix=on] .pv-write h4 { font-size: 19px !important; }
+html[data-sk-csmix=on] .pv-write h3 { font-family: var(--sk-h, var(--serif)) !important; }
+html[data-sk-csmix=on] :is(.pv-write .note, .pv-soon) { font-family: var(--serif) !important; font-style: italic !important; }
+html[data-sk-csmix=on] :is(.pv-write p, .pv-lede p, .pv-cin .rc-sec p) :is(strong, b) { font-weight: 500 !important; }
+/* greys inside the popup: title s1, h3 s1, values and h4 s2, paragraphs s3, labels s4, crumbs and captions s5 */
+html[data-sk-csmix=on] :is(.rc-meta dt, .rc-sec h3, .pv-side h4, .pv-write th) { color: var(--s4, var(--soft)) !important; }
+html[data-sk-csmix=on] :is(.rc-crumb, .rc-crumb span, .pv-media figcaption, .pv-write figcaption, .pv-side dt) { color: var(--s5, var(--faint)) !important; }
+html[data-sk-csmix=on] :is(.rc-meta dd, .pv-side dd, .pv-write h4) { color: var(--s2, var(--ink)) !important; }
+html[data-sk-csmix=on] :is(.pv-write p, .pv-lede p, .pv-cin .rc-sec p, .pv-write li, .pv-write td, .pv-side li) { color: var(--s3, var(--body)) !important; }
+html[data-sk-csmix=on] :is(.pv-write p, .pv-lede p, .pv-cin .rc-sec p, .pv-write li) :is(strong, b, a) { color: var(--s1, var(--ink)) !important; }
+
+/* the background picker button that sits next to Styles */
+.sk .bar { display: flex; gap: 8px; align-items: center; }
+.sk .bgbtn { position: relative; width: 38px; height: 38px; border-radius: 999px; border: 1px solid var(--line); background: var(--pg); display: grid; place-items: center; cursor: pointer; box-shadow: 0 6px 20px -10px rgba(0,0,0,.4); }
+.sk .bgbtn span { width: 20px; height: 20px; border-radius: 50%; border: 1px solid rgba(128,128,128,.45); pointer-events: none; }
+.sk .bgbtn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; border: 0; padding: 0; }
+.sk .bgx { border: 1px solid var(--line); background: var(--pg); color: var(--soft); border-radius: 999px; padding: 9px 12px; cursor: pointer; font: inherit; }
+
+/* the name signature: Mrs Saint Delafield (the site's own) or Array */
+html[data-sk-sig=array] .sig { font-family: 'Array', monospace !important; font-size: 58px !important; line-height: 1 !important; height: auto !important; letter-spacing: .01em; margin-bottom: 18px !important; color: var(--s1, var(--ink)); }
+html[data-sk-sig=array] .sig .name { font-family: 'Array', monospace !important; padding: 0 8px 4px 10px !important; margin-left: -10px; }
+html[data-sk-sig=array-small] .sig { font-family: 'Array', monospace !important; font-size: 40px !important; line-height: 1 !important; height: auto !important; letter-spacing: .01em; margin-bottom: 20px !important; color: var(--s1, var(--ink)); }
+html[data-sk-sig=array-small] .sig .name { font-family: 'Array', monospace !important; padding: 0 8px 4px 10px !important; margin-left: -10px; }
+@media (max-width: 700px) { html[data-sk-sig^=array] .sig { font-size: 40px !important; } }
+
+/* pixel name options: one generic rule, each font sets its family and size */
+html[data-sk-sig]:not([data-sk-sig=script]):not([data-sk-sig^=array]) .sig { font-family: var(--sig-f) !important; font-size: var(--sig-s) !important; font-weight: var(--sig-w, 400) !important; line-height: 1 !important; height: auto !important; letter-spacing: var(--sig-ls, 0); margin-bottom: 20px !important; color: var(--s1, var(--ink)); }
+html[data-sk-sig]:not([data-sk-sig=script]):not([data-sk-sig^=array]) .sig .name { font-family: var(--sig-f) !important; padding: 0 8px 6px 10px !important; margin-left: -10px; }
+html[data-sk-sig=silkscreen] { --sig-f: 'Silkscreen', monospace; --sig-s: 50px; }
+html[data-sk-sig=pixelify]   { --sig-f: var(--f-px), 'Pixelify Sans', monospace; --sig-s: 60px; --sig-w: 500; --sig-ls: .02em; }
+html[data-sk-sig=pressstart] { --sig-f: 'Press Start 2P', monospace; --sig-s: 40px; }
+html[data-sk-sig=jersey]     { --sig-f: 'Jersey 10', monospace; --sig-s: 70px; }
+html[data-sk-sig=tiny5]      { --sig-f: 'Tiny5', monospace; --sig-s: 58px; }
+html[data-sk-sig=micro5]     { --sig-f: 'Micro 5', monospace; --sig-s: 80px; }
+html[data-sk-sig=vt323]      { --sig-f: 'VT323', monospace; --sig-s: 70px; }
+html[data-sk-sig=jacquard]   { --sig-f: 'Jacquard 12', serif; --sig-s: 70px; }
+html[data-sk-sig=doto]       { --sig-f: 'Doto', monospace; --sig-s: 58px; --sig-w: 700; }
+html[data-sk-sig=dotgothic]  { --sig-f: 'DotGothic16', monospace; --sig-s: 58px; }
+html[data-sk-sig=sixtyfour]  { --sig-f: 'Sixtyfour', monospace; --sig-s: 42px; }
+@media (max-width: 700px) { html[data-sk-sig]:not([data-sk-sig=script]) .sig { font-size: calc(var(--sig-s, 58px) * .7) !important; } }
+
+/* name slant: pixel fonts have no italic, so slant the glyphs (keeps the pixels crisp, same for every name font) */
+html[data-sk-sigslant=italic] .sig .name { transform: skewX(-11deg); transform-origin: 0 100%; }
+html[data-sk-sigslant=strong] .sig .name { transform: skewX(-18deg); transform-origin: 0 100%; }
+
+/* Array accents sit one grey step darker than ordinary labels, so the dots stay legible on any background */
+html[data-sk-motif]:is([data-sk-motif=labels], [data-sk-motif=labels-years], [data-sk-motif=all]) :is(.recent h2, .tabs button:not(.on), .rc-sec h3, .rc-crumb) { color: var(--s3, var(--soft)) !important; }
+html[data-sk-motif]:is([data-sk-motif=years], [data-sk-motif=labels-years], [data-sk-motif=all]) .recent .y { color: var(--s3, var(--soft)) !important; }
+
+/* more pixel name fonts */
+html[data-sk-sig=jersey15] { --sig-f: 'Jersey 15', monospace; --sig-s: 64px; }
+html[data-sk-sig=jersey20] { --sig-f: 'Jersey 20', monospace; --sig-s: 64px; }
+html[data-sk-sig=jersey25] { --sig-f: 'Jersey 25', monospace; --sig-s: 64px; }
+html[data-sk-sig=jersey10c] { --sig-f: 'Jersey 10 Charted', monospace; --sig-s: 68px; }
+html[data-sk-sig=jersey15c] { --sig-f: 'Jersey 15 Charted', monospace; --sig-s: 64px; }
+html[data-sk-sig=micro5c] { --sig-f: 'Micro 5 Charted', monospace; --sig-s: 78px; }
+html[data-sk-sig=jacquard24] { --sig-f: 'Jacquard 24', monospace; --sig-s: 64px; }
+html[data-sk-sig=bastarda] { --sig-f: 'Jacquarda Bastarda 9', monospace; --sig-s: 58px; }
+html[data-sk-sig=workbench] { --sig-f: 'Workbench', monospace; --sig-s: 54px; }
+html[data-sk-sig=bytesized] { --sig-f: 'Bytesized', monospace; --sig-s: 64px; }
+html[data-sk-sig=handjet] { --sig-f: 'Handjet', monospace; --sig-s: 66px; --sig-w: 600; }
+html[data-sk-sig=rubikpx] { --sig-f: 'Rubik Pixels', monospace; --sig-s: 54px; }
+html[data-sk-sig=bitgrid] { --sig-f: 'Bitcount Grid Double', monospace; --sig-s: 52px; --sig-w: 500; }
+html[data-sk-sig=bitprop] { --sig-f: 'Bitcount Prop Single', monospace; --sig-s: 54px; --sig-w: 500; }
+html[data-sk-sig=bitsingle] { --sig-f: 'Bitcount Single', monospace; --sig-s: 52px; --sig-w: 500; }
+html[data-sk-sig=silkbold] { --sig-f: 'Silkscreen', monospace; --sig-s: 48px; --sig-w: 700; }
+html[data-sk-sig=coral] { --sig-f: 'Coral Pixels', monospace; --sig-s: 54px; }
+html[data-sk-sig=nabla] { --sig-f: 'Nabla', monospace; --sig-s: 54px; }
+html[data-sk-sig=sixtyconv] { --sig-f: 'Sixtyfour Convergence', monospace; --sig-s: 40px; }
+html:is([data-sk-sig=coral], [data-sk-sig=nabla], [data-sk-sig=sixtyconv]) .sig { color: inherit; }
+
+/* Jerry Di (jerryddi.com): one small size everywhere, Helvetica Neue, black on #fcfcfc, warm grey #928d8d, 500 for labels */
+html[data-sk-pal=jerry]:not(.dark) { --paper: #fcfcfc; --pg: #fcfcfc; --ink: #000000; --body: #928d8d; --soft: #928d8d; --faint: #bdb9b9; --line: rgba(0,0,0,.08); --teal: #000000; --thumb: #f3f3f3; }
+html.dark[data-sk-pal=jerry]       { --paper: #0f0f0f; --pg: #0f0f0f; --ink: #ffffff; --body: #8f8b8b; --soft: #8f8b8b; --faint: #5c5959; --line: rgba(255,255,255,.09); --teal: #ffffff; --thumb: #1a1a1a; }
+html[data-sk-hs=xs] { --sk-intro: 15px; --sk-title: 22px; --sk-h3: 15px; --sk-h4: 13px; }
+html[data-sk-hs=xs] .intro:first-child { line-height: 1.45 !important; letter-spacing: .008em; }
+html[data-sk-bs="13"] { --sk-b: 13px; --sk-lh: 1.55; }
+html[data-sk-label=jerry] { --sk-l: 'Helvetica Neue', Helvetica, Arial, sans-serif; --sk-lsz: 13px; --sk-lls: .008em; --sk-ltt: none; --sk-lst: normal; --sk-llh: 1.4; }
+html[data-sk-label=jerry] :is(.recent h2, .tabs button.on) { color: var(--ink) !important; font-weight: 500 !important; }
+html[data-sk-sig=helvetica] { --sig-f: 'Helvetica Neue', Helvetica, Arial, sans-serif; --sig-s: 15px; --sig-w: 500; --sig-ls: .008em; }
+html[data-sk-sig=helvetica] .sig { margin-bottom: 10px !important; }
+@media (max-width: 700px) { html[data-sk-sig=helvetica] .sig { font-size: 15px !important; } }
+html[data-sk-hs=xs] .intro:first-child { font-weight: 400 !important; }
+html[data-sk-label=jerry][data-sk-name=medium] { --sk-nsz: 13px; --sk-nls: .008em; }
+
+/* custom background: repaint instantly (the theme fade made the page lag behind the cards while dragging) */
+html[data-sk-bg], html[data-sk-bg] body { transition: none !important; }
+
+/* Rachel Chen (rachelchen.tech): slate-blue ink on white, greys = the same ink at lower strength (hers: #32404f; this is a hair darker) */
+html[data-sk-pal=rachel]:not(.dark) { --paper: #ffffff; --pg: #ffffff; --ink: #2b3846; --body: #737c85; --soft: #959ca2; --faint: #bfc3c8; --thumb: #f5f6f7; --teal: #2b3846; --line: rgba(43,56,70,.12); }
+html.dark[data-sk-pal=rachel]       { --paper: #14181d; --pg: #1b1f24; --ink: #dfe5ec; --body: #9a9fa6; --soft: #7a7e84; --faint: #51565b; --thumb: #202429; --teal: #dfe5ec; --line: rgba(223,229,236,.1); }
+/* serifs and grotesks in her family */
+html[data-sk-head=baskervville] { --sk-h: 'Baskervville', Georgia, serif; --sk-hw: 400; --sk-hls: -0.015em; }
+html[data-sk-head=caslon] { --sk-h: 'Libre Caslon Text', Georgia, serif; --sk-hw: 400; --sk-hls: -0.02em; }
+html[data-sk-head=crimson] { --sk-h: 'Crimson Pro', Georgia, serif; --sk-hw: 400; --sk-hls: -0.01em; }
+html[data-sk-head=lora] { --sk-h: 'Lora', Georgia, serif; --sk-hw: 400; --sk-hls: -0.02em; }
+html[data-sk-head=spectral] { --sk-h: 'Spectral', Georgia, serif; --sk-hw: 400; --sk-hls: -0.015em; }
+html[data-sk-head=literata] { --sk-h: 'Literata', Georgia, serif; --sk-hw: 400; --sk-hls: -0.02em; }
+html[data-sk-head=ptserif] { --sk-h: 'PT Serif', Georgia, serif; --sk-hw: 400; --sk-hls: -0.02em; }
+html[data-sk-head=gelasio] { --sk-h: 'Gelasio', Georgia, serif; --sk-hw: 400; --sk-hls: -0.02em; }
+html[data-sk-body=intertight] { --sans: 'Inter Tight', system-ui, sans-serif; }
+html[data-sk-body=hanken] { --sans: 'Hanken Grotesk', system-ui, sans-serif; }
+html[data-sk-body=instrsans] { --sans: 'Instrument Sans', system-ui, sans-serif; }
+html[data-sk-body=albert] { --sans: 'Albert Sans', system-ui, sans-serif; }
+html[data-sk-body=schibsted] { --sans: 'Schibsted Grotesk', system-ui, sans-serif; }
+html[data-sk-body=public] { --sans: 'Public Sans', system-ui, sans-serif; }

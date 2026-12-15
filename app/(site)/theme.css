@@ -1,0 +1,73 @@
+/* The site's look: Rachel Chen's colours (rachelchen.tech), a touch darker, with Newsreader headings and Satoshi body.
+   Set by data-look="rachel" on <html> in layout.tsx, so it is in the HTML before any script runs.
+   Your name is Pixelify Sans (the Play font), slanted. skins.css (only with ?skins) loads after this and can still override it. */
+
+/* ---------- colours: slate-blue ink on white; every grey is the same ink at lower strength ---------- */
+html[data-look=rachel]:not(.dark) {
+  --paper: #ffffff; --pg: #ffffff; --ink: #2b3846; --body: #737c85; --soft: #959ca2; --faint: #bfc3c8;
+  --thumb: #f5f6f7; --teal: #2b3846; --line: rgba(43, 56, 70, .12);
+}
+html.dark[data-look=rachel] {
+  --paper: #14181d; --pg: #1b1f24; --ink: #dfe5ec; --body: #9a9fa6; --soft: #7a7e84; --faint: #51565b;
+  --thumb: #202429; --teal: #dfe5ec; --line: rgba(223, 229, 236, .1);
+}
+html[data-look=rachel] {
+  --serif: var(--f-news), Georgia, serif;
+  --sans: var(--f-satoshi), system-ui, sans-serif;
+  /* text greys, darkest to lightest */
+  --s1: var(--ink);
+  --s2: color-mix(in srgb, var(--ink) 84%, var(--paper));
+  --s3: color-mix(in srgb, var(--ink) 66%, var(--paper));
+  --s4: color-mix(in srgb, var(--ink) 50%, var(--paper));
+  --s5: color-mix(in srgb, var(--ink) 36%, var(--paper));
+}
+
+/* clean: no paper grain, ink-coloured links, grey callouts */
+html[data-look=rachel] body::after { display: none; }
+html[data-look=rachel] .pop-go { color: var(--ink); border-color: var(--line); }
+html[data-look=rachel] :is(.pv-soon, .pv-write .note) { background: var(--thumb); border-left-color: var(--faint); }
+
+/* ---------- type ---------- */
+html[data-look=rachel] body { font-family: var(--sans); }
+html[data-look=rachel] :is(.clock, .recent h2, .pv-side h4) { font-family: var(--sans) !important; }
+
+/* headings in Newsreader */
+html[data-look=rachel] :is(.intro:first-child, .pv-title.rc-h, .pv-write h3, .pv-write h4, .pv-title) {
+  font-family: var(--serif) !important; font-weight: 400 !important; letter-spacing: -.015em !important;
+}
+html[data-look=rachel] .intro:first-child { font-size: 22px !important; line-height: 1.32 !important; }
+html[data-look=rachel] .pv-title.rc-h { font-size: 28px !important; line-height: 1.12 !important; }
+html[data-look=rachel] .pv-write h3 { font-size: 21px !important; line-height: 1.2 !important; }
+html[data-look=rachel] .pv-write h4 { font-size: 16px !important; }
+@media (max-width: 700px) { html[data-look=rachel] .intro:first-child { font-size: 18.7px !important; } }
+
+/* body text 15px */
+html[data-look=rachel] :is(.intro:not(:first-child), .pv-lede p, .pv-write p, .pv-cin .rc-sec p, .pv-write li) { font-size: 15px !important; line-height: 1.65 !important; }
+html[data-look=rachel] :is(.recent b, .recent .k, .recent .y, .pj p, .tabs button, .social, .rc-meta dt, .rc-meta dd, .rc-crumb) { font-size: 15px !important; }
+html[data-look=rachel] .recent small { font-size: 14px !important; }
+
+/* labels: same font as the body, sentence case, grey */
+html[data-look=rachel] :is(.recent h2, .recent .k, .recent .y, .tabs button, .rc-meta dt, .rc-crumb, .rc-sec h3, .social a, .clock, .pv-media figcaption, .pv-side dt) {
+  font-family: var(--sans) !important; font-size: 14px !important; letter-spacing: 0 !important; text-transform: none !important; font-style: normal !important; line-height: 1.5 !important;
+}
+
+/* ---------- each kind of text its own grey ---------- */
+html[data-look=rachel] .intro:first-child { color: var(--s1) !important; }
+html[data-look=rachel] :is(.recent b, .pj p b, .pv-title, .pv-write h4, .rc-meta dd, .pv-side dd, .pv-links a) { color: var(--s2) !important; }
+html[data-look=rachel] :is(.intro:not(:first-child), .recent small, .pv-lede p, .pv-write p, .pv-cin .rc-sec p, .pv-write li, .pv-side li, .pv-write td, .pv-soon, .pv-write .note) { color: var(--s3) !important; }
+html[data-look=rachel] :is(.recent .k, .tabs button, .social a, .rc-meta dt, .pj p, .pv-media figcaption) { color: var(--s4) !important; }
+html[data-look=rachel] :is(.recent h2, .recent .y, .rc-crumb, .rc-sec h3, .tabs button:not(.on), .recent .k::before, .pv-side dt, .pv-write figcaption, .pv-more, .pv-title span) { color: var(--s5) !important; }
+html[data-look=rachel] :is(.tabs button.on, .pv-side h4, .pv-write th, .pv-title.rc-h, .pv-write h3) { color: var(--s1) !important; }
+html[data-look=rachel] :is(.intro a, .pv-write a, .pv-lede a) { border-bottom-color: color-mix(in srgb, var(--ink) 20%, transparent) !important; }
+html[data-look=rachel] .intro:not(:first-child) a { color: var(--s2) !important; }
+
+/* ---------- your name: Pixelify Sans (the Play font), slanted ---------- */
+html[data-look=rachel] .sig {
+  font-family: var(--f-px), 'Pixelify Sans', monospace !important; font-size: 60px !important; font-weight: 500 !important;
+  line-height: 1 !important; height: auto !important; letter-spacing: .02em; margin-bottom: 20px !important; color: var(--s1);
+}
+html[data-look=rachel] .sig .name {
+  font-family: var(--f-px), 'Pixelify Sans', monospace !important; padding: 0 8px 6px 10px !important; margin-left: -10px;
+  transform: skewX(-11deg); transform-origin: 0 100%;
+}
+@media (max-width: 700px) { html[data-look=rachel] .sig { font-size: 42px !important; } }

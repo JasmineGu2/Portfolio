@@ -33,13 +33,13 @@ window.PixelSprites = (() => {
     canvas.width = W * dpr; canvas.height = H * dpr
     const g = canvas.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.imageSmoothingEnabled = false
     const rand = rng(o.seed || 31), px = o.px || 6, ground = H - (o.groundH || 26)
-    // blocky ground: two rows of grass (light, speckled) on top of dirt blocks
-    for (let y = ground; y < H; y += px) for (let x = 0; x < W; x += px) {
+    // blocky ground: two rows of grass (light, speckled) on top of dirt blocks (o.noGround: just the plants)
+    if (!o.noGround) for (let y = ground; y < H; y += px) for (let x = 0; x < W; x += px) {
       const d = (y - ground) / px, r = rand()
       g.fillStyle = d < 1 ? (r < .35 ? C.L : C.l) : d < 2 ? (r < .4 ? C.g : r < .7 ? C.l : '#7a5232') : (r < .12 ? '#6b4528' : r < .3 ? '#a3714a' : '#8a5d3b')
       g.fillRect(x, y, px, px)
     }
-    for (let x = 0; x < W; x += px) if (rand() < .5) { g.fillStyle = rand() < .5 ? C.l : C.g; g.fillRect(x, ground - px, px, px) }
+    if (!o.noGround) for (let x = 0; x < W; x += px) if (rand() < .5) { g.fillStyle = rand() < .5 ? C.l : C.g; g.fillRect(x, ground - px, px, px) }
     for (const [row, scale] of [[0, 1.15], [1, 1]]) {
       const p = Math.round(px * scale)
       let x = -p * 3 + rand() * p * 6

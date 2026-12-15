@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jasmine Gu · site-workplay-v1 mock</title>
+<!-- Two top-level tabs: Work (the macbook-desktop-v1 page below the laptop) and Play (only the laptop, the normal smooth Desktop v1 laptop; mc.css holds the tab styles and the unused blocky skin).
+     All behaviour is macbook-desktop-v1's files, loaded from ../macbook-desktop-v1/. ?tab=play opens on Play (?tab=play&open=1 lands open).
+     Copy: content/site-workplay.md (tab words) + everything macbook-desktop-v1 reads. Serve the repo root and open /mocks/site-workplay-v1/. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Mrs+Saint+Delafield&family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../cynthia-v1/style.css">
+<link rel="stylesheet" href="../macbook-desktop-v1/style.css">
+<link rel="stylesheet" href="../macbook-desktop-v1/work.css">
+<link rel="stylesheet" href="../macbook-desktop-v1/footer.css">
+<link rel="stylesheet" href="mc.css">
+<script src="../macbook-desktop-v1/themes.js"></script>
+<script>
+  // This page: no garden intro, and pick the tab before anything paints (?tab=play, or ?open=... implies Play)
+  try { sessionStorage.setItem('mdv1-intro', '1') } catch (e) {}
+  (() => { const q = new URLSearchParams(location.search); const play = q.get('tab') === 'play' || (q.has('open') && q.get('tab') !== 'work')
+    document.documentElement.classList.add(play ? 'wp-play' : 'wp-work') })()
+  try { if (localStorage.getItem('cv1-theme') === 'dark' || new URLSearchParams(location.search).get('theme') === 'dark') document.documentElement.classList.add('dark') } catch (e) {}
+</script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="die" filterUnits="userSpaceOnUse" x="-12" y="-12" width="124" height="124">
+        <!-- blocky: sample the sticker once every 4 units and grow each sample into a square, then a square white border -->
+        <feFlood x="2" y="2" width="1" height="1" flood-color="#000"/>
+        <feComposite width="4" height="4"/>
+        <feTile result="grid"/>
+        <feComposite in="SourceGraphic" in2="grid" operator="in"/>
+        <feMorphology operator="dilate" radius="2" result="px"/>
+        <feMorphology in="px" operator="dilate" radius="5" result="d"/>
+        <feFlood flood-color="#fff"/>
+        <feComposite in2="d" operator="in" result="w"/>
+        <feMerge><feMergeNode in="w"/><feMergeNode in="px"/></feMerge>
+      </filter>
+      <linearGradient id="mirror" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fafafa"/><stop offset=".38" stop-color="#b9bcc1"/><stop offset=".52" stop-color="#f4f4f5"/>
+        <stop offset=".7" stop-color="#9da1a7"/><stop offset="1" stop-color="#e9eaec"/>
+      </linearGradient>
+      <!-- a pixel apple (14 x 15 squares) instead of the smooth one; the menu bar uses it too -->
+      <path id="apple" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/>
+    </defs>
+  </svg>
+
+  <!-- Top-level tabs: Work | Play (words: content/site-workplay.md) -->
+  <nav class="wp-switch" id="wp-switch" role="tablist">
+    <button role="tab" data-wp="work" id="wp-work" aria-controls="work"></button>
+    <button role="tab" data-wp="play" id="wp-play" aria-controls="lt"></button>
+  </nav>
+
+  <div class="corner">
+    <span class="clock" id="clock"></span>
+    <button class="theme" id="theme" aria-label="Toggle dark mode">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+  </div>
+
+  <!-- The motif: a laptop. Closed it shows the stickers; open it shows the desktop. -->
+  <!-- Opening scene (opening-git-v7, the pixel garden) plays over the page first, once per visit; ?intro=0 skips it, ?intro=1 forces it -->
+  <div class="opener" id="opener" hidden><iframe title="" src="about:blank"></iframe></div>
+
+  <header class="lt px-stickers" id="lt">
+    <div class="lt-stage" id="stage">
+      <div class="lt-world" id="world">
+        <div class="lt-drop"></div>
+        <div class="lt-base" aria-hidden="true"><div class="lt-deck"><div class="lt-keys"></div><div class="lt-pad"></div></div></div>
+        <div class="lt-lid flat" id="lid">
+          <div class="lt-face lt-outer" id="outer">
+            <svg class="lt-mark" viewBox="0 0 960 670" aria-hidden="true"><use href="#apple" transform="translate(397.2 252.2) scale(6.9)" fill="url(#mirror)"/></svg>
+            <div class="lt-stickers" id="stickers" role="group"></div>
+          </div>
+          <div class="lt-face lt-inner">
+            <div class="lt-screen" id="screen"><div class="lt-replica" id="replica" aria-hidden="true"></div><div class="lt-glass" id="glass"></div></div>
+          </div>
+        </div>
+      </div>
+      <button class="lt-lip" id="lip" aria-label=""><span></span></button>
+    </div>
+
+    <div class="lt-fade" id="fade" aria-hidden="true"></div>
+
+    <!-- The live desktop sits flat over the screen once the lid is open -->
+    <div class="lt-host" id="host" inert><div class="os" id="os"></div></div>
+
+    <button class="lt-power" id="power" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8"/><path d="M6.4 6.6a8 8 0 1 0 11.2 0"/></svg></button>
+
+    <div class="lt-pop" id="pop" role="dialog" aria-live="polite" hidden></div>
+
+    <div class="lt-bar" id="bar">
+      <p class="lt-hint" id="hint"></p>
+      <div class="lt-btns">
+        <button class="pill" id="b-open"></button>
+        <button class="pill" id="b-full" hidden></button>
+        <button class="pill" id="b-close" hidden></button>
+        <button class="pill quiet" id="b-reset" hidden></button>
+      </div>
+    </div>
+  </header>
+
+  <span id="motif-label" hidden></span>
+  <main>
+    <section class="wrap top" id="work">
+      <div class="body">
+        <h1 class="sig" id="sig"><span class="name"></span></h1>
+        <div id="intro"></div>
+        <ul class="social" id="social"></ul>
+      </div>
+      <aside class="recent">
+        <h2 id="recent-title"></h2>
+        <ol id="recent"></ol>
+      </aside>
+    </section>
+    <nav class="tabs" aria-label="Sections"><div class="wrap" id="tabs"></div></nav>
+    <section class="wrap grid-wrap"><div class="grid" id="grid"></div></section>
+  </main>
+
+  <!-- Footer: a pixel flower bed (pixelsprites.js, drawn by footer.js) that fades in from the page -->
+  <footer class="pf-foot" id="pf-foot">
+    <canvas class="pf-canvas" aria-hidden="true"></canvas>
+    <button class="pf-top" id="pf-top"></button>
+  </footer>
+
+  <div class="pv" id="pv" hidden>
+    <div class="pv-scrim" data-close></div>
+    <div class="pv-book" role="dialog" aria-modal="true" aria-labelledby="pv-title">
+      <button class="pv-x" data-close aria-label="Close">×</button>
+      <button class="pv-turn pv-prev" id="pv-prev" aria-label="Previous project">←</button>
+      <button class="pv-turn pv-next" id="pv-next" aria-label="Next project">→</button>
+      <div class="pv-page" id="pv-page"></div>
+      <p class="pv-more" id="pv-more"></p>
+    </div>
+  </div>
+
+  <script src="../home-shared/load.js"></script>
+  <script src="../cynthia-v1/app.js"></script>
+  <script src="../macbook-desktop-v1/work.js"></script>
+  <script src="../macbook-desktop-v1/layout.js"></script>
+  <!-- The desktop wallpaper defaults to the blocky flowers on this page (pixelflower.js reads it; nothing is saved) -->
+  <script src="../macbook-desktop-v1/pixelflower.js"></script>
+  <script src="../macbook-desktop-v1/ascii-walls.js"></script>
+  <script src="../macbook-desktop-v1/os.js"></script>
+  <script src="../macbook-desktop-v1/footer.js"></script>
+  <script src="../macbook-desktop-v1/pixelsprites.js"></script>
+  <script src="../macbook-desktop-v1/garden.js"></script>
+  <script src="../macbook-desktop-v1/principles.js"></script>
+  <script src="../macbook-desktop-v1/sigpixel.js"></script>
+  <script src="../macbook-desktop-v1/app.js"></script>
+  <script>
+    // Work | Play. Work shows <main> and the flower footer; Play shows only the laptop, full height.
+    (async () => {
+      const root = document.documentElement, lt = document.getElementById('lt'), hint = document.getElementById('hint')
+      const btns = [...document.querySelectorAll('#wp-switch [data-wp]')]
+      let kv = {}
+      try { const md = (await (await fetch('/content/site-workplay.md')).text()).replace(/^---[\s\S]*?---/, '').replace(/<!--[\s\S]*?-->/g, '')
+        kv = Object.fromEntries(md.split(/\r?\n/).map((l) => l.match(/^([\w ]+?): (.+)$/)).filter(Boolean).map((m) => [m[1].trim().toLowerCase(), m[2].trim()])) } catch (e) {}
+      btns.forEach((b) => { b.textContent = kv[b.dataset.wp] || '' })
+      document.getElementById('wp-switch').setAttribute('aria-label', kv.label || '')
+      // app.js writes the closed-laptop hint for the scrolling page; on Play there's nothing to scroll to
+      const fixHint = () => { if (kv['play hint'] && hint.textContent !== kv['play hint']) hint.textContent = kv['play hint'] }
+      fixHint(); new MutationObserver(fixHint).observe(hint, { childList: true, characterData: true, subtree: true })
+      const show = (tab, push) => {
+        const play = tab === 'play'
+        root.classList.toggle('wp-play', play); root.classList.toggle('wp-work', !play)
+        btns.forEach((b) => { const on = b.dataset.wp === tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1 })
+        if (!play) document.body.classList.remove('lt-open')
+        if (push) { const q = new URLSearchParams(location.search); if (play) q.set('tab', 'play'); else { q.delete('tab'); q.delete('open') }
+          history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '')); scrollTo(0, 0) }
+        if (play) dispatchEvent(new Event('resize')) // app.js re-measures the laptop now that it's visible
+      }
+      document.getElementById('wp-switch').addEventListener('click', (e) => { const b = e.target.closest('[data-wp]'); if (b) show(b.dataset.wp, true) })
+      document.getElementById('wp-switch').addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
+        const i = btns.findIndex((b) => b.classList.contains('on')), n = btns[(i + (e.key === 'ArrowRight' ? 1 : btns.length - 1)) % btns.length]
+        show(n.dataset.wp, true); n.focus()
+      })
+      show(root.classList.contains('wp-play') ? 'play' : 'work', false)
+      if (root.classList.contains('wp-play')) setTimeout(() => dispatchEvent(new Event('resize')), 300)
+    })()
+  </script>
+</body>
+</html>

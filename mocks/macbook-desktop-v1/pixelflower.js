@@ -47,7 +47,14 @@ window.PixelFlowers = (() => {
 
   const glyphs = { petal: ['x', 'o', 'c', 'x', 'o'], centre: ['o', 'x', '0'], stem: ['1', '0', '1'], leaf: ['c', 'x', 'o'] }
 
+  // o.colors: palette overrides { lav, lavLt, org, ink, lime, paper }; o.mode 'ramp' draws classic typewriter ASCII
+  // (characters from light to dense) instead of cells; o.mono draws every character in ink
+  const BASE = { ...C }, RAMP = ' .,:;-=+*#%@'
   const draw = (canvas, o) => {
+    Object.assign(C, BASE, o.colors || {})
+    try { drawWith(canvas, o) } finally { Object.assign(C, BASE) }
+  }
+  const drawWith = (canvas, o) => {
     const dpr = Math.min(2, window.devicePixelRatio || 1)
     const W = o.w, H = o.h, c = o.cell || 12
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr)
@@ -59,6 +66,13 @@ window.PixelFlowers = (() => {
     for (let y = c / 2; y < H; y += c) for (let x = c / 2; x < W; x += c) {
       const h = sample(o.flowers, x, y, c); if (!h) continue
       const s = Math.max(0, Math.min(1, h.s + (rand() - .5) * .3))
+      if (o.mode === 'ramp') {
+        if (rand() > .9 + s) continue
+        const ch = h.rim ? (rand() < .5 ? '#' : '%') : RAMP[Math.max(3, Math.round((.35 + s * .65) * (RAMP.length - 1)))]
+        g.font = `700 ${c * 1.05}px "JetBrains Mono", ui-monospace, monospace`
+        g.fillStyle = o.mono || h.rim ? C.ink : (h.col === C.lavLt ? C.lav : h.col); g.fillText(ch, x, y + .5)
+        continue
+      }
       if (h.rim ? rand() < .35 : rand() > .55 + s * .8) continue // dither the edges
       const ch = glyphs[h.kind][Math.floor(rand() * glyphs[h.kind].length)]
       // stems get the odd lime cell, petals the odd ink one
@@ -272,7 +286,8 @@ window.PixelBlocky = (() => {
 
 // ---------- Which motif is showing: 'ascii' (default) or 'meadow'. Wallpaper and footer redraw on 'motifchange'.
 window.Motif = {
-  get: () => { try { return new URLSearchParams(location.search).get('motif') || localStorage.getItem('mdv1-motif') || 'ascii' } catch (e) { return 'ascii' } },
+  // order: ?motif=, a page's own window.MOTIF_DEFAULT (doesn't touch the visitor's saved pick), the saved pick, then crayon tulips
+  get: () => { try { return window.MOTIF_FIXED || new URLSearchParams(location.search).get('motif') || localStorage.getItem('mdv1-motif') || window.MOTIF_DEFAULT || 'crayon' } catch (e) { return 'crayon' } },
   set: (m) => { try { localStorage.setItem('mdv1-motif', m) } catch (e) {} window.dispatchEvent(new CustomEvent('motifchange', { detail: m })) },
   // draw(canvas, w, h, ascii) where ascii is the PixelFlowers options for that spot
   draw: (canvas, w, h, ascii, px = 7) => {

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hack Western 13 sponsor platform case study, Jasmine Gu</title>
+<meta name="claude:search" content="A mockup of a personal portfolio for a software engineer, in a quiet editorial style: serif headings, grey text, grey callout boxes and framed placeholders for images. Pages are a homepage and case studies with impact numbers, a table of contents and soft fade-ins, dark by default.">
+<meta name="description" content="A sponsor portal, coffee chats and judging tools for Hack Western 13, built in six days and run live for 15 sponsors.">
+<link rel="canonical" href="https://www.jasminegu.com/work/hack-western-sponsor-weekend">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Jasmine Gu">
+<meta property="og:title" content="Hack Western 13 sponsor platform case study, Jasmine Gu">
+<meta property="og:description" content="A sponsor portal, coffee chats and judging tools for Hack Western 13, built in six days and run live for 15 sponsors.">
+<meta property="og:url" content="https://www.jasminegu.com/work/hack-western-sponsor-weekend">
+<meta property="og:image" content="https://www.jasminegu.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "@id": "https://www.jasminegu.com/work/hack-western-sponsor-weekend#work", "name": "Building the sponsor weekend in six days", "headline": "Building the sponsor weekend in six days", "abstract": "The sponsor portal, coffee chats and judging tools for Hack Western 13, built in a week and run live.", "url": "https://www.jasminegu.com/work/hack-western-sponsor-weekend", "author": {"@type": "Person", "@id": "https://www.jasminegu.com/#person", "name": "Jasmine Gu"}, "creator": {"@type": "Person", "@id": "https://www.jasminegu.com/#person", "name": "Jasmine Gu"}, "sourceOrganization": {"@type": "Organization", "name": "Hack Western 13"}, "isPartOf": {"@id": "https://www.jasminegu.com/#profile"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Geist+Mono:wght@400;500&family=Geist:wght@400;500&family=Libre+Baskerville&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><a class="crumb" href="index.html">← Work <span>/ Hack Western 13</span></a><button class="tgl" id="tgl" type="button" aria-label="Switch to light mode">☀</button></header>
+<nav class="toc" aria-label="On this page"><a href="#impact">Impact</a><a href="#overview">Overview</a><a href="#built">What I built</a><a href="#highlight">Highlight</a><a href="#learned">What I learned</a></nav>
+<main class="col">
+<article>
+<header class="rv">
+  <figure class="hero-frame"><div class="ph" role="img" aria-label="Placeholder: the four users (sponsor rep, HW lead, organizer, hacker) with the one screen or message each one sees."><span class="tag">hero · four users</span></div><figcaption>Visual: the four users (sponsor rep, HW lead, organizer, hacker) with the one screen or message each one sees.</figcaption></figure>
+  <h1 class="cs-title">Building the sponsor weekend in six days</h1>
+  <p class="sub">The sponsor portal, coffee chats and judging tools for Hack Western 13, built in a week and run live.</p>
+  <dl class="meta"><div><dt>Role</dt><dd><span>Web team co-lead</span><span>Designer and engineer, sponsor dashboard</span></dd></div><div><dt>Timeline</dt><dd><span>November 14 to 22, 2026</span></dd></div><div><dt>Scope</dt><dd><span>Sponsor portal</span><span>Coffee chats</span><span>Judging and organizer views</span></dd></div><div><dt>Stack</dt><dd><span>Google Sheets, Postgres</span><span>Slack, Vercel cron</span></dd></div></dl>
+  <p class="frame-note"><b>Goal.</b> Give sponsors, organizers and hackers a tool they'd use once, under pressure, with no training.</p>
+</header>
+<section id="impact" aria-labelledby="h-impact">
+  <p class="label" id="h-impact">Impact</p>
+  <div class="stats"><div class="stat rv" style="--d:0.00s"><span class="n">6 days</span><span class="t">from first commit to a live event</span></div><div class="stat rv" style="--d:0.06s"><span class="n">15</span><span class="t">sponsors ran their weekend through it</span></div><div class="stat rv" style="--d:0.12s"><span class="n">43</span><span class="t">coffee chats accepted through Slack in a day <mark>[confirm final count]</mark></span></div><div class="stat rv" style="--d:0.18s"><span class="n">37 teams</span><span class="t">shortlisted for judging in 15 minutes</span></div><div class="stat rv" style="--d:0.24s"><span class="n">~1,300</span><span class="t">tests (some by teammates)</span></div><div class="stat rv" style="--d:0.30s"><span class="n">3 → 9</span><span class="t">web team tools, with 6 engineers</span></div></div>
+</section>
+<section id="overview" aria-labelledby="h-ov">
+  <p class="label">Overview</p>
+  <h2 class="claim rv" id="h-ov">Sponsors pay for time with hackers.</h2>
+  <p class="lede rv">Booth chats, coffee chats with recruiters, judging their own prize tracks. Last year that ran on one Google Sheet, Slack messages and the sponsorship team's memory. I had six days to replace it without taking the sheet away from the people who already worked in it.</p>
+  
+</section>
+<section id="built" aria-labelledby="h-built">
+  <p class="label">What I built</p>
+  <h2 class="claim rv" id="h-built">The pieces, one line each.</h2>
+  <div class="grid3"><div class="rv" style="--d:0.00s"><b>A sponsor portal</b>Opened from a link with no login, showing only that sponsor's booth, rooms and schedule.</div><div class="rv" style="--d:0.05s"><b>Coffee chats by badge scan</b>The rep scans; the hacker gets a Slack DM with Accept and Decline.</div><div class="rv" style="--d:0.10s"><b>Sponsor judging</b>On top of a teammate's judging system, plus the organizer judging board.</div><div class="rv" style="--d:0.15s"><b>Ping bots</b>On a Vercel cron, with a log page to check they're alive.</div></div>
+</section>
+<section id="highlight" aria-labelledby="h-hl">
+  <p class="label">Highlight</p>
+  <h2 class="claim rv" id="h-hl">Where should the truth live?</h2>
+  <div class="pdr">
+    <div class="box rv"><span class="k">Problem</span><p>The sponsorship team ran everything from a sheet. Coffee chats needed rules (no double booking, room limits) that a sheet can't enforce.</p></div>
+    
+    <div class="box decision rv"><span class="k">Decision</span><p><s>Two-way sync, or move everything into the app</s><span class="arrow" aria-label="changed to">→</span>split by who owns the data. The sheet owns setup; Postgres owns what happens at the event and mirrors it back to locked tabs</p></div>
+    <div class="box rv"><span class="k">Result</span><p>The availability deadline moved three times, judging rules changed Sunday morning and rooms changed. Most of it was a cell edit, not a deploy.</p></div>
+    <figure class="rv short"><div class="ph" role="img" aria-label="Placeholder: Sheet → App → Postgres → Slack, with arrows labelled &quot;reads every minute&quot;, &quot;mirrors back&quot; and &quot;Accept / Decline&quot;."><span class="tag">data flow</span></div><figcaption>Visual: Sheet → App → Postgres → Slack, with arrows labelled "reads every minute", "mirrors back" and "Accept / Decline".</figcaption><p class="hand">most changes never needed me</p></figure>
+  </div>
+</section>
+<section id="learned" aria-labelledby="h-l">
+  <p class="label">What I learned</p>
+  <h2 class="claim rv" id="h-l">Two things I'd tell the next person.</h2>
+  <div class="takes"><div class="take rv" style="--d:0.00s"><h3>Put the truth where people already work.</h3><p>Not fighting the sheet meant most weekend changes never needed me.</p></div><div class="take rv" style="--d:0.12s"><h3>A live event is a different kind of user.</h3><p>Nobody reads instructions at a booth, so every screen got one job.</p></div></div>
+</section>
+</article>
+<nav class="next" aria-label="Next case study"><div><p class="label">Next</p><a class="t" href="tesla.html">Building reusable factory software</a></div><a href="index.html">All work</a></nav>
+</main>
+<script src="site.js"></script>
+</body>
+</html>

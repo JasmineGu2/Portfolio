@@ -56,3 +56,9 @@
 - Decision: /work/hack-western renders content/hack-western-case-study.md through the same parser as Autodesk. index.ts now maps slug to markdown file (MARKDOWN_CASE_STUDIES) instead of a special case for Autodesk. Structure follows rachelchen.tech: question headings, rejected options with one line on why, a "what broke" table, and two reflection takeaways.
 - Why: copy stays in content/ where Jazz edits it in Obsidian; the next 6 write-ups are one line each. Numbers come only from the hackwestern repo and the Spon Team sheet; gaps are TODO(Jazz) comments.
 - Alternatives: a separate HTML page styled like Rachel's site (would leave the v32 theme), or a hack-western-article.ts like Tesla's (hardcoded copy).
+
+## 2026-12-14 · Homepage look: Rachel's colours, Newsreader + Satoshi, pixel name
+- Decision: app/(site)/theme.css (html[data-look=rachel], set in layout.tsx) is the homepage's default look. It uses rachelchen.tech's slate-blue ink one notch darker (#2b3846 on white) with greys as the same ink at 84/66/50/36%. Headings are Newsreader (next/font/google), body is Satoshi (self-hosted in app/(site)/fonts, Fontshare free licence), and the name is Pixelify Sans slanted 11°. Light is now the default and dark is opt-in. The peach theme (data-theme) is off.
+- Why: Jazz chose it from the skin switcher after comparing about 60 combinations. It is in the server HTML, so first paint is correct and visitors need no script.
+- Alternatives: keep it as a skin and apply it with JS (it would flash, and depends on the switcher), or Libre Baskerville + Switzer (closer to Rachel's own fonts).
+- The switcher (skins.css, SkinSwitcher.tsx) now shows only with ?skins, in dev or production.
