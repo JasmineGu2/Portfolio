@@ -4,22 +4,22 @@
 
 /* ---------- colours: slate-blue ink on white; every grey is the same ink at lower strength ---------- */
 html[data-look=rachel]:not(.dark) {
-  --paper: #ffffff; --pg: #ffffff; --ink: #2b3846; --body: #737c85; --soft: #959ca2; --faint: #bfc3c8;
+  --paper: #ffffff; --pg: #ffffff; --ink: #2b3846; --body: #626c76; --soft: #808890; --faint: #aaafb5;
   --thumb: #f5f6f7; --teal: #2b3846; --line: rgba(43, 56, 70, .12);
 }
 html.dark[data-look=rachel] {
-  --paper: #14181d; --pg: #1b1f24; --ink: #dfe5ec; --body: #9a9fa6; --soft: #7a7e84; --faint: #51565b;
+  --paper: #14181d; --pg: #1b1f24; --ink: #dfe5ec; --body: #aab0b6; --soft: #8e9399; --faint: #656a70;
   --thumb: #202429; --teal: #dfe5ec; --line: rgba(223, 229, 236, .1);
 }
 html[data-look=rachel] {
   --serif: var(--f-news), Georgia, serif;
   --sans: var(--f-satoshi), system-ui, sans-serif;
-  /* text greys, darkest to lightest */
+  /* text greys, darkest to lightest (paragraphs pass 4.5:1 on white) */
   --s1: var(--ink);
-  --s2: color-mix(in srgb, var(--ink) 84%, var(--paper));
-  --s3: color-mix(in srgb, var(--ink) 66%, var(--paper));
-  --s4: color-mix(in srgb, var(--ink) 50%, var(--paper));
-  --s5: color-mix(in srgb, var(--ink) 36%, var(--paper));
+  --s2: color-mix(in srgb, var(--ink) 88%, var(--paper));
+  --s3: color-mix(in srgb, var(--ink) 74%, var(--paper));
+  --s4: color-mix(in srgb, var(--ink) 60%, var(--paper));
+  --s5: color-mix(in srgb, var(--ink) 48%, var(--paper));
 }
 
 /* clean: no paper grain, ink-coloured links, grey callouts */
