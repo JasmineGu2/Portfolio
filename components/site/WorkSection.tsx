@@ -43,7 +43,7 @@ export function WorkSection({ data }: { data: SiteData }) {
           <ul className="social" id="social">
             {data.links.map((l, i) => (
               <li key={l.label} className="fade" style={{ animationDelay: `${1.9 + i * 0.06}s` }}>
-                <a href={l.href} target="_blank" rel="noopener">
+                <a href={l.href} target="_blank" rel="noopener" data-open={data.resume.versions.find((v) => v.file === l.href)?.id}>
                   <svg viewBox="0 0 24 24" aria-hidden="true" dangerouslySetInnerHTML={{ __html: ICONS[l.label] || ICONS.Resume }} />
                   {l.label}
                 </a>

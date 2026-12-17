@@ -26,6 +26,13 @@ Dark mode: Toggle dark mode
 Close: Close
 Previous project: Previous project
 Next project: Next project
+Previous slide: Previous slide
+Next slide: Next slide
+Slide: Slide
+Slide of: of
+Recording: Prototype walkthrough
+Prototype: Try the prototype
+Load prototype: Open the live prototype
 Sections: Sections
 Dock: Dock
 Minimise: Minimise

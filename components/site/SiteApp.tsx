@@ -26,13 +26,15 @@ export function SiteApp({ data }: { data: SiteData }) {
   const wp = data.workplay
 
   // ---------- Case-study popup
+  // the resume popup: one id per version (content/resume.md)
+  const isResume = useCallback((id: string) => data.resume.versions.some((v) => v.id === id), [data.resume])
   const open = useCallback((id: string, fromHash = false) => {
-    if (!data.cards[id]) return
+    if (!data.cards[id] && !isResume(id)) return
     if (!openRef.current) lastFocus.current = document.activeElement as HTMLElement | null
     setOpenId(id)
     document.body.classList.add('locked')
     if (!fromHash) history.replaceState(null, '', '#' + id)
-  }, [data.cards])
+  }, [data.cards, isResume])
   const close = useCallback(() => {
     if (!openRef.current) return
     setOpenId(null)
@@ -42,16 +44,16 @@ export function SiteApp({ data }: { data: SiteData }) {
   }, [])
   const step = useCallback((d: number) => {
     const id = openRef.current
-    if (!id) return
+    if (!id || isResume(id)) return
     // the open card's tab if it has it, else every card in tab order
     const inTab = data.tabs.find((t) => t.items.some((x) => x.id === id))
     const order = (inTab ? inTab.items : data.tabs.flatMap((t) => t.items)).map((x) => x.id)
     const i = order.indexOf(id)
     open(order[(i + d + order.length) % order.length])
-  }, [data.tabs, open])
+  }, [data.tabs, open, isResume])
 
   useEffect(() => {
-    if (openId) document.querySelector<HTMLElement>('#pv .pv-x')?.focus({ preventScroll: true })
+    if (openId && !document.activeElement?.closest('.pv-toggle')) document.querySelector<HTMLElement>('#pv .pv-x')?.focus({ preventScroll: true })
   }, [openId])
 
   // ---------- Work | Play
@@ -90,17 +92,21 @@ export function SiteApp({ data }: { data: SiteData }) {
     const onClick = (e: MouseEvent) => {
       const t = e.target instanceof Element ? e.target.closest<HTMLElement>('[data-open]') : null
       if (!t || !t.dataset.open) return
+      if (t.matches('a[target]') && (e.metaKey || e.ctrlKey || e.shiftKey)) return // cmd-click still opens the file in a tab
       e.preventDefault(); open(t.dataset.open)
     }
     const onKey = (e: KeyboardEvent) => {
       const id = openRef.current
       if (id) {
+        // inside a slide deck the arrow keys turn slides (SlideDeck), not projects
+        const inDeck = e.target instanceof Element && !!e.target.closest('[data-deck]')
         if (e.key === 'Escape') close()
+        else if (inDeck && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) return
         else if (e.key === 'ArrowLeft') step(-1)
         else if (e.key === 'ArrowRight') step(1)
         else if (e.key === 'Tab') { // keep focus inside the popup
           const pv = document.getElementById('pv')!
-          const f = [...pv.querySelectorAll<HTMLElement>('button, a[href]')].filter((x) => x.offsetParent)
+          const f = [...pv.querySelectorAll<HTMLElement>('button, a[href], summary')].filter((x) => x.offsetParent)
           if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus() }
           else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus() }
         }
@@ -111,7 +117,7 @@ export function SiteApp({ data }: { data: SiteData }) {
     document.addEventListener('click', onClick)
     document.addEventListener('keydown', onKey)
     const fromHash = decodeURIComponent(location.hash.slice(1))
-    if (data.cards[fromHash]) open(fromHash, true)
+    if (data.cards[fromHash] || isResume(fromHash)) open(fromHash, true)
 
     return () => {
       clearInterval(clockT); clearTimeout(playLate)
@@ -120,7 +126,7 @@ export function SiteApp({ data }: { data: SiteData }) {
       lap.dispose(); laptop.current = null
       offFoot(); offDivider()
     }
-  }, [data, open, close, step, show])
+  }, [data, open, close, step, show, isResume])
 
   const onSwitchKey = (e: React.KeyboardEvent) => {
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
@@ -220,7 +226,7 @@ export function SiteApp({ data }: { data: SiteData }) {
         </button>
       </footer>
 
-      <CasePopup data={data} openId={openId} onClose={close} onStep={step} />
+      <CasePopup data={data} openId={openId} onClose={close} onStep={step} onOpen={open} />
     </>
   )
 }

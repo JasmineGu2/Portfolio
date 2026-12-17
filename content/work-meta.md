@@ -103,4 +103,5 @@ Headline: Running the Product Fellowship
 Role: Product Fellowship Lead
 Timeline: 2 years
 Scope: Curriculum · Teaching
+Visit: Visit the Fellowship Hub
 My role: I ran the Product Fellowship for two years and taught 28 product educationals.

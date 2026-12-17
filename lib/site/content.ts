@@ -1,7 +1,8 @@
 import { existsSync, readFileSync } from 'fs'
 import path from 'path'
 import { getReading } from '@/lib/portfolio/reading'
-import type { LibraryItem, MdDoc, SiteCard, SiteCase, SiteData, SiteTab, Sticker } from './types'
+import { parseStory } from './story'
+import type { LibraryItem, MdDoc, SiteCard, SiteCase, SiteData, SiteStory, SiteTab, Sticker } from './types'
 
 // Reads every content/*.md the site uses, on the server at build time, with the same parsing rules as the mock scripts
 // (mocks/site-v1 + macbook-desktop-v1 + cynthia-v1), and returns plain data for the client components.
@@ -128,6 +129,21 @@ export function getSiteData(): SiteData {
   const cards: Record<string, SiteCard> = { ...home.cards }
   for (const [id, c] of Object.entries(kvBlocks(S['Side projects']))) cards[id] = { ...(c as unknown as SiteCard), id }
   for (const [id, p] of Object.entries(kv(S.Thumbs))) if (cards[id]) cards[id].thumb = p
+  // # Slides: `## card id`, then `Folder: /served/path` and `- file · what the slide shows` rows in order
+  const doc = parseDoc(cynMd)
+  const rows = (folder: string, list: string[]) => list.map((l) => { const [file, ...title] = l.split(' · '); return { src: `${folder}/${file.trim()}`, title: title.join(' · ').trim() } })
+  for (const d of doc.Slides?.subs || []) {
+    if (!cards[d.name]) continue
+    cards[d.name].slides = rows(d.kv.folder, d.list)
+    if (d.kv.recording) cards[d.name].recording = { src: d.kv.recording, poster: d.kv['recording poster'] }
+    if (d.kv.prototype) cards[d.name].prototype = d.kv.prototype
+  }
+  // # Decks: `## card id / name` with a Title, then its own rows or `Same as: card id`
+  for (const d of doc.Decks?.subs || []) {
+    const card = cards[d.name.split('/')[0].trim()]
+    const slides = d.kv['same as'] ? cards[d.kv['same as']]?.slides : rows(d.kv.folder, d.list)
+    if (card && slides?.length) (card.decks ??= []).push({ title: d.kv.title || '', ratio: d.kv.ratio, slides })
+  }
   const para = (k: string) => (S[k] || []).join('\n').trim()
 
   const recentKv = kv(S.Recent)
@@ -167,6 +183,9 @@ export function getSiteData(): SiteData {
   const cases: Record<string, SiteCase> = {}
   for (const id of Object.keys(cards)) { const c = caseStudy(id); if (c) cases[id] = c }
 
+  const stories: Record<string, SiteStory> = {}
+  for (const id of Object.keys(cards)) { const s = parseStory(read(`${id}-story.md`)); if (s) stories[id] = s }
+
   // Stickers on the lid (content/macbook-desktop-stickers.md)
   const stickers: Sticker[] = []
   const stickerUi: Record<string, string> = {}
@@ -186,7 +205,17 @@ export function getSiteData(): SiteData {
 
   const library: LibraryItem[] = getReading().items.map((i) => ({ kind: i.kind, title: i.title, href: i.href, by: i.byline }))
 
+  const cv = parseDoc(read('resume.md')).Resume
+  const resume = {
+    title: cv.kv.title, ratio: cv.kv.ratio, toggleLabel: cv.kv['toggle label'], download: cv.kv.download, open: cv.kv.open,
+    versions: cv.subs.map((v) => ({
+      id: v.name, tab: v.kv.tab, file: v.kv.file, downloadAs: v.kv['download as'], image: v.kv.image, alt: v.kv.alt,
+      links: v.list.map((l) => { const [label, href, box] = l.split(' · '); return { label, href, box: box.trim().split(/\s+/).map(Number) } }),
+    })),
+  }
+
   return {
+    resume,
     workplay: { work: wp.work || '', play: wp.play || '', label: wp.label || '', playHint: wp['play hint'] || '' },
     name: para('Name') || home.name,
     intro: para('Intro').split(/\n\s*\n/).filter(Boolean).map((p) => inline(p.trim())),
@@ -199,6 +228,7 @@ export function getSiteData(): SiteData {
     meta: { labels, items },
     section,
     cases,
+    stories,
     a11y,
     desk: parseDoc(read('macbook-desktop.md')),
     reading: parseDoc(read('reading.md')),
