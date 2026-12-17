@@ -46,14 +46,23 @@ export const CaseStory = memo(function CaseStory({ story, tab, name, sectionsLab
     page.addEventListener('scroll', spy, { passive: true })
     window.addEventListener('resize', spy)
 
-    // recordings play only while they are on screen, and never on their own when motion is reduced
+    // With a mouse, a recording plays from the start while the pointer is over its section. On touch screens it plays while it is
+    // on screen. It never starts on its own when motion is reduced.
     const vids = [...root.current!.querySelectorAll<HTMLVideoElement>('video[data-story-video]')]
+    const off = new AbortController()
+    const play = (v: HTMLVideoElement) => { if (!reduceMotion()) v.play().catch(() => {}) }
+    const hover = matchMedia('(hover: hover)').matches
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       const v = e.target as HTMLVideoElement
-      if (e.isIntersecting && !reduceMotion()) v.play().catch(() => {}); else v.pause()
+      if (e.isIntersecting) play(v); else v.pause()
     }), { threshold: 0.4 })
-    vids.forEach((v) => io.observe(v))
-    return () => { page.removeEventListener('scroll', spy); window.removeEventListener('resize', spy); io.disconnect() }
+    vids.forEach((v) => {
+      const area = v.closest('section')
+      if (!hover || !area) { io.observe(v); return }
+      area.addEventListener('mouseenter', () => { v.currentTime = 0; play(v) }, { signal: off.signal })
+      area.addEventListener('mouseleave', () => v.pause(), { signal: off.signal })
+    })
+    return () => { page.removeEventListener('scroll', spy); window.removeEventListener('resize', spy); io.disconnect(); off.abort() }
   }, [story])
 
   const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth' })

@@ -217,23 +217,27 @@ Ratio: 16 / 9
 ## ivey-product / airbnb
 Title: Example case: Airbnb case files
 Folder: /projects/pm/airbnb-case
-Ratio: 532 / 692
-- 01.webp · Exhibit A, company context: founded in 2008 by a team of 3 to 5, with technical limits and listings concentrated in New York and San Francisco
-- 02.webp · Listing quality, and a comparison of hotels, hostels, Craigslist and Airbnb on price, predictability, trust and novelty
-- 03.webp · Average prices by lodging type, and nightly rates for San Francisco hotels
-- 04.webp · Exhibit R, Craigslist sublet listings: high perceived risk, low price
-- 05.webp · Exhibit S, the San Francisco hostel landscape, and Exhibit T, a simulated survey of traveller decision factors
-- 06.webp · Survey results on photos and trust, and the strengths and weaknesses of hotels
-- 07.webp · Strengths and weaknesses of hostels and Craigslist sublets
-- 08.webp · Exhibit C, user interviews with guests who browsed but did not book
-- 09.webp · Monthly funnel: about 1,500 visitors, 750 listing views, 180 booking attempts and 35 completed bookings
-- 10.webp · Behaviour on listing pages, additional notes, and persona 1, the conference traveller
-- 11.webp · Personas 2 to 4: the budget explorer, the first-time solo traveller and the group planner, then the host landscape
-- 12.webp · Behavioural segmentation, core functionality, and what the product does not have yet
-- 13.webp · Maps of listings in New York City and San Francisco
-- 14.webp · An early Airbnb homepage with neighbourhood guides
-- 15.webp · The original AirBed and Breakfast homepage
-- 16.webp · An early AirBnB homepage with a search box and featured listings
+Ratio: 16 / 9
+- 01.webp · Exhibit A, company context: founded in 2008 by a team of 3 to 5 with design and engineering backgrounds
+- 02.webp · Exhibit A, technical and resource constraints: limited engineering, basic infrastructure, minimal marketing budget
+- 03.webp · Exhibit A, geographic realities: listings concentrated in New York City and San Francisco, with uneven photo quality
+- 04.webp · Hotels, hostels, Craigslist and Airbnb compared on price, predictability, trust and novelty, with average prices and ranges
+- 05.webp · San Francisco hotel rates from $160 to $260, with brand signal. Hotels command higher prices largely due to predictability
+- 06.webp · Exhibit R, Craigslist sublet listings: high perceived risk, low price
+- 07.webp · Exhibit S, hostel landscape in San Francisco, 2009: three hostels from $38 to $55 a night
+- 08.webp · Exhibit T, simulated survey of 150 travelers: 88% say photos heavily influence their decision, 14% trust individual hosts by default
+- 09.webp · Established options: strengths and weaknesses of hotels, hostels and Craigslist sublets
+- 10.webp · Exhibit C, user interviews: quotes from guests who browsed listings but did not book
+- 11.webp · Monthly funnel: about 1,500 visitors, 1,100 searches, 750 listing views, 180 booking attempts and 35 completed bookings
+- 12.webp · Behavior on listing pages over the last 30 days, with additional notes
+- 13.webp · Persona 1, the conference traveler, and persona 2, the budget explorer
+- 14.webp · Persona 3, the first-time solo traveler, and persona 4, the group planner
+- 15.webp · Host landscape and behavioral segmentation
+- 16.webp · Core functionality, platform capabilities, and what is not present or very limited
+- 17.webp · Maps of listings in New York City and San Francisco
+- 18.webp · An early Airbnb homepage with neighborhood guides
+- 19.webp · The original AirBed and Breakfast homepage
+- 20.webp · An early AirBnB homepage with a search box and featured listings
 
 ## ivey-product / ubereats
 Title: My UberEats presentation
